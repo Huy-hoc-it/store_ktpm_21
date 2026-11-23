@@ -9,3 +9,4 @@ target/
 .DS_Store
 __pycache__/
 *.py[cod]
+/KE_HOACH_PUSH_PHA2.md

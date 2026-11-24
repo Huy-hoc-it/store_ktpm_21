@@ -20,6 +20,16 @@ class HealthApiTest {
     MockMvc mvc;
 
     @Test
+    void readinessIsPublicAndOnlyExposesStatus() throws Exception {
+        mvc.perform(get("/api/health/ready"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("{\"status\":\"UP\"}", org.springframework.test.json.JsonCompareMode.STRICT));
+        mvc.perform(get("/api/health/ready/private")).andExpect(status().isUnauthorized());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/health/ready"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void baseStartsAndExposesItsHealthContract() throws Exception {
         mvc.perform(get("/api/health"))
                 .andExpect(status().isOk())

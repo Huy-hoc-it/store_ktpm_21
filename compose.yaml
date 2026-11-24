@@ -23,6 +23,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: mysql
       SERVER_PORT: 8080
+      DB_PROBE_TIMEOUT_MS: ${DB_PROBE_TIMEOUT_MS:-1500}
       DB_URL: jdbc:mysql://mysql:3306/single_store_team?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Bangkok
       DB_USERNAME: ${MYSQL_USER:-single_store_team_user}
       DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}

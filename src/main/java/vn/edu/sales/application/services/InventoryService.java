@@ -45,8 +45,8 @@ public class InventoryService {
             String reference = "ADJ-" + UUID.randomUUID().toString().substring(0, 18).toUpperCase(Locale.ROOT);
             movements.record(productId, null, change > 0 ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
                     change, before.stockQuantity(), (int) after, reference, note, actorId);
-            return movements.byProduct(productId).stream()
-                    .filter(movement -> reference.equals(movement.referenceCode())).findFirst().orElseThrow();
+            return movements.findByReference(productId, reference)
+                    .orElseThrow(() -> new IllegalStateException("Cannot read the recorded inventory movement"));
         });
     }
 

@@ -234,6 +234,9 @@ class ProductServiceTest {
         @Override public void record(Long productId, Long orderId, String type, int change, int before,
                                      int after, String reference, String note, Long actorUserId) {}
         @Override public List<Movement> byProduct(Long productId) { return List.of(); }
+        @Override public Optional<Movement> findByReference(Long productId, String reference) {
+            return Optional.empty();
+        }
     }
 
     private static class RecordingInventoryStore implements InventoryStore {
@@ -249,6 +252,11 @@ class ProductServiceTest {
         @Override
         public List<Movement> byProduct(Long productId) {
             return movements.stream().filter(m -> m.productId().equals(productId)).toList();
+        }
+
+        @Override
+        public Optional<Movement> findByReference(Long productId, String reference) {
+            return byProduct(productId).stream().filter(m -> reference.equals(m.referenceCode())).findFirst();
         }
 
         public List<Movement> all() {

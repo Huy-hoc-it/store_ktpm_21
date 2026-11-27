@@ -1,5 +1,6 @@
 package vn.edu.sales.application.service;
 
+import vn.edu.sales.application.port.out.CatalogReadGuard;
 import vn.edu.sales.application.port.out.ProductRepository;
 import vn.edu.sales.application.port.out.InventoryStore;
 import vn.edu.sales.application.port.out.TransactionRunner;
@@ -21,13 +22,15 @@ public class ProductService {
     private final InventoryStore inventory;
     private final TransactionRunner transactions;
     private final UserRepository users;
+    private final CatalogReadGuard catalog;
 
     public ProductService(ProductRepository productRepository, InventoryStore inventory,
-                          TransactionRunner transactions, UserRepository users) {
+                          TransactionRunner transactions, UserRepository users, CatalogReadGuard catalog) {
         this.productRepository = productRepository;
         this.inventory = inventory;
         this.transactions = transactions;
         this.users = users;
+        this.catalog = catalog;
     }
 
     public List<Product> getAllActive() {
@@ -39,13 +42,13 @@ public class ProductService {
             throw new IllegalArgumentException("page phải >= 0 và size trong khoảng 1-100");
         String normalized = query == null ? "" : query.trim();
         if (normalized.length() > 100) throw new IllegalArgumentException("Từ khóa quá dài");
-        return productRepository.searchActive(normalized, page, size);
+        return catalog.read(() -> productRepository.searchActive(normalized, page, size));
     }
 
     public Product getById(Long id) {
-        return productRepository.findById(id)
+        return catalog.read(() -> productRepository.findById(id)
                 .filter(product -> product.status() == ProductStatus.ACTIVE)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm: " + id)));
     }
 
     public Product create(String actorEmail, String sku, String name, String description, BigDecimal price, int stockQuantity) {

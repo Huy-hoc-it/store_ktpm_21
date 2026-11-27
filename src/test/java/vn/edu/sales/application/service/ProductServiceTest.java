@@ -237,6 +237,9 @@ class ProductServiceTest {
         @Override public Optional<Movement> findByReference(Long productId, String reference) {
             return Optional.empty();
         }
+        @Override public MovementSlice pageByProduct(Long productId, long offset, int size) {
+            return new MovementSlice(List.of(), 0);
+        }
     }
 
     private static class RecordingInventoryStore implements InventoryStore {
@@ -257,6 +260,13 @@ class ProductServiceTest {
         @Override
         public Optional<Movement> findByReference(Long productId, String reference) {
             return byProduct(productId).stream().filter(m -> reference.equals(m.referenceCode())).findFirst();
+        }
+
+        @Override
+        public MovementSlice pageByProduct(Long productId, long offset, int size) {
+            var productMovements = byProduct(productId);
+            return new MovementSlice(productMovements.stream().skip(offset).limit(size).toList(),
+                    productMovements.size());
         }
 
         public List<Movement> all() {

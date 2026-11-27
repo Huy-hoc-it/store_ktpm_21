@@ -31,6 +31,21 @@ public class InventoryService {
         return movements.byProduct(productId);
     }
 
+    public MovementPage pageByProduct(Long productId, int page, int size) {
+        if (page < 0 || size < 1 || size > 100)
+            throw new IllegalArgumentException("page phải >= 0 và size trong khoảng 1-100");
+        return transactions.execute(() -> {
+            product(productId);
+            var result = movements.pageByProduct(productId, (long) page * size, size);
+            long total = result.totalElements();
+            long pages = Math.ceilDiv(total, size);
+            return new MovementPage(result.items(), page, size, total, pages);
+        });
+    }
+
+    public record MovementPage(List<InventoryStore.Movement> items, int page, int size,
+                               long totalElements, long totalPages) {}
+
     public InventoryStore.Movement adjust(String actorEmail, Long productId, int change, String note) {
         return transactions.execute(() -> {
             if (change == 0) throw new IllegalArgumentException("Biến động kho phải khác 0");

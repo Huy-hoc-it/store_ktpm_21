@@ -44,4 +44,14 @@ public class JdbcInventoryStore implements InventoryStore {
         return jdbc.query(SELECT_MOVEMENTS + " WHERE reference_code=? AND product_id=?",
                 MOVEMENT_MAPPER, referenceCode, productId).stream().findFirst();
     }
+
+    @Override
+    public MovementSlice pageByProduct(Long productId, long offset, int size) {
+        long total = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM inventory_movements WHERE product_id=?", Long.class, productId);
+        if (offset >= total) return new MovementSlice(List.of(), total);
+        var items = jdbc.query(SELECT_MOVEMENTS + " WHERE product_id=? ORDER BY created_at,id LIMIT ? OFFSET ?",
+                MOVEMENT_MAPPER, productId, size, offset);
+        return new MovementSlice(items, total);
+    }
 }

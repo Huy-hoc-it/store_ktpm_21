@@ -277,6 +277,9 @@ class CartCheckoutTransactionTest {
         @Override public Optional<Movement> findByReference(Long productId, String reference) {
             return inventory.findByReference(productId, reference);
         }
+        @Override public MovementSlice pageByProduct(Long productId, long offset, int size) {
+            return inventory.pageByProduct(productId, offset, size);
+        }
         @Override public void record(Long productId, Long orderId, String type, int change, int before,
                                      int after, String reference, String note, Long actor) {
             inventory.record(productId, orderId, type, change, before, after, reference, note, actor);

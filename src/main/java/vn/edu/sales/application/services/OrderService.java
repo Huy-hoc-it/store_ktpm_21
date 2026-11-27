@@ -80,14 +80,7 @@ public class OrderService {
     }
 
     private User activeUser(String email) {
-        User user = userRepository.findByEmail(email.toLowerCase(Locale.ROOT))
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khách hàng"));
-
-        if (user.status() != UserStatus.ACTIVE) {
-            throw new BusinessConflictException("Tài khoản khách hàng không ở trạng thái hoạt động");
-        }
-
-        return user;
+        return OrderCustomers.requireActive(userRepository, email);
     }
 
     private String newOrderCode() {

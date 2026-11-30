@@ -293,6 +293,9 @@
           },
           "500": {
             "$ref": "#/components/responses/DatabaseError"
+          },
+          "503": {
+            "$ref": "#/components/responses/CatalogUnavailable"
           }
         },
         "parameters": [
@@ -394,6 +397,9 @@
           },
           "500": {
             "$ref": "#/components/responses/DatabaseError"
+          },
+          "503": {
+            "$ref": "#/components/responses/CatalogUnavailable"
           }
         },
         "parameters": [
@@ -438,6 +444,9 @@
           },
           "500": {
             "$ref": "#/components/responses/DatabaseError"
+          },
+          "503": {
+            "$ref": "#/components/responses/CatalogUnavailable"
           }
         },
         "parameters": [
@@ -1590,6 +1599,70 @@
           }
         }
       }
+    },
+    "/api/health/ready": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "operationId": "ready",
+        "summary": "Kiểm tra khả năng truy cập MySQL",
+        "description": "Kiểm tra độc lập với mạch đọc danh mục.",
+        "security": [],
+        "x-roles": [],
+        "responses": {
+          "200": {
+            "description": "MySQL nhận truy vấn.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "UP"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "status": "UP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Phép thử lỗi, bận hoặc hết hạn.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "DOWN"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "status": "DOWN"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2340,7 +2413,7 @@
             "type": "string",
             "enum": [
               "OPENING_BALANCE",
-            "PURCHASE",
+              "PURCHASE",
               "SALE",
               "SALE_REVERSAL",
               "ADJUSTMENT_IN",
@@ -2558,6 +2631,25 @@
               "message": "Không thể truy cập database (500).",
               "path": "/api/orders",
               "fields": null
+            }
+          }
+        }
+      },
+      "CatalogUnavailable": {
+        "description": "CATALOG_UNAVAILABLE khi truy cập DB lỗi tạm thời. CATALOG_CIRCUIT_OPEN khi mạch từ chối.",
+        "headers": {
+          "Retry-After": {
+            "description": "Thời gian chờ tính bằng giây.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
             }
           }
         }

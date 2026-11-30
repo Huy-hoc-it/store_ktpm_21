@@ -3,6 +3,7 @@ import argparse
 import time
 
 from lab import http, lab, wait_for
+from audit import purchase
 
 
 def check(condition, message):
@@ -41,12 +42,29 @@ def exercise(jar, ready=False, circuit=False):
             if circuit:
                 check(failed[0] == 503 and failed[1]["code"] == "CATALOG_UNAVAILABLE"
                       and int(failed[2]) > 0, "Expected a classified database failure")
+                for _ in range(12):
+                    status, body, retry, _ = http(port, "/api/products/1")
+                    check(status == 503 and int(retry) > 0, "Missing Retry-After")
+                    check(set(body) == {"timestamp", "status", "code", "message", "path", "fields"}
+                          and body["fields"] is None and "jdbc" not in str(body).lower(), "Unsafe ApiError")
+                    if body["code"] == "CATALOG_CIRCUIT_OPEN":
+                        print("Circuit open", flush=True)
+                        break
+                    check(body["code"] == "CATALOG_UNAVAILABLE", "Wrong failure code")
+                else:
+                    raise AssertionError("Circuit did not open")
+                check(http(port, "/api/health/ready")[:2] == (503, {"status": "DOWN"}), "Wrong DB state")
         finally:
             if db.process.poll() is not None:
                 db.start()
             wait_for(db.up, db.process)
             print(f"{time.monotonic()-start:.3f}s SELECT 1 succeeded", flush=True)
         wait_for(lambda: observe("recovery")[:2] == before[:2], api, 25)
+        for _ in range(3):
+            check(http(port, "/api/products/1")[:2] == before[:2], "Unstable catalog")
+        audit = purchase(db, port)
+        print(audit, flush=True)
+        check(audit["audit_valid"], "Recovery order audit failed")
 
 
 if __name__ == "__main__":

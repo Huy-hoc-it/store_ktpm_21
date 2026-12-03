@@ -70,7 +70,7 @@ def application(jar, address, db_password):
     email = "admin@example.test"
     env = dict(os.environ, SPRING_PROFILES_ACTIVE="mysql", SERVER_ADDRESS="127.0.0.1",
                SERVER_PORT=str(port), DB_USERNAME="q_app", DB_PASSWORD=db_password,
-               DB_URL=f"jdbc:mysql://{address}/q_fixture?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+               DB_URL=f"jdbc:mysql://{address}/q_fixture?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Bangkok",
                JWT_SECRET=base64.b64encode(secrets.token_bytes(48)).decode(),
                BOOTSTRAP_ADMIN_EMAIL=email, BOOTSTRAP_ADMIN_PASSWORD=password)
     with tempfile.TemporaryDirectory() as work:

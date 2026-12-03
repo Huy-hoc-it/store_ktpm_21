@@ -11,7 +11,6 @@ import vn.edu.sales.domain.model.OrderStatus;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -79,8 +78,9 @@ public class JdbcOrderPageReader implements OrderPageReader {
             String address = rs.getString("shipping_address");
             var status = OrderStatus.valueOf(rs.getString("status"));
             var total = rs.getBigDecimal("total_amount");
-            var created = rs.getObject("created_at", LocalDateTime.class);
-            var updated = rs.getObject("updated_at", LocalDateTime.class);
+            // Match Hibernate's TIMESTAMP conversion when the JDBC and JVM time zones differ.
+            var created = rs.getTimestamp("created_at").toLocalDateTime();
+            var updated = rs.getTimestamp("updated_at").toLocalDateTime();
 
             List<OrderPage.Line> lines = new ArrayList<>();
             do {

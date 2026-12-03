@@ -136,6 +136,19 @@ class CatalogCircuitTest {
     }
 
     @Test
+    void closedHikariProxyAtTransactionStartIsAnOutageButSqlBugsStillPropagate() {
+        var closed = new CannotCreateTransactionException("transaction",
+                new RuntimeException(new SQLException("Connection is closed")));
+        var failure = assertThrows(CatalogUnavailableException.class, () -> circuit.read(() -> { throw closed; }));
+        assertSame(closed, failure.getCause());
+        var invalid = new CannotCreateTransactionException("transaction", new SQLSyntaxErrorException("syntax"));
+        assertSame(invalid, assertThrows(CannotCreateTransactionException.class,
+                () -> circuit.read(() -> { throw invalid; })));
+        assertEquals(1, circuit.snapshot().samples());
+        assertEquals(1, circuit.snapshot().failures());
+    }
+
+    @Test
     void rejectsUnreachableOrUnsafeThresholdsAtStartup() {
         assertThrows(IllegalArgumentException.class,
                 () -> new CatalogCircuit(9, 10, 50, Duration.ofSeconds(1), 3, now::get));

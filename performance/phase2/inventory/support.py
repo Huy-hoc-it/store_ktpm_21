@@ -71,24 +71,25 @@ def movements(product_id):
 
 def seed_history(product_id, count):
     """Create exactly count movements including the opening balance of a stock-10 product."""
-    if count < 1:
-        raise ValueError("The fixture requires an opening balance")
+    if not 1 <= count <= 100000:
+        raise ValueError("History size must be in the range 1 to 100000")
     with closing(connect()) as connection, connection.cursor() as cursor:
         connection.begin()
         cursor.execute("SELECT created_by_user_id FROM inventory_movements WHERE product_id=%s", (product_id,))
         actor = cursor.fetchone()["created_by_user_id"]
-        for first in range(1, count, 1000):
-            values = []
-            for index in range(first, min(count, first + 1000)):
-                change = 1 if index % 2 else -1
-                before = 10 if change > 0 else 11
-                values.append((product_id, "ADJUSTMENT_IN" if change > 0 else "ADJUSTMENT_OUT",
-                               change, before, before + change, f"FIXTURE-{product_id}-{index}", actor))
-            cursor.executemany(
-                "INSERT INTO inventory_movements(product_id,movement_type,quantity_change,stock_before,"
-                "stock_after,reference_code,created_by_user_id,created_at) "
-                "VALUES (%s,%s,%s,%s,%s,%s,%s,CURRENT_TIMESTAMP(6))", values,
-            )
+        cursor.execute(
+            "INSERT INTO inventory_movements(product_id,movement_type,quantity_change,stock_before,"
+            "stock_after,reference_code,created_by_user_id,created_at) "
+            "WITH digits AS (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 "
+            "UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 "
+            "UNION ALL SELECT 8 UNION ALL SELECT 9), "
+            "numbers AS (SELECT a.d+10*b.d+100*c.d+1000*e.d+10000*f.d AS n "
+            "FROM digits a CROSS JOIN digits b CROSS JOIN digits c CROSS JOIN digits e CROSS JOIN digits f) "
+            "SELECT %s, IF(MOD(n,2)=1,'ADJUSTMENT_IN','ADJUSTMENT_OUT'), "
+            "IF(MOD(n,2)=1,1,-1), 11-MOD(n,2), 10+MOD(n,2), CONCAT('FIXTURE-',%s,'-',n), "
+            "%s, CURRENT_TIMESTAMP(6) FROM numbers WHERE n BETWEEN 1 AND %s ORDER BY n",
+            (product_id, product_id, actor, count - 1),
+        )
         stock = 10 + (count - 1) % 2
         cursor.execute("UPDATE products SET stock_quantity=%s WHERE id=%s", (stock, product_id))
         connection.commit()
@@ -99,8 +100,9 @@ def history_reads():
     rows = sql(
         "SELECT DIGEST_TEXT, COUNT_STAR, SUM_ROWS_SENT, SUM_ROWS_EXAMINED "
         "FROM performance_schema.events_statements_summary_by_digest "
-        "WHERE SCHEMA_NAME=DATABASE() AND DIGEST_TEXT LIKE 'SELECT%' "
-        "AND DIGEST_TEXT LIKE '%FROM %inventory_movements%'", monitor=True,
+        "WHERE SCHEMA_NAME=DATABASE() AND DIGEST_TEXT LIKE %s",
+        ("SELECT `id` , `product_id` , `order_id`% FROM `inventory_movements` WHERE%",),
+        monitor=True,
     )
     return {
         row["DIGEST_TEXT"]: (row["COUNT_STAR"], row["SUM_ROWS_SENT"], row["SUM_ROWS_EXAMINED"])

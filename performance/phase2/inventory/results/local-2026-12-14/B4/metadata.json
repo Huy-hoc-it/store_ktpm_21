@@ -1,0 +1,19 @@
+{
+  "environment": "Docker Desktop MySQL 8.4.13 Java 21",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 12,
+  "python": "3.14.5",
+  "mysql": "8.4.13",
+  "version": "B4",
+  "sha": "cd6ad268f64ddaee2711b6bec4eac404545d3390",
+  "timestamp_utc_epoch": 1797265454.2093282,
+  "sizes": [
+    1000,
+    10000,
+    50000,
+    100000
+  ],
+  "requests": 30,
+  "repeats": 3,
+  "http_timeout_seconds": 20
+}

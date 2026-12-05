@@ -1,6 +1,6 @@
 # Kiểm thử và đo cải tiến tồn kho B4
 
-Xem đặc tả I-01 đến I-08 và tiêu chí đánh giá. [Đặc tả B4](../../../docs/phase2/04-inventory.md) · [Quy trình Kaggle](../../../docs/phase2/05-evaluation.md)
+Xem đặc tả I-01 đến I-08 và tiêu chí đánh giá. [Đặc tả B4](../../../docs/phase2/04-inventory.md) · [Quy trình Kaggle](../../../docs/phase2/05-evaluation.md) · [Kết quả kiểm thử và biểu đồ](RESULTS.md)
 
 ## Chạy kiểm thử trên MySQL
 

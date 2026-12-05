@@ -1,0 +1,17 @@
+{
+  "buyers": 4,
+  "admins": 4,
+  "sales": 8,
+  "adjustments": 8,
+  "purchase_p95_ms": 5126.575200003572,
+  "adjustment_p95_ms": 4964.368699998886,
+  "committed_per_second": 2.105338340633397,
+  "mysql_row_lock_waits": 15,
+  "mysql_row_lock_wait_total_ms": 48121,
+  "final": {
+    "stock_quantity": 11,
+    "n": 100016,
+    "last_id": 1194970
+  },
+  "audit_valid": true
+}

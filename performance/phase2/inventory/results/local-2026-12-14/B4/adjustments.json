@@ -1,0 +1,326 @@
+[
+  {
+    "history_size": 1000,
+    "repeat": 1,
+    "samples": 30,
+    "p50_ms": 27.762600002461113,
+    "p95_ms": 343.3117000022321,
+    "p99_ms": 651.6221000056248,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 1614.201402,
+    "mysql_transaction_mean_ms": 53.8067134,
+    "rss_before_kib": 622196,
+    "rss_after_kib": 622244,
+    "committed_per_second": 16.23793818889043,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 1000,
+      "last_id": 5964
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 1030,
+      "last_id": 6018
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 1000,
+    "repeat": 2,
+    "samples": 30,
+    "p50_ms": 24.60389999760082,
+    "p95_ms": 83.49550000275485,
+    "p99_ms": 325.4314000005252,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 901.657408,
+    "mysql_transaction_mean_ms": 30.055246933333333,
+    "rss_before_kib": 622248,
+    "rss_after_kib": 622356,
+    "committed_per_second": 27.023241338746107,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 1000,
+      "last_id": 7018
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 1030,
+      "last_id": 7072
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 1000,
+    "repeat": 3,
+    "samples": 30,
+    "p50_ms": 30.383699995581992,
+    "p95_ms": 69.16980000096373,
+    "p99_ms": 194.53790000261506,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 793.58727,
+    "mysql_transaction_mean_ms": 26.452909,
+    "rss_before_kib": 622360,
+    "rss_after_kib": 622400,
+    "committed_per_second": 28.423625717805713,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 1000,
+      "last_id": 8072
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 1030,
+      "last_id": 8126
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 10000,
+    "repeat": 1,
+    "samples": 30,
+    "p50_ms": 34.37100000155624,
+    "p95_ms": 50.491199996031355,
+    "p99_ms": 57.52539999957662,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 683.007888,
+    "mysql_transaction_mean_ms": 22.7669296,
+    "rss_before_kib": 622552,
+    "rss_after_kib": 625988,
+    "committed_per_second": 28.75796367930479,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 10000,
+      "last_id": 18126
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 10030,
+      "last_id": 24540
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 10000,
+    "repeat": 2,
+    "samples": 30,
+    "p50_ms": 29.293899999174755,
+    "p95_ms": 46.96700000204146,
+    "p99_ms": 513.0018999989261,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 1079.75965,
+    "mysql_transaction_mean_ms": 35.99198833333333,
+    "rss_before_kib": 628444,
+    "rss_after_kib": 629980,
+    "committed_per_second": 21.705135159977957,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 10000,
+      "last_id": 34540
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 10030,
+      "last_id": 40954
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 10000,
+    "repeat": 3,
+    "samples": 30,
+    "p50_ms": 32.63520000473363,
+    "p95_ms": 61.873700004071,
+    "p99_ms": 98.35649999877205,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 763.903333,
+    "mysql_transaction_mean_ms": 25.463444433333333,
+    "rss_before_kib": 628944,
+    "rss_after_kib": 631040,
+    "committed_per_second": 27.699841196750008,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 10000,
+      "last_id": 50954
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 10030,
+      "last_id": 57368
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 50000,
+    "repeat": 1,
+    "samples": 30,
+    "p50_ms": 29.58740000030957,
+    "p95_ms": 407.37410000292584,
+    "p99_ms": 492.69469999853754,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 1858.80033,
+    "mysql_transaction_mean_ms": 61.960011,
+    "rss_before_kib": 623872,
+    "rss_after_kib": 623940,
+    "committed_per_second": 14.46700584725291,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 50000,
+      "last_id": 107368
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 50030,
+      "last_id": 122934
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 50000,
+    "repeat": 2,
+    "samples": 30,
+    "p50_ms": 19.155699999828357,
+    "p95_ms": 50.62520000501536,
+    "p99_ms": 55.359099998895545,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 391.822658,
+    "mysql_transaction_mean_ms": 13.060755266666666,
+    "rss_before_kib": 623872,
+    "rss_after_kib": 624112,
+    "committed_per_second": 45.943713743493134,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 50000,
+      "last_id": 172934
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 50030,
+      "last_id": 188500
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 50000,
+    "repeat": 3,
+    "samples": 30,
+    "p50_ms": 12.64620000438299,
+    "p95_ms": 14.362100002472289,
+    "p99_ms": 17.288500006543472,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 195.822717,
+    "mysql_transaction_mean_ms": 6.5274239000000005,
+    "rss_before_kib": 623880,
+    "rss_after_kib": 629420,
+    "committed_per_second": 77.30058124926802,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 50000,
+      "last_id": 238500
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 50030,
+      "last_id": 254066
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 100000,
+    "repeat": 1,
+    "samples": 30,
+    "p50_ms": 23.849700002756435,
+    "p95_ms": 38.011199998436496,
+    "p99_ms": 48.088000003190245,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 416.869891,
+    "mysql_transaction_mean_ms": 13.895663033333333,
+    "rss_before_kib": 624176,
+    "rss_after_kib": 624268,
+    "committed_per_second": 38.19460712494023,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 100000,
+      "last_id": 354066
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 100030,
+      "last_id": 385167
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 100000,
+    "repeat": 2,
+    "samples": 30,
+    "p50_ms": 15.606899993144907,
+    "p95_ms": 19.34579999942798,
+    "p99_ms": 22.611000000324566,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 241.375226,
+    "mysql_transaction_mean_ms": 8.045840866666667,
+    "rss_before_kib": 622992,
+    "rss_after_kib": 623016,
+    "committed_per_second": 63.66969182600994,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 100000,
+      "last_id": 485167
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 100030,
+      "last_id": 516268
+    },
+    "audit_valid": true
+  },
+  {
+    "history_size": 100000,
+    "repeat": 3,
+    "samples": 30,
+    "p50_ms": 14.347299998917151,
+    "p95_ms": 17.370900000969414,
+    "p99_ms": 20.061299997905735,
+    "mysql_rows_sent": 30,
+    "mysql_rows_examined": 30,
+    "mysql_transactions": 30,
+    "mysql_transaction_total_ms": 226.81288,
+    "mysql_transaction_mean_ms": 7.5604293333333334,
+    "rss_before_kib": 621956,
+    "rss_after_kib": 622032,
+    "committed_per_second": 67.99692835277831,
+    "initial": {
+      "stock_quantity": 11,
+      "n": 100000,
+      "last_id": 616268
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 100030,
+      "last_id": 647369
+    },
+    "audit_valid": true
+  }
+]

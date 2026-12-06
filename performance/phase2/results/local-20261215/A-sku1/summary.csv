@@ -1,0 +1,7 @@
+kind,route,outcome,count,p50_ms,p95_ms,p99_ms
+probe,/api/products/{id},200,26,68.979,94.05,106.072
+probe,/api/products/{id},all,26,68.979,94.05,106.072
+recovery,/api/products/{id},200,3,15.354,19.669,19.669
+recovery,/api/products/{id},all,3,15.354,19.669,19.669
+write,/api/orders,201,749,135.961,166.442,175.719
+write,/api/orders,all,749,135.961,166.442,175.719

@@ -2,6 +2,8 @@
 
 [Đặc tả B3](../../docs/phase2/03-load-management.md) · [Quy trình đánh giá](../../docs/phase2/05-evaluation.md)
 
+[Kết quả đo thử MySQL ngày 15/12/2026](results/local-20261215/REPORT.md)
+
 B3 đặt bộ lọc sau phân quyền Spring Security. Hai POST `/api/orders` và `/api/cart/checkout` dùng chung token bucket và semaphore trong một JVM. Bộ lọc giữ suất qua toàn bộ luồng đồng bộ, kể cả commit và rollback. Hai tính năng mặc định tắt, có thể bật độc lập.
 
 | Phiên bản | SHA ứng dụng | `ORDER_THROTTLE_ENABLED` | `ORDER_BULKHEAD_ENABLED` |

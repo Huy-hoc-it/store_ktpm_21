@@ -1,10 +1,12 @@
 """Capture contract responses on A, then compare a second build on the same fixture."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 from pathlib import Path
 import re
+import time
 
 from lab import application, mysql, request, sql
 
@@ -53,9 +55,9 @@ def measure(container, base, token, path):
     counts = Counter()
     for line in log.splitlines():
         statement = line.replace(r"\n", " ").strip()
-        if statement.startswith(("set ", "commit", "rollback", "start transaction")):
+        if statement.startswith(("set ", "commit", "rollback", "start transaction", "select @@session.")):
             counts["control"] += 1
-        elif statement.startswith("select") and re.search(r"\b(from|join)\s+orders\b", statement):
+        elif statement.startswith("select") and re.search(r"\b(from|join)\s+(orders|order_items)\b", statement):
             counts["orders"] += 1
         elif statement.startswith("select") and re.search(r"\bfrom\s+users\b", statement):
             counts["users"] += 1
@@ -77,9 +79,50 @@ def verify_sql(container, base, tokens, output, candidate):
                                  counts["control"], counts["other"], sum(counts.values())])
                 if returned != (size if index == 0 else 0) or not counts["orders"]:
                     raise AssertionError(f"Missing items or SQL for {path}")
+                if counts["other"]:
+                    raise AssertionError(f"Unclassified SQL for {path}: review the counter")
                 if candidate and counts["orders"] > (3 if returned else 2):
                     raise AssertionError(f"{path}: {counts['orders']} order SELECTs exceed Q-07")
     print("PASS SQL capture for 10 pages", flush=True)
+
+
+def verify_snapshot(base, token):
+    # Confirm real orders in parallel with a filtered GET that fits on one page.
+    path = ADMIN + "?status=PENDING&size=100"
+
+    def pending():
+        status, page = request(base, path, token)
+        if status != 200 or page["totalElements"] != len(page["items"]):
+            raise AssertionError("Q-06: inconsistent count and contents")
+        return page["items"]
+
+    initial = pending()
+    if len(initial) != 37 or any(o["status"] != "PENDING" for o in initial):
+        raise AssertionError("Q-06: unexpected initial orders")
+
+    def confirm():
+        for order in initial:
+            status, updated = request(base, f"{ADMIN}/{order['id']}/status", token,
+                                      {"status": "CONFIRMED"}, method="PATCH")
+            if status != 200 or updated["status"] != "CONFIRMED":
+                raise AssertionError("Q-06: failed to commit status change")
+            time.sleep(0.04)
+
+    observed = set()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        writing = pool.submit(confirm)
+        while not writing.done():
+            orders = pending()
+            # Each commit removes exactly the first remaining order, preserving all other data.
+            if orders != initial[len(initial) - len(orders):]:
+                raise AssertionError("Q-06: unexpected order, line, status or sequence")
+            if 0 < len(orders) < len(initial):
+                observed.add(len(orders))
+            time.sleep(0.01)
+        writing.result()
+    if not observed or pending():
+        raise AssertionError("Q-06: missing intermediate or final snapshot")
+    print(f"PASS Q-06 with {len(initial)} commits and {len(observed)} distinct intermediate pages")
 
 
 def main():
@@ -101,6 +144,8 @@ def main():
                 raise AssertionError(f"HTTP or JSON mismatch: {changed}")
         print(f"PASS {len(responses)} HTTP snapshots", flush=True)
         verify_sql(container, base, tokens, args.output, candidate=args.compare is not None)
+        if args.compare:
+            verify_snapshot(base, tokens["admin"])
 
 
 if __name__ == "__main__":

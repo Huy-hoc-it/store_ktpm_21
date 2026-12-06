@@ -12,12 +12,12 @@ import urllib.error
 import urllib.request
 
 
-def request(base, path, token=None, body=None):
+def request(base, path, token=None, body=None, method=None):
     headers = {"Content-Type": "application/json"}
     if token:
         headers["Authorization"] = "Bearer " + token
     data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(base + path, data, headers)
+    req = urllib.request.Request(base + path, data, headers, method=method)
     try:
         with urllib.request.urlopen(req, timeout=20) as response:
             return response.status, json.load(response)

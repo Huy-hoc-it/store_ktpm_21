@@ -93,6 +93,17 @@ jobs:
           PY
       - name: Verify competing checkout on real MySQL
         run: python3 scripts/verify_mysql.py --base-url "http://127.0.0.1:$API_HOST_PORT" --exercise-cart-concurrently
+      - name: Verify inventory acceptance and benchmark reconciliation on MySQL
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/inventory-venv"
+          python="$RUNNER_TEMP/inventory-venv/bin/python"
+          "$python" -m pip install -r performance/phase2/inventory/requirements.txt
+          export INVENTORY_BASE_URL="http://127.0.0.1:$API_HOST_PORT"
+          export INVENTORY_DB_PORT="$MYSQL_HOST_PORT" INVENTORY_DB_USER="$MYSQL_USER"
+          export INVENTORY_DB_PASSWORD="$MYSQL_PASSWORD" INVENTORY_EXPECTED_ROWS=1
+          export INVENTORY_MONITOR_USER=root INVENTORY_MONITOR_PASSWORD="$MYSQL_ROOT_PASSWORD"
+          "$python" -B -m unittest discover -s performance/phase2/inventory -p 'test_*.py' -v
       - name: Show service logs on failure
         if: failure()
         run: |

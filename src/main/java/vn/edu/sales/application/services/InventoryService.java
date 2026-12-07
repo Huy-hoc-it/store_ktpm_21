@@ -1,5 +1,6 @@
 package vn.edu.sales.application.service;
 
+import vn.edu.sales.application.exception.InventoryReceiptException;
 import vn.edu.sales.application.port.out.InventoryStore;
 import vn.edu.sales.application.port.out.ProductRepository;
 import vn.edu.sales.application.port.out.TransactionRunner;
@@ -61,7 +62,7 @@ public class InventoryService {
             movements.record(productId, null, change > 0 ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
                     change, before.stockQuantity(), (int) after, reference, note, actorId);
             return movements.findByReference(productId, reference)
-                    .orElseThrow(() -> new IllegalStateException("Cannot read the recorded inventory movement"));
+                    .orElseThrow(InventoryReceiptException::new);
         });
     }
 

@@ -22,14 +22,33 @@ $env:INVENTORY_MONITOR_PASSWORD = $env:MYSQL_ROOT_PASSWORD
 $env:INVENTORY_EXPECTED_ROWS = '1001'
 python -B performance/phase2/inventory/test_adjustment.py
 
-# Sau khi trỏ các biến vào môi trường B4, chạy đủ 9 bài kiểm thử.
+# Sau khi trỏ các biến vào môi trường B4, chạy đủ 12 bài kiểm thử.
 $env:INVENTORY_EXPECTED_ROWS = '1'
 python -B -m unittest discover -s performance/phase2/inventory -p "test_*.py" -v
 ```
 
-`INVENTORY_DB_HOST` mặc định là `127.0.0.1`. `INVENTORY_DB_NAME` mặc định là `single_store_team`. `BOOTSTRAP_ADMIN_EMAIL` và `BOOTSTRAP_ADMIN_PASSWORD` phải có trong môi trường của tiến trình Python. Dùng quyền đăng ký để tạo khách hàng dùng trong kiểm thử. Bộ test I-03 thêm rồi gỡ CHECK trong khối dọn dẹp. Kiểm thử checkout và mua hàng chạy trên dữ liệu của riêng từng ca.
+`INVENTORY_DB_HOST` mặc định là `127.0.0.1`. `INVENTORY_DB_NAME` mặc định là `single_store_team`. `BOOTSTRAP_ADMIN_EMAIL` và `BOOTSTRAP_ADMIN_PASSWORD` phải có trong môi trường của tiến trình Python. Dùng quyền đăng ký để tạo khách hàng dùng trong kiểm thử. Hai ca I-03 thêm rồi gỡ CHECK hoặc trigger trong khối dọn dẹp. Tài khoản giám sát của bộ test cần có quyền TRIGGER trên schema thử. Workflow CI chạy bộ test trên một MySQL riêng sau khi kiểm tra Flyway và checkout.
 
 ## Chạy trên Kaggle CPU
+
+Tạo notebook CPU với Accelerator None và bật Internet. Trên môi trường Ubuntu của notebook, chạy lệnh dưới đây trong một cell `%%bash` từ thư mục chứa bản clone B4. Giá trị `B4_SHA` là commit ứng dụng đã chốt, dài 40 ký tự.
+
+```bash
+set -e
+apt-get update -qq
+DEBIAN_FRONTEND=noninteractive apt-get install -y mysql-server openjdk-21-jdk-headless
+export JAVA_HOME="$(dirname "$(dirname "$(update-alternatives --list java | grep 'java-21' | head -n1)")")"
+export PATH="$JAVA_HOME/bin:$PATH"
+service mysql start
+python -m pip install -r performance/phase2/inventory/requirements.txt
+B4_SHA="$(git rev-parse HEAD)"
+python -B performance/phase2/inventory/kaggle_compare.py \
+  --b4 "$B4_SHA" --output /kaggle/working/inventory-comparison
+```
+
+Runner ghim SHA của A và B4, build mỗi bản một lần, luân phiên A–B4, B4–A, A–B4. Mỗi lượt có JVM và schema thử mới, 30 giây làm nóng, 100 lần điều chỉnh cho từng kích cỡ và tải 8 client. Runner ghi cấu hình chung vào `environment.json`. Chỉ đưa `valid_for_comparison=true` vào phép tính, đồng thời công bố các lượt lỗi và chạy lại cả cặp khi thiếu lượt hợp lệ.
+
+### Chạy từng bản khi đã có JAR và schema
 
 1. Khởi động MySQL 8 và JDK 21 theo hướng dẫn của repo. Chọn Accelerator None, lưu thông tin cấu hình, cài thư viện trong `requirements.txt` và clone bản phát tải B4 một lần.
 2. Clone repo vào thư mục build khác. Checkout SHA A hoặc B4 vào thư mục đó, rồi chạy `bash mvnw -B --no-transfer-progress -DskipTests package`. Khởi động JAR với profile `mysql`, cổng API thử và bộ biến `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` theo README. Giữ một JVM, cùng tùy chọn JVM, pool, timeout và phiên bản MySQL cho hai bản. Chạy trong schema thử còn trống và chờ Flyway V1/V2 cùng API sẵn sàng.
@@ -56,11 +75,15 @@ python -B performance/phase2/inventory/benchmark.py \
 
 | File | Nội dung |
 | --- | --- |
-| `requests.csv` | Độ trễ từng POST điều chỉnh thành công, sau 30 giây làm nóng |
+| `requests.csv` | Từng POST sau làm nóng, gồm cả tải đồng thời, trạng thái HTTP, mã lỗi, timeout và lỗi kết nối |
 | `adjustments.json` | Ba lượt trên mỗi kích cỡ, dòng MySQL gửi/xem xét, tồn kho trước/sau, RSS trước/sau và thời gian giao dịch MySQL |
-| `history_reads.json` | Thời gian, kích thước và số dòng của GET cũ và trang đầu/trang sâu. Thử tải đủ qua các trang bằng `--traverse-limit` |
+| `history_reads.json` | Thời gian, kích thước và số dòng của GET cũ, trang đầu và trang sâu. Tách số dòng và thời gian SQL của COUNT và SELECT trang. Thử tải đủ qua các trang bằng `--traverse-limit` |
 | `contention.json` | Bốn khách mua và bốn admin cùng thao tác. Có số đơn, phiếu, p95 và chờ khóa InnoDB trong cửa sổ đo |
 | `explain.json` | Kế hoạch truy vấn cả lịch sử và tra theo mã phiếu tại MySQL |
 | `metadata.json` | SHA ứng dụng, thông số phía client và phiên bản môi trường |
+| `summary.csv`, `audit.json` | Tổng hợp từng lượt, p50/p95/p99, tính hợp lệ và đối soát từng lượt gửi theo ID đã commit |
+| `samples.csv` | Hai ảnh chụp RSS của JVM mỗi lượt khi truyền PID hoặc container |
 
 RSS là hai ảnh chụp của tiến trình JVM. Thời gian từ bộ đếm `events_transactions` là thời gian giao dịch phía MySQL. Chờ khóa InnoDB là tổng theo server thử trong cửa sổ cạnh tranh. Ba chỉ số này đo ba việc khác nhau. Chạy benchmark một mình trên DB thử để các bộ đếm MySQL có thể quy về workload. Mẫu local được mô tả riêng trong báo cáo nghiệm thu.
+
+Với 409, bộ đo lưu mã lỗi và kiểm tra yêu cầu không để lại bản ghi. Khi timeout, lỗi truyền tải hoặc 5xx, bộ đo chờ 30 giây và tiếp tục đối soát theo định danh tổng hợp đã gửi kèm. Nếu chưa xác nhận được commit, lượt đối soát được đánh dấu không hợp lệ. Chỉ tính throughput chính thức khi đủ phản hồi 201 và đối soát khớp.

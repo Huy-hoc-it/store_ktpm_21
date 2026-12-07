@@ -2,31 +2,12 @@
 
 import os
 import unittest
-from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
 from uuid import uuid4
 
-from support import Store, inventory_path, movements, sql
+from support import Store, concurrently, inventory_path, movements, order_body, sql
 
 
 RECIPIENT = {"recipientName": "Inventory test", "recipientPhone": "0900000000", "shippingAddress": "Test address"}
-
-
-def order_body(*items):
-    return {**RECIPIENT, "items": [{"productId": product, "quantity": quantity} for product, quantity in items]}
-
-
-def concurrently(base_url, *actions):
-    start = Barrier(len(actions), timeout=10)
-
-    def run(action):
-        client = Store(base_url)
-        with client.session:
-            start.wait()
-            return action(client)
-
-    with ThreadPoolExecutor(max_workers=len(actions)) as pool:
-        return list(pool.map(run, actions))
 
 
 class InventoryAcceptanceTest(unittest.TestCase):
@@ -105,6 +86,22 @@ class InventoryAcceptanceTest(unittest.TestCase):
         sale = next(row for row in (first, second) if row["movement_type"] == "SALE")
         self.assertEqual(order["id"], sale["order_id"])
         self.assertIn(receipt["id"], (first["id"], second["id"]))
+
+    def test_i03_missing_receipt_rolls_back_and_returns_api_error(self):
+        product = self.store.product(self.admin)
+        path = inventory_path(product) + "/adjustments"
+        trigger = "b4_receipt_" + uuid4().hex[:12]
+        sql(f"CREATE TRIGGER {trigger} BEFORE INSERT ON inventory_movements FOR EACH ROW "
+            f"SET NEW.reference_code=IF(NEW.product_id={product},'test-{trigger}',NEW.reference_code)", monitor=True)
+        try:
+            error = self.store.adjust(self.admin, product, 5, "Receipt cannot be read back", 500)
+            self.assertEqual(10, self.stock(product))
+            self.assertEqual(1, len(movements(product)))
+            self.assertEqual({"timestamp", "status", "code", "message", "path", "fields"}, set(error))
+            self.assertEqual((500, "DATABASE_ERROR", path), (error["status"], error["code"], error["path"]))
+        finally:
+            sql(f"DROP TRIGGER {trigger}", monitor=True)
+        self.assertEqual(15, self.store.adjust(self.admin, product, 5, "Retry")["stockAfter"])
 
     def test_i05_two_admins_receive_their_own_receipts(self):
         product = self.store.product(self.admin)

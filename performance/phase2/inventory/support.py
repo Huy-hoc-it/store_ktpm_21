@@ -1,12 +1,34 @@
 """HTTP and MySQL fixtures for a disposable Single Store database."""
 
 import os
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from threading import Barrier
 from uuid import uuid4
 
 import pymysql
 import requests
 from pymysql.cursors import DictCursor
+
+
+def order_body(*items, recipient="Inventory test"):
+    return {
+        "recipientName": recipient, "recipientPhone": "0900000000", "shippingAddress": "Test address",
+        "items": [{"productId": product, "quantity": quantity} for product, quantity in items],
+    }
+
+
+def concurrently(base_url, *actions):
+    start = Barrier(len(actions), timeout=10)
+
+    def run(action):
+        client = Store(base_url)
+        with client.session:
+            start.wait()
+            return action(client)
+
+    with ThreadPoolExecutor(max_workers=len(actions)) as pool:
+        return list(pool.map(run, actions))
 
 
 class Store:

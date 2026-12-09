@@ -2,6 +2,21 @@
 
 Thực hiện ngày 14/12/2026 trên Docker Desktop với MySQL 8.4.13 và Java 21. Các phép đo dưới đây thuộc lượt chẩn đoán trên máy nhóm. Mục tiêu nghiệm thu hiệu năng của [đặc tả B4](../../../docs/phase2/04-inventory.md) cần được đo trên Kaggle CPU. [Cách chạy lại](README.md)
 
+## Kiểm tra sau khi sửa lỗi
+
+Commit `d3c8008` bổ sung lỗi đọc lại phiếu B4 vào hợp đồng `ApiError`. Ca thử MySQL thay mã phiếu lúc INSERT. API trả `500 DATABASE_ERROR`, tồn kho và số phiếu giữ nguyên, sau khi gỡ trigger có thể điều chỉnh lại. Hai ca hồi quy xác nhận bộ đo phát hiện hai phiếu SALE gắn cùng một đơn và đối soát được giao dịch đã commit khi client mất phản hồi. Bộ 12 test MySQL chạy qua hai lần trên cùng môi trường thử.
+
+Chạy thử bộ đo mới với 100 POST cho mỗi kích cỡ 1k, 10k, 50k và 100k. MySQL chỉ trả một dòng cho từng lượt điều chỉnh. Ca hỗn hợp ghi tám đơn và tám điều chỉnh, mọi phiếu khớp và tồn cuối giữ ở 11. Tổng cộng 416 POST trả 201 và được đối chiếu theo mã từng yêu cầu.
+
+| Truy vấn trên 100.100 phiếu | Dòng trả về | Dòng xem xét | Thời gian phía MySQL (ms) |
+| --- | ---: | ---: | ---: |
+| COUNT ở trang đầu | 1 | 100.100 | 10,18 |
+| SELECT ở trang đầu | 100 | 100 | 0,86 |
+| COUNT ở trang sâu | 1 | 100.100 | 7,78 |
+| SELECT ở trang sâu | 100 | 100.100 | 98,49 |
+
+Lượt kiểm tra này chỉ chạy B4 trên Docker để xác nhận bộ đo, cách đối soát và định dạng tệp. Môi trường còn chạy test Java. Dùng lượt A–B4 đã ghim phiên bản trên Kaggle để kết luận về ngưỡng p95. [Dữ liệu lượt xác minh](results/runner-check-2026-12-14/)
+
 ## Kiểm thử chức năng
 
 | Ca | Kết quả quan sát trên MySQL |
@@ -15,7 +30,7 @@ Thực hiện ngày 14/12/2026 trên Docker Desktop với MySQL 8.4.13 và Java 
 | I-07 | Kiểm tra mã 400/401/403/404, lịch sử rỗng, trang rất sâu và sản phẩm ngừng bán. API giữ đúng hợp đồng. |
 | I-08 | Đặt đơn nhiều dòng, hủy và checkout cạnh tranh. Mỗi sản phẩm có đúng SALE và SALE_REVERSAL theo giao dịch. Hai checkout nhận 201/409. |
 
-Ca kiểm tra số dòng trên HTTP quan sát 1.001 dòng ở A với 1.000 phiếu ban đầu và 1 dòng ở B4. Tổng cộng 9 ca kiểm thử MySQL. Maven verify chạy 135 Surefire và 2 Failsafe, tất cả qua. 29 kiểm thử Python hồi quy và kiểm thử OpenAPI chạy thành công. OpenAPI đang phục vụ từ Spring Boot có endpoint phân trang mới.
+Trong lần đo cục bộ ban đầu, ca kiểm tra số dòng trên HTTP quan sát 1.001 dòng ở A với 1.000 phiếu ban đầu và 1 dòng ở B4. Tổng cộng 9 ca kiểm thử MySQL tại thời điểm đó. Maven verify chạy 135 Surefire và 2 Failsafe, tất cả qua. 29 kiểm thử Python hồi quy và kiểm thử OpenAPI chạy thành công. OpenAPI đang phục vụ từ Spring Boot có endpoint phân trang mới.
 
 ## Phép đo đối chứng
 

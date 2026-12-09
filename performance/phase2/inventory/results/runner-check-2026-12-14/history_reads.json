@@ -1,0 +1,208 @@
+{
+  "1000": {
+    "legacy": {
+      "elapsed_ms": 34.38919999462087,
+      "bytes": 243319,
+      "http_calls": 1,
+      "rows": 1100
+    },
+    "first": {
+      "elapsed_ms": 15.116000002308283,
+      "bytes": 22005,
+      "http_calls": 1,
+      "page": 0,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 1100,
+          "duration_ms": 0.693525
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 100,
+          "duration_ms": 0.458175
+        }
+      }
+    },
+    "deep": {
+      "elapsed_ms": 11.979300004895777,
+      "bytes": 23450,
+      "http_calls": 1,
+      "page": 10,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 1100,
+          "duration_ms": 0.414432
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 1100,
+          "duration_ms": 2.782979
+        }
+      }
+    },
+    "page_traversal": {
+      "elapsed_ms": 108.80220000399277,
+      "bytes": 244067,
+      "http_calls": 11,
+      "rows": 1100
+    }
+  },
+  "10000": {
+    "legacy": {
+      "elapsed_ms": 214.25440000166418,
+      "bytes": 2237079,
+      "http_calls": 1,
+      "rows": 10100
+    },
+    "first": {
+      "elapsed_ms": 99.88139999768464,
+      "bytes": 22007,
+      "http_calls": 1,
+      "page": 0,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 10100,
+          "duration_ms": 1.636484
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 100,
+          "duration_ms": 0.837195
+        }
+      }
+    },
+    "deep": {
+      "elapsed_ms": 25.569800003722776,
+      "bytes": 23553,
+      "http_calls": 1,
+      "page": 100,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 10100,
+          "duration_ms": 1.299091
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 10100,
+          "duration_ms": 12.108503
+        }
+      }
+    }
+  },
+  "50000": {
+    "legacy": {
+      "elapsed_ms": 458.5614999959944,
+      "bytes": 11162420,
+      "http_calls": 1,
+      "rows": 50100
+    },
+    "first": {
+      "elapsed_ms": 13.349099994229618,
+      "bytes": 22107,
+      "http_calls": 1,
+      "page": 0,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 50100,
+          "duration_ms": 4.264989
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 100,
+          "duration_ms": 0.455599
+        }
+      }
+    },
+    "deep": {
+      "elapsed_ms": 53.40770000475459,
+      "bytes": 23554,
+      "http_calls": 1,
+      "page": 500,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 50100,
+          "duration_ms": 3.496071
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 50100,
+          "duration_ms": 43.676606
+        }
+      }
+    }
+  },
+  "100000": {
+    "legacy": {
+      "elapsed_ms": 1633.1201000066358,
+      "bytes": 22399297,
+      "http_calls": 1,
+      "rows": 100100
+    },
+    "first": {
+      "elapsed_ms": 34.01499999745283,
+      "bytes": 22109,
+      "http_calls": 1,
+      "page": 0,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 100100,
+          "duration_ms": 10.180397
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 100,
+          "duration_ms": 0.863906
+        }
+      }
+    },
+    "deep": {
+      "elapsed_ms": 114.76779999793507,
+      "bytes": 23654,
+      "http_calls": 1,
+      "page": 1000,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 100100,
+          "duration_ms": 7.776682
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 100100,
+          "duration_ms": 98.486147
+        }
+      }
+    }
+  }
+}

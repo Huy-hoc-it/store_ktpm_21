@@ -1,4 +1,4 @@
--- Read-only fixture for an empty, migrated schema. No stock operations use these orders.
+-- List fixture for an empty, migrated schema. Q-06 only confirms orders, without moving stock.
 INSERT INTO products (id, sku, name, price, stock_quantity) VALUES
     (101, 'Q1', 'Updated A', 99, 0), (102, 'Q2', 'Updated B', 99, 0),
     (103, 'Q3', 'Updated C', 99, 0), (104, 'Q4', 'Updated D', 99, 0),

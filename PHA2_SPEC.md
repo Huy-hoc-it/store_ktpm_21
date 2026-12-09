@@ -25,7 +25,7 @@ Mỗi người dùng [đợi 1–3 giây, mua một sản phẩm riêng và ch�
 
 | Mã | Quan sát có thể kiểm tra trong mã nguồn | Giả thuyết cần kiểm chứng |
 | --- | --- | --- |
-| Q | [OrderService.search](src/main/java/vn/edu/sales/application/services/OrderService.java#L98) gọi tìm từng đơn sau bước lấy ID | Tải cả trang theo lô giảm số lượt đi lại giữa ứng dụng và DB, nhất là trang lớn |
+| Q | [OrderService.search](https://github.com/Huy-hoc-it/store_ktpm_21/blob/c5009257fb3488cf63ded9209795cb85cb839354/src/main/java/vn/edu/sales/application/services/OrderService.java#L98) gọi tìm từng đơn sau bước lấy ID | Tải cả trang theo lô giảm số lượt đi lại giữa ứng dụng và DB, nhất là trang lớn |
 | R | [HealthController](src/main/java/vn/edu/sales/api/system/HealthController.java#L9) trả UP theo trạng thái tiến trình | Một phép kiểm tra MySQL có giới hạn và cơ chế ngắt mạch làm giảm thời gian phát hiện lỗi và số lượt gọi vô ích |
 | L | [Khóa ghi sản phẩm](src/main/java/vn/edu/sales/infrastructure/persistence/product/SpringDataProductRepository.java#L25) được lấy khi đặt hàng | Nhiều giao dịch cùng chờ một sản phẩm có thể chiếm tài nguyên của truy vấn đọc |
 | I | [InventoryService.adjust](src/main/java/vn/edu/sales/application/services/InventoryService.java#L34) lấy cả lịch sử để tìm phiếu vừa ghi | Tra theo mã phiếu và phân trang sẽ giảm số dòng truyền, thời gian giữ giao dịch và bộ nhớ |

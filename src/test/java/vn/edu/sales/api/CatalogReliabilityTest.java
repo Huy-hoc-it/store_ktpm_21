@@ -5,10 +5,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.QueryTimeoutException;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.context.TestExecutionListeners;
 import org.springframework.test.context.support.DependencyInjectionTestExecutionListener;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import vn.edu.sales.application.port.out.ProductRepository;
 import vn.edu.sales.application.port.out.TokenProvider;
 import vn.edu.sales.application.port.out.UserRepository;
@@ -19,7 +22,7 @@ import vn.edu.sales.infrastructure.reliability.CatalogCircuit;
 import java.math.BigDecimal;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -38,55 +41,81 @@ class CatalogReliabilityTest {
     @Autowired JdbcTemplate jdbc;
 
     @Test
-    void r01R02R07R08KeepWritesAndReadinessIndependentOfTheSharedCircuit() throws Exception {
-        var product = products.save(new Product(null, "R-01", "Sample", "", BigDecimal.TEN,
+    void openingTheCatalogCircuitStillAllowsReadinessChecksAndOrders() throws Exception {
+        Product product = products.save(new Product(null, "R-01", "Sample", "", BigDecimal.TEN,
                 10, ProductStatus.ACTIVE, null));
-        String detail = "/api/products/" + product.id();
+        String detailPath = "/api/products/" + product.id();
+        checkPublicReads(detailPath);
+        checkInvalidRequests();
+        openCircuit();
+
+        long callsBefore = circuit.snapshot().calls();
+        checkRejectedReads(detailPath);
+        mvc.perform(get("/api/health/ready")).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"));
+        createOrderAndCheckStock(product.id());
+        assertThat(circuit.snapshot().rejected()).isEqualTo(50);
+        assertThat(circuit.snapshot().calls()).isEqualTo(callsBefore);
+        assertThat(circuit.snapshot().state()).isEqualTo(CatalogCircuit.State.OPEN);
+    }
+
+    private void checkPublicReads(String detailPath) throws Exception {
         mvc.perform(get("/api/health")).andExpect(status().isOk());
         mvc.perform(get("/api/health/ready")).andExpect(status().isOk());
         mvc.perform(get("/api/products")).andExpect(status().isOk()).andExpect(jsonPath("$.items[0].sku").value("R-01"));
-        mvc.perform(get(detail)).andExpect(status().isOk()).andExpect(jsonPath("$.stockQuantity").value(10));
+        mvc.perform(get(detailPath)).andExpect(status().isOk()).andExpect(jsonPath("$.stockQuantity").value(10));
         mvc.perform(get("/api/products/search?q=")).andExpect(status().isOk());
+        assertThat(circuit.snapshot().state()).isEqualTo(CatalogCircuit.State.CLOSED);
+        assertThat(circuit.snapshot().samples()).isEqualTo(3);
+    }
+
+    private void checkInvalidRequests() throws Exception {
+        Product inactive = products.save(new Product(null, "R-02", "Hidden", "", BigDecimal.TEN,
+                10, ProductStatus.INACTIVE, null));
+        mvc.perform(get("/api/products/{id}", inactive.id())).andExpect(status().isNotFound());
         for (int i = 0; i < 12; i++) {
             mvc.perform(get("/api/products/9999999")).andExpect(status().isNotFound());
             mvc.perform(get("/api/products?size=0")).andExpect(status().isBadRequest());
         }
         mvc.perform(post("/api/products")).andExpect(status().isUnauthorized());
-        assertEquals(3, circuit.snapshot().samples());
-        assertEquals(0, circuit.snapshot().failures());
+        assertThat(circuit.snapshot().samples()).isEqualTo(3);
+        assertThat(circuit.snapshot().failures()).isZero();
+    }
 
+    private void openCircuit() {
         for (int i = 0; i < 7; i++) {
-            assertThrows(CatalogUnavailableException.class, () -> circuit.read(() -> {
+            assertThatThrownBy(() -> circuit.read(() -> {
                 throw new QueryTimeoutException("sensitive details");
-            }));
+            })).isInstanceOf(CatalogUnavailableException.class);
         }
-        assertEquals(CatalogCircuit.State.OPEN, circuit.snapshot().state());
-        long calls = circuit.snapshot().calls();
-        var routes = List.of(detail, "/api/products", "/api/products/search");
+        assertThat(circuit.snapshot().state()).isEqualTo(CatalogCircuit.State.OPEN);
+    }
+
+    private void checkRejectedReads(String detailPath) throws Exception {
+        List<String> routes = List.of(detailPath, "/api/products", "/api/products/search");
         for (int i = 0; i < 50; i++) {
             String path = routes.get(i % routes.size());
-            var response = mvc.perform(get(path)).andExpect(status().isServiceUnavailable())
+            MockHttpServletResponse response = mvc.perform(get(path)).andExpect(status().isServiceUnavailable())
                     .andExpect(jsonPath("$.code").value("CATALOG_CIRCUIT_OPEN"))
                     .andExpect(jsonPath("$.status").value(503)).andExpect(jsonPath("$.path").value(path))
                     .andExpect(jsonPath("$.timestamp").exists()).andReturn().getResponse();
-            assertTrue(Integer.parseInt(response.getHeader("Retry-After")) > 0);
-            assertFalse(response.getContentAsString().contains("sensitive"));
+            assertThat(Integer.parseInt(response.getHeader("Retry-After"))).isPositive();
+            assertThat(response.getContentAsString()).doesNotContain("sensitive");
         }
         mvc.perform(get("/api/products?size=101")).andExpect(status().isBadRequest());
-        mvc.perform(get("/api/health/ready")).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    private void createOrderAndCheckStock(Long productId) throws Exception {
         String customer = bearer("r-customer@example.test", Role.CUSTOMER);
         String admin = bearer("r-admin@example.test", Role.ADMIN);
-        mvc.perform(post("/api/orders").header("Authorization", customer).contentType("application/json")
+        mvc.perform(post("/api/orders").header("Authorization", customer).contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {"recipientName":"Test","recipientPhone":"0","shippingAddress":"Test",
                          "items":[{"productId":%d,"quantity":1}]}
-                        """.formatted(product.id()))).andExpect(status().isCreated());
-        mvc.perform(get("/api/admin/products/{id}/inventory", product.id()).header("Authorization", admin))
+                        """.formatted(productId))).andExpect(status().isCreated());
+        mvc.perform(get("/api/admin/products/{id}/inventory", productId).header("Authorization", admin))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].quantityChange").value(-1));
-        assertEquals(9, jdbc.queryForObject("select stock_quantity from products where id=?", Integer.class, product.id()));
-        assertEquals(50, circuit.snapshot().rejected());
-        assertEquals(calls, circuit.snapshot().calls());
-        assertEquals(CatalogCircuit.State.OPEN, circuit.snapshot().state());
+        Integer stock = jdbc.queryForObject("select stock_quantity from products where id=?", Integer.class, productId);
+        assertThat(stock).isEqualTo(9);
     }
 
     private String bearer(String email, Role role) {
@@ -96,7 +125,7 @@ class CatalogReliabilityTest {
 
     @Test
     void openApiDescribesThePublic503Responses() throws Exception {
-        var docs = mvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
+        ResultActions docs = mvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
         for (String path : List.of("/api/health/ready", "/api/products", "/api/products/search", "/api/products/{id}")) {
             String get = "$.paths['" + path + "'].get";
             docs.andExpect(jsonPath(get + ".responses['200'].content").exists())

@@ -6,8 +6,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.PessimisticLockingFailureException;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
@@ -33,9 +33,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(CatalogUnavailableException.class)
     ResponseEntity<ApiError> handleCatalogFailure(CatalogUnavailableException exception, HttpServletRequest request) {
         String code = exception.rejected() ? "CATALOG_CIRCUIT_OPEN" : "CATALOG_UNAVAILABLE";
-        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+        HttpStatus status = HttpStatus.SERVICE_UNAVAILABLE;
+        ApiError response = ApiError.of(status.value(), code, "Danh mục tạm thời không khả dụng", request.getRequestURI());
+        return ResponseEntity.status(status)
                 .header(HttpHeaders.RETRY_AFTER, Long.toString(exception.retryAfterSeconds()))
-                .body(ApiError.of(503, code, "Danh mục tạm thời không khả dụng", request.getRequestURI()));
+                .body(response);
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)

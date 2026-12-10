@@ -1,10 +1,12 @@
 # B2 · Khi nào khách xem được hàng trở lại?
 
-Tú · Nhánh `phase2/reliability` · [Đặc tả](02-reliability.md) · [Tái lập phép đo](../../performance/phase2/reliability/README.md) · [Dữ liệu từng lượt](../../performance/phase2/results/local-r-20261214/)
+Tú · Nhánh `phase2/reliability` · [Đặc tả](02-reliability.md) · [Tái lập phép đo](../../performance/phase2/reliability/README.md) · [Dữ liệu từng lượt](../../performance/phase2/results/local-r-20261215/)
 
-**Kết quả trên máy cá nhân.** Trong ba cặp chạy, B2 giảm trung vị **93,44%** số lượt vào adapter danh mục khi MySQL mất kết nối. Readiness báo 503 muộn hơn phép kiểm tra MySQL độc lập **0,643 giây** theo trung vị. Khi MySQL hoạt động lại, ba GET đúng liên tiếp xuất hiện sau **13,29 giây** ở B2 và **4,10 giây** ở A. Tính chênh lệch trên từng cặp rồi lấy trung vị, B2 phục vụ ổn định muộn hơn A **9,20 giây**.
+**Kết quả trên máy cá nhân.** B2 giảm trung vị **93,44%** số lượt vào adapter danh mục trong cùng thời lượng mất kết nối MySQL. Readiness báo 503 muộn hơn phép kiểm tra MySQL độc lập **0,646 giây** theo trung vị. Khi MySQL hoạt động lại, ba GET đúng liên tiếp xuất hiện sau **13,481 giây** ở B2 và **4,085 giây** ở A. Tính trên từng cặp rồi lấy trung vị, B2 phục vụ ổn định muộn hơn A **9,40 giây**.
 
-Cả ba cặp đạt các mốc thử cục bộ về phát hiện trong 3 giây, phục hồi trong 15 giây và giảm ít nhất 70% lượt vào adapter. **Kaggle CPU và bản tích hợp C chưa đo.** [Notebook Kaggle](../../performance/phase2/reliability/Kaggle-B2.ipynb) khóa hai SHA và chạy lại ba cặp trong cùng phiên.
+**3/3 cặp** đạt đồng thời ba mốc cục bộ gồm phát hiện trong 3 giây, phục hồi trong 15 giây và giảm ít nhất 70% lượt vào adapter. Chưa có số đo trên Kaggle CPU và bản tích hợp C. [Notebook Kaggle](../../performance/phase2/reliability/Kaggle-B2.ipynb) dùng cùng hai SHA với báo cáo này.
+
+Đợt 15/12/2026 đo lại sau khi tách phần xử lý trạng thái mạch và cập nhật kiểm thử. [Báo cáo lần trước](https://github.com/Huy-hoc-it/store_ktpm_21/blob/537abe922ebf92cce52f2d99714085e9b2086404/docs/phase2/02-reliability-report.md) và [dữ liệu B2 ea11f99](../../performance/phase2/results/local-r-20261214/) được lưu riêng.
 
 ## Thiết kế
 
@@ -34,7 +36,7 @@ flowchart LR
 
 ## Cách đọc số liệu
 
-Đối chứng [A · c500925](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354). Ứng dụng B2 và bộ đo chung cho cả hai ở [ea11f99](https://github.com/Huy-hoc-it/store_ktpm_21/tree/ea11f99e6202a13117d2c3f2880dfe3c676decd0). Windows, Intel Core i7-14700HX, 28 luồng, RAM 16 GiB, JDK 21.0.8, Maven 3.9.11, MySQL 8.0.46, Python 3.13.0. Mỗi lượt có JVM mới và DB tạm. Hikari 10 kết nối, timeout lấy kết nối 800 ms, kiểm tra 500 ms. Cả A và B2 dùng bộ thông số đo này.
+Đối chứng [A · c500925](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354). Ứng dụng B2 và bộ đo chung cho cả hai ở [3aee595](https://github.com/Huy-hoc-it/store_ktpm_21/tree/3aee595d71d0ffd98a0fbf58d15ca542411e1d19). Windows, Intel Core i7-14700HX, 28 luồng, RAM 16 GiB, JDK 21.0.8, Maven 3.9.11, MySQL 8.0.46, Python 3.13.0. Mỗi lượt có JVM mới và DB tạm. Hikari 10 kết nối, timeout lấy kết nối 800 ms, kiểm tra 500 ms. Cả A và B2 dùng bộ thông số đo này.
 
 Mỗi lượt làm nóng 30 giây rồi gửi 10 GET chi tiết mỗi giây trong 120 giây. Yêu cầu dừng DB ở giây 30 và khởi động ở giây 60. Dùng kết nối riêng chạy `SELECT 1` mỗi 200 ms. Mốc DB mất và DB lên là lúc nhận kết quả tương ứng, có sai số lấy mẫu và thời gian kết nối. Readiness và liveness có lịch riêng 1 Hz. A chưa có readiness.
 
@@ -44,33 +46,33 @@ Trong cửa sổ đo, chỉ GET chi tiết dùng `findById`. Dòng mở giao d�
 
 | Chỉ số | A · trung vị (min–max) | B2 · trung vị (min–max) |
 | --- | ---: | ---: |
-| DB mất → ready 503 (s) | — | 0,64 (-0,30–1,45) |
-| DB mất → Open (s) | — | 1,39 (0,65–1,46) |
-| DB lên → ready 200 (s) | — | 4,65 (4,18–4,66) |
-| DB lên → GET ổn định (s) | 4,10 (4,10–4,22) | 13,29 (13,20–13,88) |
-| p95 GET đúng (ms) | 29,69 (28,79–31,23) | 28,78 (28,68–31,33) |
-| p95 GET mọi kết quả (ms) | 833,85 (829,64–834,39) | 28,66 (28,24–31,30) |
-| p95 GET bị mạch chặn (ms) | — | 26,25 (26,16–28,12) |
-| p95 readiness (ms) | — | 820,92 (820,50–830,58) |
+| DB mất → ready 503 (s) | — | 0,65 (0,64–0,65) |
+| DB mất → Open (s) | — | 1,45 (1,45–1,46) |
+| DB lên → ready 200 (s) | — | 4,22 (4,08–4,37) |
+| DB lên → GET ổn định (s) | 4,085 (0,299–4,817) | 13,481 (13,234–13,488) |
+| p95 GET đúng (ms) | 28,57 (27,71–31,88) | 29,06 (27,76–31,23) |
+| p95 GET mọi kết quả (ms) | 825,84 (825,79–835,30) | 28,94 (28,19–30,90) |
+| p95 GET bị mạch chặn (ms) | — | 26,68 (26,05–27,47) |
+| p95 readiness (ms) | — | 827,31 (822,92–828,69) |
 
-![Đường thời gian A và B2 trong cặp đầu tiên](../../performance/phase2/results/local-r-20261214/timeline-1.svg)
+![Đường thời gian A và B2 trong cặp đầu tiên](../../performance/phase2/results/local-r-20261215/timeline-1.svg)
 
-A `c500925` · B2 và runner `ea11f99`. Biểu đồ hiển thị cặp đầu theo thứ tự chạy. Dữ liệu và hình của cả ba cặp được giữ nguyên.
+A `c500925` · B2 và runner `3aee595`. Biểu đồ hiển thị cặp đầu theo thứ tự chạy. Thứ tự trong ba cặp là A–B2, B2–A, A–B2.
 
-[A1](../../performance/phase2/results/local-r-20261214/A/R/1/) / [B2 lượt 1](../../performance/phase2/results/local-r-20261214/B2/R/1/) / [Hình 1](../../performance/phase2/results/local-r-20261214/timeline-1.svg) · [A2](../../performance/phase2/results/local-r-20261214/A/R/2/) / [B2 lượt 2](../../performance/phase2/results/local-r-20261214/B2/R/2/) / [Hình 2](../../performance/phase2/results/local-r-20261214/timeline-2.svg) · [A3](../../performance/phase2/results/local-r-20261214/A/R/3/) / [B2 lượt 3](../../performance/phase2/results/local-r-20261214/B2/R/3/) / [Hình 3](../../performance/phase2/results/local-r-20261214/timeline-3.svg)
+[A1](../../performance/phase2/results/local-r-20261215/A/R/1/) / [B2 lượt 1](../../performance/phase2/results/local-r-20261215/B2/R/1/) / [Hình 1](../../performance/phase2/results/local-r-20261215/timeline-1.svg) · [A2](../../performance/phase2/results/local-r-20261215/A/R/2/) / [B2 lượt 2](../../performance/phase2/results/local-r-20261215/B2/R/2/) / [Hình 2](../../performance/phase2/results/local-r-20261215/timeline-2.svg) · [A3](../../performance/phase2/results/local-r-20261215/A/R/3/) / [B2 lượt 3](../../performance/phase2/results/local-r-20261215/B2/R/3/) / [Hình 3](../../performance/phase2/results/local-r-20261215/timeline-3.svg)
 
 ### Số phản hồi và lần vào adapter
 
 | Bản · lượt | GET | 200 đúng | 500 | 503 DB | 503 mạch | Timeout | Bỏ lỡ | Live 200 | Ready 503 | Probe ready | Vào JPA |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A · 1 | 1200 | 855 | 345 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 1200 |
-| B2 · 1 | 1200 | 755 | 0 | 27 | 418 | 0 | 0 | 120 | 35 | 120 | 782 |
+| A · 1 | 1200 | 903 | 297 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 1200 |
+| B2 · 1 | 1200 | 756 | 0 | 27 | 417 | 0 | 0 | 120 | 34 | 120 | 783 |
 | A · 2 | 1200 | 854 | 346 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 1200 |
-| B2 · 2 | 1200 | 763 | 0 | 19 | 418 | 0 | 0 | 120 | 34 | 120 | 782 |
-| A · 3 | 1200 | 854 | 346 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 1200 |
-| B2 · 3 | 1200 | 756 | 0 | 27 | 417 | 0 | 0 | 120 | 34 | 120 | 783 |
+| B2 · 2 | 1200 | 756 | 0 | 26 | 418 | 0 | 0 | 120 | 34 | 120 | 782 |
+| A · 3 | 1200 | 852 | 348 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 1200 |
+| B2 · 3 | 1200 | 756 | 0 | 26 | 418 | 0 | 0 | 120 | 34 | 120 | 782 |
 
-Ở B2, 1.253 GET nhận `CATALOG_CIRCUIT_OPEN` trước adapter, 73 nhận `CATALOG_UNAVAILABLE` sau khi gặp lỗi DB. Mỗi lượt có 120 lần gọi readiness riêng. Probe chậm nhất mất 836,7 ms. Live 200 chỉ xác nhận tiến trình vẫn nhận HTTP.
+Ở B2, 1.253 GET nhận `CATALOG_CIRCUIT_OPEN` trước adapter, 79 nhận `CATALOG_UNAVAILABLE` khi gặp lỗi DB. Không có lượt nào được mạch cho qua khi đang Open. Mỗi lượt có 120 lần gọi readiness. Probe chậm nhất mất 841,7 ms.
 
 ### Thời gian và tần suất
 
@@ -78,32 +80,30 @@ Các cột thời gian tính bằng giây. Cột khởi động đo từ lệnh 
 
 | Bản · lượt | MySQL khởi động | Phát hiện | Mở mạch | Ready 200 | GET đầu | GET ổn định | Đóng mạch |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A · 1 | 1,209 | — | — | — | 4,212 | 4,219 | — |
-| B2 · 1 | 0,827 | -0,303 | 1,388 | 4,656 | 13,699 | 13,880 | 13,877 |
-| A · 2 | 1,427 | — | — | — | 4,097 | 4,104 | — |
-| B2 · 2 | 0,808 | 1,448 | 0,645 | 4,653 | 13,003 | 13,195 | 13,194 |
-| A · 3 | 1,412 | — | — | — | 4,092 | 4,098 | — |
-| B2 · 3 | 1,412 | 0,643 | 1,459 | 4,178 | 13,110 | 13,294 | 13,292 |
+| A · 1 | 0,616 | — | — | — | 0,100 | 0,299 | — |
+| B2 · 1 | 1,252 | 0,640 | 1,455 | 4,217 | 13,274 | 13,481 | 13,479 |
+| A · 2 | 1,430 | — | — | — | 4,078 | 4,085 | — |
+| B2 · 2 | 1,218 | 0,649 | 1,454 | 4,368 | 13,307 | 13,488 | 13,486 |
+| A · 3 | 0,824 | — | — | — | 4,815 | 4,817 | — |
+| B2 · 3 | 1,472 | 0,646 | 1,449 | 4,083 | 13,054 | 13,234 | 13,232 |
 
-**Vì sao có số âm?** Ở lượt B2 đầu tiên, kết nối độc lập vẫn nhận kết quả thành công ở giây 30,004. Readiness trả 503 ở giây 30,049. Lần SELECT 1 kế tiếp bắt đầu ở giây 30,201 và báo lỗi ở giây 30,352. Chênh lệch −0,303 giây phản ánh nhịp lấy mẫu và timeout khác nhau. Không thể suy ra thời điểm MySQL dừng chính xác hơn từ hai phép đo này.
-
-Lượt đó, ready đã trở lại 200 ở giây 65,483 nhưng mạch chỉ đóng ở giây 74,704. Một nhóm thử thất bại ngay sau khi MySQL nhận kết nối trở lại khiến mạch chờ thêm một chu kỳ. Có 12 lượt thử thuộc bốn nhóm, tối đa ba lượt trong mỗi nhóm. Xem [lịch chuyển trạng thái](../../performance/phase2/results/local-r-20261214/B2/R/1/events.csv).
+Ở lượt B2 đầu tiên, MySQL nhận kết nối lại ở giây 61,254, readiness trả 200 ở giây 65,471 và mạch đóng ở giây 74,733. [Lịch chuyển trạng thái](../../performance/phase2/results/local-r-20261215/B2/R/1/events.csv) ghi nhận 12 lượt thử Half-Open. Ở giây 64,433, một lượt thử gặp JDBCConnectionException khiến mạch mở trở lại. Khoảng chờ 10 giây giải thích vì sao readiness đã trả 200 mà danh mục vẫn bị chặn. Mạch chỉ đóng sau ba lượt thử thành công.
 
 | Cặp | DB mất (s) | A · lượt | B2 · lượt | Giảm |
 | --- | ---: | ---: | ---: | ---: |
-| 1 | 30,475 | 305 | 20 | 93,44% |
-| 2 | 30,449 | 305 | 13 | 95,74% |
-| 3 | 31,048 | 310 | 21 | 93,23% |
+| 1 | 30,255 | 303 | 21 | 93,07% |
+| 2 | 30,863 | 309 | 20 | 93,53% |
+| 3 | 30,468 | 305 | 20 | 93,44% |
 
-Mức giảm qua ba cặp là 93,44 (93,23–95,74)% theo trung vị và khoảng min–max. [Bảng từng lượt](../../performance/phase2/results/local-r-20261214/comparison.csv) và [cửa sổ ghép cặp](../../performance/phase2/results/local-r-20261214/paired.csv) cho phép tính lại. Mỗi thư mục có số liệu thô, cấu hình, trạng thái và số đo sau tải. Chạy `python performance/phase2/reliability/report.py performance/phase2/results/local-r-20261214` để dựng lại.
+Mức giảm trung vị là 93,44%, dao động từ 93,07% đến 93,53%. Xem [bảng từng lượt](../../performance/phase2/results/local-r-20261215/comparison.csv) và [cửa sổ ghép cặp](../../performance/phase2/results/local-r-20261215/paired.csv). Chạy `python performance/phase2/reliability/report.py performance/phase2/results/local-r-20261215` để dựng lại bảng và biểu đồ.
 
 ### Chi phí và giới hạn
 
-Tổng GET đúng là **2.563/3.600** trên A và **2.274/3.600** trên B2. B2 tránh được nhiều lần truy cập DB khi mất kết nối, nhưng có ít hơn 289 phản hồi đúng. Cả ba cặp đều dùng thời gian Open 10 giây. Nếu ưu tiên phục vụ khách ngay sau phục hồi, cần thử thời gian Open ngắn hơn trong một thí nghiệm riêng.
+Tổng GET đúng là **2.609/3.600** trên A và **2.268/3.600** trên B2. B2 có ít hơn 341 phản hồi đúng. Bản A phục hồi sau 0,299 đến 4,817 giây, dao động lớn hơn B2. Ba cặp chưa đủ để kết luận về mức chênh lệch ở môi trường khác. Cả ba cặp đều dùng thời gian Open 10 giây. Nếu ưu tiên phục vụ khách ngay sau phục hồi, cần thử thời gian Open ngắn hơn trong một thí nghiệm riêng.
 
 Mạch giảm số lần chờ lấy kết nối nhưng vẫn có thể trả 503 khi DB đã lên. Khi mở, mạch đợi 10 giây rồi mới cho thử theo request tiếp theo. Nếu cả ba lượt thử đều thành công, mạch đóng. Một lỗi hạ tầng có thể mở lại mạch ngay. Cần xem p95 riêng của GET đúng vì nhiều lỗi trả nhanh làm p95 tổng hợp giảm. Readiness thêm tối đa một truy vấn mỗi giây theo lịch đo. Pool bận cũng có thể làm probe báo DOWN khi MySQL vẫn chạy. Một cửa sổ lỗi ngắn hoặc ngưỡng quá thấp có thể chặn nhầm lượt đọc tốt.
 
-Trong cả sáu lượt, mỗi lần mua sau phục hồi tạo một đơn 201, một dòng có giá 890.000 đồng, đúng một SALE, không có hoàn. KB-001 giảm từ 20 xuống 19, MS-001 giữ nguyên 35. Lượt mua nằm ngoài thời gian phát tải. Chưa kiểm chứng giao thoa với hạn mức ghi của B3.
+Trong cả sáu lượt, mỗi lần mua sau phục hồi tạo một đơn 201, một dòng có giá 890.000 đồng, đúng một SALE, không có hoàn. KB-001 giảm từ 20 xuống 19, MS-001 giữ nguyên 35. Lượt mua nằm ngoài thời gian phát tải. Sáu lượt này chỉ so sánh A và B2, không bật giới hạn ghi của B3.
 
 ## Kiểm thử và bằng chứng
 
@@ -115,7 +115,9 @@ Trong cả sáu lượt, mỗi lần mua sau phục hồi tạo một đơn 201,
 | R-07, R-08 | Cưỡng bức Open khi DB khỏe, xác nhận ready 200, đặt đơn 201 và đọc được phiếu kho. 50 GET trải đều trên ba đường dẫn bị từ chối, số lượt vào adapter giữ nguyên. |
 | Pool bận | [Kiểm thử Hikari](../../src/test/java/vn/edu/sales/infrastructure/persistence/JdbcDatabaseProbeTest.java) giữ hết kết nối trong pool một suất, kiểm tra probe trả về trước timeout chờ pool. |
 
-`clean verify` trên bản đo B2 có 146 Surefire và 2 Failsafe, bản A có 135 và 2, không lỗi và không bỏ qua. Python B2 có 28 kiểm thử trong scripts, 2 kiểm thử báo cáo Pha 1 và 3 kiểm thử bộ đo R. Docker Compose dùng MySQL 8.4 đã qua bốn lệnh `verify_mysql.py` gồm cả checkout cạnh tranh 201/409. Docker dùng JAR build trên máy với cùng JRE 21 vì bước tải thư viện Maven trong Docker gặp lỗi DNS. Lượt Docker tách riêng với sáu lượt đo trên MySQL 8.0.46.
+`clean verify` trên B2 có 160 Surefire và 2 Failsafe, bản A có 135 và 2, không lỗi và không bỏ qua. Python B2 có 28 kiểm thử trong scripts, 2 kiểm thử báo cáo Pha 1 và 3 kiểm thử bộ đo R.
+
+Trên Docker Compose với MySQL 8.4 và JRE 21, JAR B2 dùng cho đợt đo này đã qua bốn lệnh `verify_mysql.py`. Hai yêu cầu checkout đồng thời trên cùng giỏ trả 201 và 409, tạo một đơn, một SALE, tồn giảm từ 17 còn 15 và giỏ trống. Readiness trả UP. Kiểm tra Docker chạy riêng sau sáu lượt đo trên MySQL 8.0.46.
 
 ## Demo 100 giây
 

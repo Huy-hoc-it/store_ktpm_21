@@ -133,7 +133,11 @@ def history_reads():
 
 
 def read_delta(before, after):
-    return {
-        key: tuple(current - prior for current, prior in zip(counts, before.get(key, (0, 0, 0))))
-        for key, counts in after.items() if counts[0] > before.get(key, (0, 0, 0))[0]
-    }
+    deltas = {}
+    for key, counts in after.items():
+        previous = before.get(key, (0,) * len(counts))
+        if len(previous) != len(counts):
+            raise ValueError(f"Inconsistent SQL statistics for {key}")
+        if counts[0] > previous[0]:
+            deltas[key] = tuple(count - prior for count, prior in zip(counts, previous, strict=True))
+    return deltas

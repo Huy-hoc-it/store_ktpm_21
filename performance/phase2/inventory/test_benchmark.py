@@ -1,13 +1,34 @@
 """Regression checks for the benchmark against a disposable MySQL deployment."""
 
+import csv
 import os
+import subprocess
+import sys
+import tempfile
 import unittest
+from io import StringIO
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from requests import ReadTimeout
 
-from benchmark import audit_run, measure_request, state
-from support import Store, sql
+from benchmark import audit_run, measure_contention, measure_reads, measure_request, state
+from support import Store, seed_history, sql
+
+
+class BenchmarkCliTest(unittest.TestCase):
+    def test_negative_repeat_offset_is_rejected_before_the_run(self):
+        script = Path(__file__).with_name("benchmark.py")
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "results"
+            result = subprocess.run([
+                sys.executable, "-B", str(script), "--version", "B4", "--sha", "test",
+                "--environment", "CLI validation", "--repeat-offset", "-1", "--output", str(output),
+            ], capture_output=True, text=True)
+            self.assertEqual(2, result.returncode, result.stderr)
+            self.assertIn("repeat-offset must be non-negative", result.stderr)
+            self.assertFalse(output.exists())
 
 
 class BenchmarkTest(unittest.TestCase):
@@ -47,3 +68,34 @@ class BenchmarkTest(unittest.TestCase):
         self.assertTrue(audit["audit_valid"], audit)
         self.assertEqual((1, 0), (audit["committed_adjustments"], audit["committed_sales"]))
         self.assertEqual(11, audit["final"]["stock_quantity"])
+
+    def test_contention_records_the_same_repeat_in_csv_and_summary(self):
+        args = SimpleNamespace(sizes=[1000], concurrent_requests=1, timeout=6, base_url=self.store.base_url)
+        for repeat in (1, 2, 3):
+            with self.subTest(repeat=repeat):
+                output = StringIO()
+                writer = csv.DictWriter(output, fieldnames=["scenario", "repeat", "status"], extrasaction="ignore")
+                writer.writeheader()
+                result = measure_contention(args, self.store, self.admin, writer, repeat=repeat)
+                output.seek(0)
+                rows = list(csv.DictReader(output))
+                self.assertEqual(8, len(rows))
+                self.assertEqual({("contention", str(repeat), "201")},
+                                 {(row["scenario"], row["repeat"], row["status"]) for row in rows})
+                self.assertEqual(repeat, result["repeat"])
+                self.assertTrue(result["audit_valid"], result["errors"])
+
+    def test_history_reports_count_and_page_query_timings(self):
+        seed_history(self.product, 1000)
+        args = SimpleNamespace(version="B4", traverse_limit=0)
+        result = measure_reads(args, self.store, self.admin, self.product)
+        self.assertEqual(1000, result["legacy"]["rows"])
+        for page in ("first", "deep"):
+            with self.subTest(page=page):
+                self.assertEqual(100, result[page]["rows"])
+                count = result[page]["sql"]["count"]
+                select = result[page]["sql"]["page"]
+                self.assertEqual((1, 1, 1000), (count["calls"], count["rows_sent"], count["rows_examined"]))
+                self.assertEqual((1, 100), (select["calls"], select["rows_sent"]))
+                self.assertGreater(count["duration_ms"], 0)
+                self.assertGreater(select["duration_ms"], 0)

@@ -227,7 +227,7 @@ def measure_reads(args, store, admin, product):
     return summary
 
 
-def measure_contention(args, store, admin, raw):
+def measure_contention(args, store, admin, raw, *, repeat):
     customer = store.customer()
     product = store.product(admin)
     seed_history(product, max(args.sizes))
@@ -251,13 +251,14 @@ def measure_contention(args, store, admin, raw):
     locks_after = row_lock_totals()
     samples = sorted((sample for group in result for sample in group), key=lambda row: row["t_start_ms"])
     for index, sample in enumerate(samples):
-        raw.writerow({"scenario": "contention", "history_size": initial["n"], "repeat": 1, "sequence": index, **sample})
+        raw.writerow({"scenario": "contention", "history_size": initial["n"], "repeat": repeat,
+                      "sequence": index, **sample})
     purchases = summarize_samples([row for row in samples if row["operation"] == "purchase"])
     adjustments = summarize_samples([row for row in samples if row["operation"] == "adjustment"])
     audit = reconcile(product, initial, samples)
     all_confirmed = all(row["status"] == 201 for row in samples)
     return {
-        "buyers": 4, "admins": 4, "purchases": purchases, "adjustments": adjustments,
+        "repeat": repeat, "buyers": 4, "admins": 4, "purchases": purchases, "adjustments": adjustments,
         "elapsed_seconds": elapsed,
         "committed_per_second": len(samples) / elapsed if audit["audit_valid"] and all_confirmed else None,
         "mysql_row_lock_waits": locks_after["Innodb_row_lock_waits"] - locks_before["Innodb_row_lock_waits"],
@@ -282,9 +283,12 @@ def main():
     parser.add_argument("--container")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    args.base_url = os.environ["INVENTORY_BASE_URL"]
     if min(*args.sizes, args.requests, args.repeats, args.timeout) <= 0 or max(args.sizes) > 100000:
         parser.error("use history sizes 1–100000 and positive request, repeat and timeout values")
+    if args.repeat_offset < 0:
+        parser.error("repeat-offset must be non-negative")
+    first_repeat = args.repeat_offset + 1
+    args.base_url = os.environ["INVENTORY_BASE_URL"]
     args.output.mkdir(parents=True, exist_ok=False)
     store = Store(args.base_url)
     with store.session, (args.output / "requests.csv").open("w", newline="", encoding="utf-8", buffering=1) as output:
@@ -308,7 +312,9 @@ def main():
                 "version": args.version, "sha": args.sha, "runner_sha": runner_sha,
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
                 "sizes": args.sizes, "requests": args.requests, "repeats": args.repeats,
-                "repeat_offset": args.repeat_offset, "sequential_clients": 1, "contention_clients": 8,
+                "repeat_offset": args.repeat_offset, "sequential_clients": 1,
+                "contention_clients": 8 if args.concurrent_requests else 0,
+                "contention_repeat": first_repeat if args.concurrent_requests else None,
                 "fixture": "stock 10 with alternating +1/-1 movements", "warmup_seconds": 30,
                 "http_timeout_seconds": args.timeout, "base_url": args.base_url}
         (args.output / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
@@ -316,7 +322,7 @@ def main():
         read_runs = {}
         for size in args.sizes:
             results = []
-            for repeat in range(args.repeat_offset + 1, args.repeat_offset + args.repeats + 1):
+            for repeat in range(first_repeat, first_repeat + args.repeats):
                 result, product, reference = measure_adjustments(args, store, admin, size, repeat, raw)
                 results.append(result)
                 output.flush()
@@ -333,7 +339,7 @@ def main():
         (args.output / "history_reads.json").write_text(json.dumps(read_runs, indent=2), encoding="utf-8")
         (args.output / "explain.json").write_text(json.dumps(plans(product, reference), indent=2), encoding="utf-8")
         if args.concurrent_requests:
-            contention = measure_contention(args, store, admin, raw)
+            contention = measure_contention(args, store, admin, raw, repeat=first_repeat)
             (args.output / "contention.json").write_text(json.dumps(contention, indent=2), encoding="utf-8")
         with (args.output / "summary.csv").open("w", newline="", encoding="utf-8") as stream:
             fields = ["history_size", "repeat", "samples", "successes", "p50_ms", "p95_ms", "p99_ms",

@@ -22,7 +22,7 @@ $env:INVENTORY_MONITOR_PASSWORD = $env:MYSQL_ROOT_PASSWORD
 $env:INVENTORY_EXPECTED_ROWS = '1001'
 python -B performance/phase2/inventory/test_adjustment.py
 
-# Sau khi trỏ các biến vào môi trường B4, chạy đủ 12 bài kiểm thử.
+# Sau khi trỏ các biến vào môi trường B4, chạy bộ kiểm thử đầy đủ.
 $env:INVENTORY_EXPECTED_ROWS = '1'
 python -B -m unittest discover -s performance/phase2/inventory -p "test_*.py" -v
 ```
@@ -48,6 +48,8 @@ python -B performance/phase2/inventory/kaggle_compare.py \
 
 Runner ghim SHA của A và B4, build mỗi bản một lần, luân phiên A–B4, B4–A, A–B4. Mỗi lượt có JVM và schema thử mới, 30 giây làm nóng, 100 lần điều chỉnh cho từng kích cỡ và tải 8 client. Runner ghi cấu hình chung vào `environment.json`. Chỉ đưa `valid_for_comparison=true` vào phép tính, đồng thời công bố các lượt lỗi và chạy lại cả cặp khi thiếu lượt hợp lệ.
 
+Runner lấy được thời gian của `COUNT(*)` và truy vấn lấy trang ngay khi SQL xuất hiện lần đầu trong Performance Schema. Các trường đếm và thời gian được lưu riêng trong `history_reads.json`.
+
 ### Chạy từng bản khi đã có JAR và schema
 
 1. Khởi động MySQL 8 và JDK 21 theo hướng dẫn của repo. Chọn Accelerator None, lưu thông tin cấu hình, cài thư viện trong `requirements.txt` và clone bản phát tải B4 một lần.
@@ -68,7 +70,7 @@ python -B performance/phase2/inventory/benchmark.py \
   --output "/kaggle/working/inventory-A"
 ```
 
-5. Lặp với `--version B4`, đúng SHA bản B4 và một thư mục mới. Dùng JAR mới và cùng cách cấp dữ liệu. Để xen kẽ thứ tự chạy, dùng `--repeats 1` với thư mục riêng ở từng lượt rồi tổng hợp tối thiểu ba lượt. Đo lại hoàn chỉnh kiểu chạy nếu một lượt có tải nền hoặc môi trường thay đổi.
+5. Lặp với `--version B4`, đúng SHA bản B4 và một thư mục mới. Dùng JAR mới và cùng cách cấp dữ liệu. Để xen kẽ thứ tự chạy, dùng `--repeats 1` và `--repeat-offset 0`, `1`, `2` lần lượt cho ba lượt của mỗi phiên bản. Dùng thư mục riêng cho từng lượt. Nếu chạy nhiều lượt tuần tự trong cùng một lần gọi, kịch bản tám client chạy một lần và mang số lượt đầu tiên, bằng `repeat_offset + 1`. Đo lại cả cặp nếu một lượt có tải nền hoặc môi trường thay đổi.
 6. Sau khi thu thập, so sánh số dòng trên mỗi POST, p50/p95/p99, giao dịch MySQL và số đơn/số phiếu đã đối soát. Lưu thông tin CPU, phiên bản Java, tham số HikariCP, SHA bộ phát tải và lịch chạy kèm đầu ra.
 
 ## Đọc báo cáo
@@ -78,7 +80,7 @@ python -B performance/phase2/inventory/benchmark.py \
 | `requests.csv` | Từng POST sau làm nóng, gồm cả tải đồng thời, trạng thái HTTP, mã lỗi, timeout và lỗi kết nối |
 | `adjustments.json` | Ba lượt trên mỗi kích cỡ, dòng MySQL gửi/xem xét, tồn kho trước/sau, RSS trước/sau và thời gian giao dịch MySQL |
 | `history_reads.json` | Thời gian, kích thước và số dòng của GET cũ, trang đầu và trang sâu. Tách số dòng và thời gian SQL của COUNT và SELECT trang. Thử tải đủ qua các trang bằng `--traverse-limit` |
-| `contention.json` | Bốn khách mua và bốn admin cùng thao tác. Có số đơn, phiếu, p95 và chờ khóa InnoDB trong cửa sổ đo |
+| `contention.json` | Bốn khách mua và bốn admin cùng thao tác. Trường `repeat` trùng với các hàng tải đồng thời trong `requests.csv` và `contention_repeat` trong `metadata.json`. Có số đơn, phiếu, p95 và chờ khóa InnoDB trong cửa sổ đo |
 | `explain.json` | Kế hoạch truy vấn cả lịch sử và tra theo mã phiếu tại MySQL |
 | `metadata.json` | SHA ứng dụng, thông số phía client và phiên bản môi trường |
 | `summary.csv`, `audit.json` | Tổng hợp từng lượt, p50/p95/p99, tính hợp lệ và đối soát từng lượt gửi theo ID đã commit |

@@ -1,6 +1,20 @@
 # Kết quả kiểm thử và đo B4
 
-Thực hiện ngày 14/12/2026 trên Docker Desktop với MySQL 8.4.13 và Java 21. Các phép đo dưới đây thuộc lượt chẩn đoán trên máy nhóm. Mục tiêu nghiệm thu hiệu năng của [đặc tả B4](../../../docs/phase2/04-inventory.md) cần được đo trên Kaggle CPU. [Cách chạy lại](README.md)
+Nhóm chạy kiểm thử ngày 14–15/12/2026 trên Docker Desktop với MySQL 8.4.13 và Java 21. Các phép đo dưới đây thuộc lượt chẩn đoán trên máy nhóm. Mục tiêu nghiệm thu hiệu năng của [đặc tả B4](../../../docs/phase2/04-inventory.md) cần được đo trên Kaggle CPU. [Cách chạy lại](README.md)
+
+Các ngày 07, 09 và 11/12 trong lịch sử Git của B4 là mốc kế hoạch. Sau khi chỉnh ngày Git, commit `d3c8008` trong báo cáo và `metadata.json` tương ứng với `f0ccb29`, còn commit nền `e09d599` của lượt xác minh ngày 15/12 tương ứng với `450f7d1`. Nội dung tệp trong mỗi cặp commit giống nhau. Các tệp đo giữ nguyên SHA và thời điểm chạy thực tế.
+
+## Xác minh hai lỗi bộ đo ngày 15/12/2026
+
+Chạy ba lượt B4 trên Docker Desktop, mỗi lượt dùng JVM và schema mới. Kiểm tra Performance Schema chưa có thống kê SQL phân trang trước khi chạy. Mỗi lượt thực hiện 100 POST tuần tự trên từng mức lịch sử 1.000, 10.000, 50.000 và 100.000 phiếu, rồi chạy tải tám client với hai yêu cầu mỗi client.
+
+| Lượt | POST tuần tự | POST đồng thời | Kết quả đối soát |
+| ---: | ---: | ---: | --- |
+| 1 | 400 | 16 | Khớp toàn bộ |
+| 2 | 400 | 16 | Khớp toàn bộ |
+| 3 | 400 | 16 | Khớp toàn bộ |
+
+Cả 1.248 phản hồi đều trả HTTP 201. Mỗi lần điều chỉnh tuần tự chỉ đọc một dòng để tìm phiếu. Cả ba lượt có đủ chín tệp kết quả, lưu riêng thời gian SQL của `COUNT(*)` và lệnh lấy trang. Số lượt của tải đồng thời khớp giữa `requests.csv`, `contention.json` và `metadata.json`. Dữ liệu thô lưu cục bộ cùng SHA của commit nền và hàm băm các tệp bộ đo đã sửa. Đây là lượt xác minh bản sửa B4 trên Docker. Số liệu nghiệm thu A/B4 trên Kaggle CPU vẫn đang chờ.
 
 ## Kiểm tra sau khi sửa lỗi
 

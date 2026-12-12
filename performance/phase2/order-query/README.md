@@ -12,7 +12,7 @@
 | 100 đơn | 102 | 2 | 102 → 8 | 103 → 9 |
 | Vượt trang, `page=20&size=10` | 2 | 1 | 2 → 7 | 3 → 8 |
 
-[JdbcOrderPageReader](../../../src/main/java/vn/edu/sales/infrastructure/persistence/order/JdbcOrderPageReader.java) đếm trước, sau đó phân trang ID trong truy vấn con và JOIN các dòng hàng. Khi offset đã vượt tổng, chỉ cần đếm. Giao dịch đọc `REPEATABLE_READ` giữ cùng ảnh chụp cho cả hai bước. Trên máy thử, việc quản lý phiên và giao dịch thêm 6 lệnh mỗi lần đọc, nên tổng lệnh cho trang rỗng tăng. Chưa đo p95 trên Kaggle.
+[JdbcOrderPageReader](../../../src/main/java/vn/edu/sales/infrastructure/persistence/order/JdbcOrderPageReader.java) đếm trước, sau đó phân trang ID trong truy vấn con và JOIN các dòng hàng. Khi offset đã vượt tổng, chỉ cần đếm. Giao dịch đọc `REPEATABLE_READ` giữ cùng ảnh chụp cho cả hai bước. Trên máy thử, việc quản lý phiên và giao dịch thêm 6 lệnh mỗi lần đọc, nên tổng lệnh cho trang rỗng tăng.
 
 | Ca | Bằng chứng |
 | --- | --- |
@@ -25,7 +25,56 @@
 
 [Kiểm thử API](../../../src/test/java/vn/edu/sales/api/OrderQueryApiTest.java) và [kiểm thử lưu trữ](../../../src/test/java/vn/edu/sales/infrastructure/persistence/CartAndOrderSearchPersistenceTest.java) chạy cùng bộ hồi quy. Surefire đạt 139/139, Failsafe 2/2 và Python 29/29, không có ca bỏ qua. Cả bốn lượt [kiểm tra Docker Compose ở mục 2.2](../../../docs/phase2/05-evaluation.md) đều đạt. Hai checkout đồng thời trả 201 và 409, tạo một đơn, một SALE và dọn giỏ.
 
-## Chạy lại
+## Ngày 8 · Kaggle CPU
+
+**Ca chính đạt mục tiêu.** Khi admin đọc 100 đơn đầu trên 100.000 đơn, trung vị p95 giảm **54,48%** so với A. Thông lượng thành công tăng từ 11,883 lên 24,200 yêu cầu/giây. Cả 6 lượt của ca này đều không có lỗi.
+
+[Notebook](phase-2-order-query-performance-benchmark-cqrs.ipynb) dùng A `c5009257` và B1 `35c8191e` trong cùng [môi trường Kaggle](../results/Q-20261214T190558Z-ee587e/environment.json). Mỗi lượt khởi động JVM và tạo dữ liệu mới với seed `2101`. Sau 30 giây làm nóng, 20 client đọc liên tục trong 60 giây, timeout 6 giây, không thử lại.
+
+[Ma trận ban đầu](../results/Q-20261214T190558Z-ee587e/comparison.csv) có 3 cặp mỗi cấu hình. Bảng ghi trung vị p95 của các yêu cầu thành công, tính bằng ms. Dấu âm ở cột cuối nghĩa là B1 chậm hơn.
+
+| Người đọc | Đơn trong DB | Đơn/trang | A | B1 | Giảm p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Admin | 1.000 | 100 | 988,505 | 331,766 | 66,44% |
+| Admin | 10.000 | 100 | 1.102,995 | 571,613 | 48,18% |
+| Admin | 100.000 | 100 | 2.135,036 | 971,949 | 54,48% |
+| Khách | 100.000 | 20 | 901,815 | 375,229 | 58,39% |
+| Khách | 100.000 | 100 | 1.463,115 | 4.071,094 | −178,25% |
+
+Trong 104.713 yêu cầu chính, 104.712 trả đúng dữ liệu. [B1 lượt 2 của khách đọc 100 đơn](../results/Q-20261214T190558Z-ee587e/B1/me100-100000/2/summary.csv) có một timeout. Giữ mẫu này trong nhóm `all`. Hai lượt thử 5 client được lưu riêng trong `pilot`.
+
+### Kiểm chứng ca khách đọc 100 đơn
+
+Cùng phiên Kaggle, [hai cặp bổ sung](../results/Q-20261214T203454Z-81f9d7/comparison.csv) chạy B1–A rồi A–B1. Cả **17.047 yêu cầu** trả đúng JSON. Cả 4 lượt khớp dữ liệu và 13 phản hồi kiểm tra với lần đo gốc. Hai trung vị p95 lần lượt là 1.529,21 ms cho A và 476,44 ms cho B1, giảm **68,84%** trong hai cặp này.
+
+| Lượt | p95 A (ms) | p95 B1 (ms) | RPS A | RPS B1 | Hikari A bận / chờ | Hikari B1 bận / chờ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.473,144 | 4.071,094 | 17,333 | 7,417 | — | — |
+| 2 | 1.414,165 | 4.126,596 | 18,000 | 7,383 | — | — |
+| 3 | 1.463,115 | 455,717 | 17,233 | 128,150 | — | — |
+| 4 | 1.552,279 | 483,628 | 16,583 | 121,867 | 10 / 9 | 4 / 0 |
+| 5 | 1.506,141 | 469,245 | 17,333 | 128,333 | 10 / 9 | 4 / 0 |
+
+Hai cột cuối là trung vị số kết nối bận và số luồng chờ. Dấu — nghĩa là chưa đo. [Bộ đo bổ sung](../results/Q-20261214T203454Z-81f9d7/runner.py) ghi 240 mẫu Hikari qua JMX và CPU của MySQL. Vì đã thêm quan sát, giữ riêng kết quả ba cặp ban đầu và hai cặp bổ sung. `me100-100000` có cả lượt nhanh lẫn lượt chậm, chưa đủ căn cứ kết luận B1 luôn nhanh hơn A.
+
+**Kiểm tra nguyên nhân.** Trong [lượt 4](../results/Q-20261214T203454Z-81f9d7/B1/me100-100000/4/explain.json) và [lượt 5](../results/Q-20261214T203454Z-81f9d7/B1/me100-100000/5/explain.json), MySQL dùng chỉ mục `uk_order_items_order_product` để lấy dòng hàng theo 100 ID đơn. Cả hai lượt có lúc phải chờ kết nối, nhưng trung vị là 0. Bộ đếm trong `sql.csv` dùng để xem chi phí truy vấn. Số yêu cầu và tỷ lệ lỗi lấy từ `requests.csv`.
+
+Ở ô 8 của [notebook](phase-2-order-query-performance-benchmark-cqrs.ipynb), một schema B1 riêng giữ thống kê của `order_items` lúc còn rỗng rồi nạp 300.000 dòng. Sau đó chỉ cập nhật thống kê bằng `ANALYZE TABLE order_items` trên cùng dữ liệu. Mỗi trạng thái có một lần gọi chuẩn bị và 7 GET đơn lẻ.
+
+| Thống kê của bảng dòng hàng | Cách JOIN | Dòng kiểm tra mỗi lệnh lấy trang | Trung vị 7 GET |
+| --- | --- | ---: | ---: |
+| Còn cũ | Quét 300.000 dòng hàng và dùng hash join | 300.500 | 324,375 ms |
+| Đã cập nhật | Tra chỉ mục theo ID đơn | 800 | 30,291 ms |
+
+Dữ liệu và JSON giữ nguyên. Thí nghiệm tái hiện được mức chậm tương tự hai lần gọi đơn lẻ trước lượt 1 và 2 của B1 (341,148 và 296,080 ms). Hai lượt đó thiếu `EXPLAIN` và số liệu Hikari nên chưa thể xác nhận nguyên nhân cụ thể. Không đưa các GET đối chứng vào p95 chịu tải.
+
+### Tái lập phép đo Kaggle
+
+1. Chạy ô 1–6 theo [notebook](phase-2-order-query-performance-benchmark-cqrs.ipynb), kiểm tra `PILOT PASS` trước ô 5. ZIP ô 6 có sẵn thư mục mã lần đo, giải nén vào `performance/phase2/results/`.
+2. Giữ nguyên phiên, chạy ô 7 sau khi có đủ 5 cấu hình. ZIP ô 7 chứa trực tiếp các tệp, giải nén vào `performance/phase2/results/<mã ZIP>/`. Mỗi đường dẫn chỉ chứa mã lần đo một lần. Kiểm tra `parent_run` trong [môi trường bổ sung](../results/Q-20261214T203454Z-81f9d7/environment.json).
+3. Ô 8 chạy thí nghiệm SQL độc lập sau ô 7. Để chuẩn hóa **một đợt đo mới**, chạy `ANALYZE TABLE orders, order_items` sau khi nạp dữ liệu ở cả A và B1, trước khi làm nóng. Ghi SHA bộ đo mới và giữ số liệu tách khỏi các lượt trên.
+
+## Chạy lại kiểm thử cục bộ
 
 Từ thư mục gốc của B1, dùng JDK 21, Python 3.10+ và Docker. Mỗi lần chạy tạo một MySQL 8.4 riêng trên cổng ngẫu nhiên của localhost, khởi động JAR với Flyway và dừng cả hai khi kết thúc. Dữ liệu gồm 1 admin, 2 khách, 150 đơn và 450 dòng hàng. Q-06 chỉ đổi trạng thái sau khi so JSON và đếm SQL. Không dùng bộ dữ liệu này để đối soát kho hay đo p95.
 

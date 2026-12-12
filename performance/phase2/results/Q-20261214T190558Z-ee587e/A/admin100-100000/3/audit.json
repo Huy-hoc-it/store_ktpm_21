@@ -1,0 +1,29 @@
+{
+  "before": {
+    "orders": 100000,
+    "lines": 300000,
+    "sale": 300000,
+    "reversals": 0,
+    "units": 700000,
+    "stock": 4300000,
+    "negative": 0,
+    "checksum": 215040896739913,
+    "customer_orders": 24975
+  },
+  "after": {
+    "orders": 100000,
+    "lines": 300000,
+    "sale": 300000,
+    "reversals": 0,
+    "units": 700000,
+    "stock": 4300000,
+    "negative": 0,
+    "checksum": 215040896739913,
+    "customer_orders": 24975
+  },
+  "audit_valid": true,
+  "reason": "ok",
+  "outcomes": {
+    "ok": 722
+  }
+}

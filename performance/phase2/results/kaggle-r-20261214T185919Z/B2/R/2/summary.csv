@@ -1,0 +1,13 @@
+kind,route,outcome,n,seconds,rps,share,p50_ms,p95_ms,p99_ms
+catalog,/api/products/{id},all,1200,120,10.0,1.0,5.907,8.128,20.674
+catalog,/api/products/{id},CATALOG_CIRCUIT_OPEN,418,120,3.4833,0.348333,3.062,4.18,4.737
+catalog,/api/products/{id},CATALOG_UNAVAILABLE,19,120,0.1583,0.015833,47.013,806.799,806.799
+catalog,/api/products/{id},ok,763,120,6.3583,0.635833,6.395,8.26,9.296
+db,SELECT 1,all,600,120,5.0,1.0,2.232,4.401,5.981
+db,SELECT 1,DOWN,157,120,1.3083,0.261667,1.548,2.626,4.393
+db,SELECT 1,UP,443,120,3.6917,0.738333,2.341,4.576,6.391
+live,/api/health,all,120,120,1.0,1.0,3.403,5.315,6.679
+live,/api/health,ok,120,120,1.0,1.0,3.403,5.315,6.679
+ready,/api/health/ready,all,120,120,1.0,1.0,5.017,804.713,805.89
+ready,/api/health/ready,down,34,120,0.2833,0.283333,803.892,805.89,808.692
+ready,/api/health/ready,ok,86,120,0.7167,0.716667,4.518,6.469,275.077

@@ -1,10 +1,10 @@
 # B2 · Khi nào khách xem được hàng trở lại?
 
-Tú · Nhánh `phase2/reliability` · [Đặc tả](02-reliability.md) · [Tái lập phép đo](../../performance/phase2/reliability/README.md) · [Dữ liệu từng lượt](../../performance/phase2/results/local-r-20261215/)
+Tú · Nhánh `phase2/reliability` · [Đặc tả](02-reliability.md) · [Tái lập phép đo](../../performance/phase2/reliability/README.md) · [Dữ liệu Kaggle](../../performance/phase2/results/kaggle-r-20261214T185919Z/) · [Dữ liệu máy cá nhân](../../performance/phase2/results/local-r-20261215/)
 
-**Kết quả trên máy cá nhân.** B2 giảm trung vị **93,44%** số lượt vào adapter danh mục trong cùng thời lượng mất kết nối MySQL. Readiness báo 503 muộn hơn phép kiểm tra MySQL độc lập **0,646 giây** theo trung vị. Khi MySQL hoạt động lại, ba GET đúng liên tiếp xuất hiện sau **13,481 giây** ở B2 và **4,085 giây** ở A. Tính trên từng cặp rồi lấy trung vị, B2 phục vụ ổn định muộn hơn A **9,40 giây**.
+**Kaggle CPU · 15/12/2026.** Khi MySQL hoạt động lại, khách nhận được ba phản hồi đúng liên tiếp sau **12,375 giây trên B2** và **3,686 giây trên A** theo trung vị. Trong cùng thời lượng mất kết nối, B2 giảm **95,24%** lượt vào adapter danh mục và readiness báo lỗi sau **1,607 giây**. Cả ba cặp đều đạt ba mục tiêu của kịch bản R.
 
-**3/3 cặp** đạt đồng thời ba mốc cục bộ gồm phát hiện trong 3 giây, phục hồi trong 15 giây và giảm ít nhất 70% lượt vào adapter. Chưa có số đo trên Kaggle CPU và bản tích hợp C. [Notebook Kaggle](../../performance/phase2/reliability/Kaggle-B2.ipynb) dùng cùng hai SHA với báo cáo này.
+Mạch bảo vệ được kết nối khi DB gặp sự cố. Đổi lại, trong 3.600 GET mỗi bản, B2 trả **ít hơn 287 phản hồi đúng**. Thời gian chờ trước lần thử kế tiếp làm khách phải đợi thêm ngay cả khi MySQL đã nhận truy vấn. Cả sáu đơn mua sau phục hồi đều khớp với kho. Kết quả này chỉ áp dụng cho cặp A và B2. Bản tích hợp C chưa được đo.
 
 Đợt 15/12/2026 đo lại sau khi tách phần xử lý trạng thái mạch và cập nhật kiểm thử. [Báo cáo lần trước](https://github.com/Huy-hoc-it/store_ktpm_21/blob/537abe922ebf92cce52f2d99714085e9b2086404/docs/phase2/02-reliability-report.md) và [dữ liệu B2 ea11f99](../../performance/phase2/results/local-r-20261214/) được lưu riêng.
 
@@ -36,13 +36,69 @@ flowchart LR
 
 ## Cách đọc số liệu
 
-Đối chứng [A · c500925](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354). Ứng dụng B2 và bộ đo chung cho cả hai ở [3aee595](https://github.com/Huy-hoc-it/store_ktpm_21/tree/3aee595d71d0ffd98a0fbf58d15ca542411e1d19). Windows, Intel Core i7-14700HX, 28 luồng, RAM 16 GiB, JDK 21.0.8, Maven 3.9.11, MySQL 8.0.46, Python 3.13.0. Mỗi lượt có JVM mới và DB tạm. Hikari 10 kết nối, timeout lấy kết nối 800 ms, kiểm tra 500 ms. Cả A và B2 dùng bộ thông số đo này.
+Đối chứng [A · c500925](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354). Ứng dụng B2 và bộ đo chung cho cả hai ở [3aee595](https://github.com/Huy-hoc-it/store_ktpm_21/tree/3aee595d71d0ffd98a0fbf58d15ca542411e1d19). Mỗi lượt có JVM mới và DB tạm. Hikari 10 kết nối, timeout lấy kết nối 800 ms, kiểm tra 500 ms. Cả A và B2 dùng bộ thông số đo này.
 
 Mỗi lượt làm nóng 30 giây rồi gửi 10 GET chi tiết mỗi giây trong 120 giây. Yêu cầu dừng DB ở giây 30 và khởi động ở giây 60. Dùng kết nối riêng chạy `SELECT 1` mỗi 200 ms. Mốc DB mất và DB lên là lúc nhận kết quả tương ứng, có sai số lấy mẫu và thời gian kết nối. Readiness và liveness có lịch riêng 1 Hz. A chưa có readiness.
 
 Trong cửa sổ đo, chỉ GET chi tiết dùng `findById`. Dòng mở giao dịch của JpaTransactionManager ghi nhận lượt vào JPA trước khi mượn kết nối. Một lần vào có thể thất bại trước khi MySQL nhận SQL. Đối chiếu với log mạch và số GET trừ số bị ngắt. Khi so hai lượt, bắt đầu ở mốc DB mất của từng lượt rồi dùng thời lượng ngắn hơn trong cặp. Tỷ lệ giảm được tính trên cặp trước khi lấy trung vị.
 
+## Kết quả trên Kaggle CPU
+
+[Notebook](../../performance/phase2/reliability/Kaggle-B2.ipynb) phiên bản 1 chạy trong 24 phút 20 giây, gồm cài đặt, kiểm thử, hai lượt thử ngắn và sáu lượt chính. Cả ba cặp dùng [cùng máy Linux](../../performance/phase2/results/kaggle-r-20261214T185919Z/environment.json) với Intel Xeon 2,20 GHz, 4 CPU, giới hạn RAM 30 GiB, JDK 21.0.13.1, Maven 3.9.11, MySQL 8.0.46 và Python 3.13.18. Tên thư mục ghi giờ UTC. Lúc bắt đầu đo là 01:59:19 ngày 15/12/2026 theo giờ Việt Nam.
+
+### Ba cặp đo
+
+Mỗi cặp dùng khoảng DB mất ngắn hơn trong hai lượt. Hai cột lượt vào adapter chỉ đếm trong khoảng này. Ba cột thời gian cuối tính bằng giây. Phát hiện tính từ khi MySQL mất kết nối đến khi readiness trả 503. GET ổn định tính từ khi MySQL lên đến khi hoàn tất GET đúng thứ ba liên tiếp.
+
+| Cặp theo thứ tự chạy | DB mất chung (s) | A vào adapter | B2 vào adapter | Giảm | B2 phát hiện | A ổn định | B2 ổn định |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [1 · A → B2](../../performance/phase2/results/kaggle-r-20261214T185919Z/timeline-1.svg) | 31,412 | 315 | 23 | 92,70% | 0,804 | 3,686 | 13,160 |
+| [2 · B2 → A](../../performance/phase2/results/kaggle-r-20261214T185919Z/timeline-2.svg) | 31,415 | 315 | 15 | 95,24% | 1,607 | 3,692 | 12,365 |
+| [3 · A → B2](../../performance/phase2/results/kaggle-r-20261214T185919Z/timeline-3.svg) | 31,431 | 315 | 15 | 95,24% | 1,608 | 3,480 | 12,375 |
+
+Cả ba cặp đều phát hiện trong 3 giây, phục hồi trong 15 giây và giảm ít nhất 70% lượt vào adapter. Kể cả cặp có mức giảm thấp nhất, B2 vẫn tránh được 292 trong 315 lượt. A3 có 317 lượt trong toàn bộ thời gian DB mất và 315 lượt khi rút ngắn cho khớp B2. [Bảng ghép cặp](../../performance/phase2/results/kaggle-r-20261214T185919Z/paired.csv) khớp với [kết quả tính trực tiếp trong notebook](../../performance/phase2/results/kaggle-r-20261214T185919Z/paired.json).
+
+![Kaggle, cặp 1. Thời gian mất kết nối MySQL, readiness, trạng thái mạch, số lượt vào adapter và GET đúng theo giây](../../performance/phase2/results/kaggle-r-20261214T185919Z/timeline-1.svg)
+
+Ở [B2 lượt 1](../../performance/phase2/results/kaggle-r-20261214T185919Z/B2/R/1/recovery.json), MySQL nhận truy vấn lại ở giây 61,647. Mạch cho thử ở giây 63,701. Một lần thử gặp `JDBCConnectionException` khiến mạch mở lại ở giây 64,503. Readiness đã trả 200 ở giây 65,271, nhưng đến giây 74,602 mạch mới cho thử tiếp. Sau ba GET thành công, mạch đóng ở giây 74,806. [Các lần chuyển trạng thái](../../performance/phase2/results/kaggle-r-20261214T185919Z/B2/R/1/events.csv) giải thích gần 10 giây chênh lệch giữa lúc readiness báo UP và lúc khách đọc được hàng ổn định.
+
+### Kết quả của 7.200 GET
+
+| Lượt | GET gửi | 200 đúng | 500 | 503 DB | 503 mạch | Timeout | Bỏ lỡ | Vào adapter | Ready 503 / tổng |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [A1](../../performance/phase2/results/kaggle-r-20261214T185919Z/A/R/1/) | 1200 | 856 | 344 | 0 | 0 | 0 | 0 | 1200 | — |
+| [B2 · 1](../../performance/phase2/results/kaggle-r-20261214T185919Z/B2/R/1/) | 1200 | 755 | 0 | 27 | 418 | 0 | 0 | 782 | 34 / 120 |
+| [B2 · 2](../../performance/phase2/results/kaggle-r-20261214T185919Z/B2/R/2/) | 1200 | 763 | 0 | 19 | 418 | 0 | 0 | 782 | 34 / 120 |
+| [A2](../../performance/phase2/results/kaggle-r-20261214T185919Z/A/R/2/) | 1200 | 856 | 344 | 0 | 0 | 0 | 0 | 1200 | — |
+| [A3](../../performance/phase2/results/kaggle-r-20261214T185919Z/A/R/3/) | 1200 | 856 | 344 | 0 | 0 | 0 | 0 | 1200 | — |
+| [B2 · 3](../../performance/phase2/results/kaggle-r-20261214T185919Z/B2/R/3/) | 1200 | 763 | 0 | 19 | 418 | 0 | 0 | 782 | 34 / 120 |
+
+- A trả đúng 2.568/3.600 GET (71,33%). B2 trả đúng 2.281/3.600 (63,36%), thấp hơn 7,97 điểm phần trăm. Trung vị chênh lệch thời gian phục hồi giữa B2 và A theo từng cặp là **8,895 giây**.
+- B2 trả 65 lỗi `CATALOG_UNAVAILABLE` và 1.254 lỗi `CATALOG_CIRCUIT_OPEN`. Tổng số lượt mạch cho qua khớp với 2.346 lượt vào adapter. Không có lượt mới nào được nhận trong trạng thái Open. Cả ba lượt B2 đều kết thúc ở Closed.
+- Liveness trả 200 cả 720 lần. Readiness có 360 lượt riêng, 102 lần trả 503. Lần chậm nhất mất 808,692 ms. Đủ 3.600 phép kiểm tra MySQL độc lập. Không bỏ lỡ lịch nào.
+- Sau mỗi lượt, một đơn mua trả 201 với một dòng hàng, một phiếu SALE và không có hoàn. Tồn KB-001 từ 20 xuống 19, MS-001 vẫn là 35. Cả sáu tệp `audit.json` đều ghi `audit_valid=true`.
+
+### Thời gian và độ trễ trên Kaggle
+
+| Chỉ số | A · trung vị (min–max) | B2 · trung vị (min–max) |
+| --- | ---: | ---: |
+| Lệnh khởi động → MySQL lên (s) | 1,616 (1,614–1,816) | 1,642 (1,633–1,646) |
+| DB mất → ready 503 (s) | — | 1,607 (0,804–1,608) |
+| DB mất → Open (s) | — | 0,806 (0,804–1,607) |
+| DB lên → ready 200 (s) | — | 3,633 (3,624–3,639) |
+| DB lên → GET đầu tiên đúng (s) | 3,678 (3,474–3,685) | 12,189 (12,180–12,979) |
+| DB lên → GET ổn định (s) | 3,686 (3,480–3,692) | 12,375 (12,365–13,160) |
+| DB lên → Closed (s) | — | 12,374 (12,363–13,159) |
+| p95 GET đúng (ms) | 7,794 (7,780–8,154) | 8,361 (8,260–8,502) |
+| p95 GET mọi kết quả (ms) | 807,032 (806,633–807,059) | 8,219 (8,128–8,491) |
+| p95 GET bị mạch chặn (ms) | — | 4,422 (4,180–4,444) |
+| p95 readiness (ms) | — | 804,713 (804,388–804,766) |
+
+Nhiều phản hồi 503 trả nhanh khiến p95 chung của B2 giảm mạnh. Xét riêng GET đúng, p95 trung vị của B2 cao hơn A 0,567 ms. Với ba cặp, chưa thể kết luận mức chênh lệch này sẽ lặp lại ở môi trường khác. [Bảng từng lượt](../../performance/phase2/results/kaggle-r-20261214T185919Z/comparison.csv) có đủ các mốc. Để dựng lại hai bảng CSV và ba biểu đồ, chạy `python performance/phase2/reliability/report.py performance/phase2/results/kaggle-r-20261214T185919Z` từ thư mục gốc.
+
 ## Kết quả trên máy cá nhân
+
+Đo riêng trên Windows, Intel Core i7-14700HX, 28 luồng, RAM 16 GiB, JDK 21.0.8, Maven 3.9.11, MySQL 8.0.46, Python 3.13.0. Cả ba cặp đạt mục tiêu. Trung vị phát hiện là **0,646 giây**, mức giảm lượt vào adapter là **93,44%** và B2 ổn định muộn hơn A **9,403 giây** theo trung vị chênh lệch từng cặp. Các số dưới đây chỉ dùng dữ liệu Windows.
 
 | Chỉ số | A · trung vị (min–max) | B2 · trung vị (min–max) |
 | --- | ---: | ---: |
@@ -124,4 +180,4 @@ Trên Docker Compose với MySQL 8.4 và JRE 21, JAR B2 dùng cho đợt đo nà
 1. Trong 20 giây đầu, chỉ ra liveness vẫn xanh trên A khi GET thật gặp lỗi. Xác định vùng DB mất bằng kết nối giám sát độc lập.
 2. Trong 30 giây tiếp, chỉ ra thời điểm mạch mở, lỗi trả về trước và sau mốc đó. Phân biệt giao dịch đã vào trước lúc mở với lượt mới bị chặn.
 3. Dành 30 giây cho thời điểm DB lên, ready 200, nhóm Half-Open cuối với ba GET đúng liên tiếp. Nêu khoảng chờ thêm do mạch.
-4. Kết thúc bằng đơn sau phục hồi, tồn đầu và cuối cùng phiếu SALE. Hướng kiểm tra tiếp theo là đo lại trên Kaggle CPU và kiểm tra mã lỗi khi tích hợp với B3.
+4. Kết thúc bằng đơn sau phục hồi, tồn đầu và cuối cùng phiếu SALE. Khi ghép với B3, kiểm tra riêng lỗi hết suất ghi và lỗi kết nối DB rồi đo lại trên bản tích hợp C.

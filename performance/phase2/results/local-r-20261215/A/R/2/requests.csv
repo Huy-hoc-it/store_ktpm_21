@@ -1,0 +1,1921 @@
+request_id,t_start_ms,duration_ms,scenario,route,kind,status,error_code,outcome,order_id,bytes,scheduled_ms
+catalog-0,0.303,14.707,R,/api/products/{id},catalog,200,,ok,,155,0
+db-0,0.548,1.558,R,SELECT 1,db,,,UP,,0,0
+live-0,0.716,12.444,R,/api/health,live,200,,ok,,63,0
+catalog-1,100.376,4.354,R,/api/products/{id},catalog,200,,ok,,155,100
+catalog-2,200.617,4.254,R,/api/products/{id},catalog,200,,ok,,155,200
+db-2,200.786,1.917,R,SELECT 1,db,,,UP,,0,200
+catalog-3,300.603,22.775,R,/api/products/{id},catalog,200,,ok,,155,300
+db-4,400.46,14.992,R,SELECT 1,db,,,UP,,0,400
+catalog-4,400.582,4.051,R,/api/products/{id},catalog,200,,ok,,155,400
+catalog-5,500.702,29.527,R,/api/products/{id},catalog,200,,ok,,155,500
+catalog-6,600.772,22.821,R,/api/products/{id},catalog,200,,ok,,155,600
+db-6,600.88,2.767,R,SELECT 1,db,,,UP,,0,600
+catalog-7,700.408,15.766,R,/api/products/{id},catalog,200,,ok,,155,700
+db-8,800.415,21.574,R,SELECT 1,db,,,UP,,0,800
+catalog-8,800.592,24.169,R,/api/products/{id},catalog,200,,ok,,155,800
+catalog-9,900.684,21.999,R,/api/products/{id},catalog,200,,ok,,155,900
+catalog-10,1000.887,4.908,R,/api/products/{id},catalog,200,,ok,,155,1000
+live-10,1000.976,2.116,R,/api/health,live,200,,ok,,63,1000
+db-10,1001.072,1.595,R,SELECT 1,db,,,UP,,0,1000
+catalog-11,1100.242,21.353,R,/api/products/{id},catalog,200,,ok,,155,1100
+db-12,1200.652,29.221,R,SELECT 1,db,,,UP,,0,1200
+catalog-12,1200.753,33.307,R,/api/products/{id},catalog,200,,ok,,155,1200
+catalog-13,1300.359,25.807,R,/api/products/{id},catalog,200,,ok,,155,1300
+db-14,1400.916,12.666,R,SELECT 1,db,,,UP,,0,1400
+catalog-14,1401.054,6.571,R,/api/products/{id},catalog,200,,ok,,155,1400
+catalog-15,1500.823,26.094,R,/api/products/{id},catalog,200,,ok,,155,1500
+catalog-16,1600.737,21.261,R,/api/products/{id},catalog,200,,ok,,155,1600
+db-16,1600.83,1.465,R,SELECT 1,db,,,UP,,0,1600
+catalog-17,1700.437,27.93,R,/api/products/{id},catalog,200,,ok,,155,1700
+catalog-18,1800.539,22.327,R,/api/products/{id},catalog,200,,ok,,155,1800
+db-18,1800.624,1.341,R,SELECT 1,db,,,UP,,0,1800
+catalog-19,1900.675,4.002,R,/api/products/{id},catalog,200,,ok,,155,1900
+db-20,2000.881,2.558,R,SELECT 1,db,,,UP,,0,2000
+catalog-20,2000.961,4.184,R,/api/products/{id},catalog,200,,ok,,155,2000
+live-20,2001.111,1.948,R,/api/health,live,200,,ok,,63,2000
+catalog-21,2100.399,19.571,R,/api/products/{id},catalog,200,,ok,,155,2100
+catalog-22,2200.492,3.817,R,/api/products/{id},catalog,200,,ok,,155,2200
+db-22,2200.579,1.572,R,SELECT 1,db,,,UP,,0,2200
+catalog-23,2300.237,25.635,R,/api/products/{id},catalog,200,,ok,,155,2300
+catalog-24,2400.485,18.982,R,/api/products/{id},catalog,200,,ok,,155,2400
+db-24,2400.569,1.607,R,SELECT 1,db,,,UP,,0,2400
+catalog-25,2500.733,27.277,R,/api/products/{id},catalog,200,,ok,,155,2500
+catalog-26,2600.69,5.69,R,/api/products/{id},catalog,200,,ok,,155,2600
+db-26,2600.892,2.399,R,SELECT 1,db,,,UP,,0,2600
+catalog-27,2700.489,14.39,R,/api/products/{id},catalog,200,,ok,,155,2700
+catalog-28,2800.851,24.79,R,/api/products/{id},catalog,200,,ok,,155,2800
+db-28,2801.058,21.954,R,SELECT 1,db,,,UP,,0,2800
+catalog-29,2900.901,15.946,R,/api/products/{id},catalog,200,,ok,,155,2900
+db-30,3000.61,3.902,R,SELECT 1,db,,,UP,,0,3000
+live-30,3000.792,3.554,R,/api/health,live,200,,ok,,63,3000
+catalog-30,3001.019,23.52,R,/api/products/{id},catalog,200,,ok,,155,3000
+catalog-31,3100.6,18.661,R,/api/products/{id},catalog,200,,ok,,155,3100
+catalog-32,3200.909,5.654,R,/api/products/{id},catalog,200,,ok,,155,3200
+db-32,3201.159,23.835,R,SELECT 1,db,,,UP,,0,3200
+catalog-33,3300.64,20.188,R,/api/products/{id},catalog,200,,ok,,155,3300
+db-34,3400.857,1.828,R,SELECT 1,db,,,UP,,0,3400
+catalog-34,3401.004,3.994,R,/api/products/{id},catalog,200,,ok,,155,3400
+catalog-35,3500.664,21.772,R,/api/products/{id},catalog,200,,ok,,155,3500
+db-36,3600.454,14.2,R,SELECT 1,db,,,UP,,0,3600
+catalog-36,3600.532,16.43,R,/api/products/{id},catalog,200,,ok,,155,3600
+catalog-37,3700.364,24.63,R,/api/products/{id},catalog,200,,ok,,155,3700
+catalog-38,3800.712,18.48,R,/api/products/{id},catalog,200,,ok,,155,3800
+db-38,3800.839,15.484,R,SELECT 1,db,,,UP,,0,3800
+catalog-39,3900.829,27.706,R,/api/products/{id},catalog,200,,ok,,155,3900
+live-40,4000.724,3.103,R,/api/health,live,200,,ok,,63,4000
+catalog-40,4000.971,4.622,R,/api/products/{id},catalog,200,,ok,,155,4000
+db-40,4001.233,2.715,R,SELECT 1,db,,,UP,,0,4000
+catalog-41,4100.76,5.911,R,/api/products/{id},catalog,200,,ok,,155,4100
+catalog-42,4200.819,5.11,R,/api/products/{id},catalog,200,,ok,,155,4200
+db-42,4201.047,2.731,R,SELECT 1,db,,,UP,,0,4200
+catalog-43,4300.531,5.398,R,/api/products/{id},catalog,200,,ok,,155,4300
+catalog-44,4400.924,26.445,R,/api/products/{id},catalog,200,,ok,,155,4400
+db-44,4401.173,22.882,R,SELECT 1,db,,,UP,,0,4400
+catalog-45,4500.75,22.359,R,/api/products/{id},catalog,200,,ok,,155,4500
+db-46,4600.878,25.455,R,SELECT 1,db,,,UP,,0,4600
+catalog-46,4601.089,27.679,R,/api/products/{id},catalog,200,,ok,,155,4600
+catalog-47,4700.994,19.908,R,/api/products/{id},catalog,200,,ok,,155,4700
+catalog-48,4800.457,5.52,R,/api/products/{id},catalog,200,,ok,,155,4800
+db-48,4800.703,3.229,R,SELECT 1,db,,,UP,,0,4800
+catalog-49,4900.947,22.649,R,/api/products/{id},catalog,200,,ok,,155,4900
+catalog-50,5000.833,8.481,R,/api/products/{id},catalog,200,,ok,,155,5000
+db-50,5001.088,26.514,R,SELECT 1,db,,,UP,,0,5000
+live-50,5001.334,3.822,R,/api/health,live,200,,ok,,63,5000
+catalog-51,5100.818,23.478,R,/api/products/{id},catalog,200,,ok,,155,5100
+db-52,5200.524,1.792,R,SELECT 1,db,,,UP,,0,5200
+catalog-52,5200.586,15.606,R,/api/products/{id},catalog,200,,ok,,155,5200
+catalog-53,5300.354,25.998,R,/api/products/{id},catalog,200,,ok,,155,5300
+catalog-54,5400.703,3.89,R,/api/products/{id},catalog,200,,ok,,155,5400
+db-54,5400.791,1.735,R,SELECT 1,db,,,UP,,0,5400
+catalog-55,5500.209,31.329,R,/api/products/{id},catalog,200,,ok,,155,5500
+catalog-56,5600.773,3.68,R,/api/products/{id},catalog,200,,ok,,155,5600
+db-56,5600.899,1.462,R,SELECT 1,db,,,UP,,0,5600
+catalog-57,5700.455,14.612,R,/api/products/{id},catalog,200,,ok,,155,5700
+catalog-58,5800.232,3.9,R,/api/products/{id},catalog,200,,ok,,155,5800
+db-58,5800.359,1.516,R,SELECT 1,db,,,UP,,0,5800
+catalog-59,5900.514,19.64,R,/api/products/{id},catalog,200,,ok,,155,5900
+live-60,6000.661,25.007,R,/api/health,live,200,,ok,,63,6000
+catalog-60,6000.755,4.848,R,/api/products/{id},catalog,200,,ok,,155,6000
+db-60,6000.82,2.275,R,SELECT 1,db,,,UP,,0,6000
+catalog-61,6100.522,22.049,R,/api/products/{id},catalog,200,,ok,,155,6100
+db-62,6200.515,1.542,R,SELECT 1,db,,,UP,,0,6200
+catalog-62,6200.599,15.264,R,/api/products/{id},catalog,200,,ok,,155,6200
+catalog-63,6300.316,26.615,R,/api/products/{id},catalog,200,,ok,,155,6300
+catalog-64,6400.479,4.25,R,/api/products/{id},catalog,200,,ok,,155,6400
+db-64,6400.622,1.565,R,SELECT 1,db,,,UP,,0,6400
+catalog-65,6500.61,29.15,R,/api/products/{id},catalog,200,,ok,,155,6500
+db-66,6600.363,1.852,R,SELECT 1,db,,,UP,,0,6600
+catalog-66,6600.516,3.879,R,/api/products/{id},catalog,200,,ok,,155,6600
+catalog-67,6700.661,14.987,R,/api/products/{id},catalog,200,,ok,,155,6700
+db-68,6800.71,20.791,R,SELECT 1,db,,,UP,,0,6800
+catalog-68,6800.797,4.03,R,/api/products/{id},catalog,200,,ok,,155,6800
+catalog-69,6900.288,19.958,R,/api/products/{id},catalog,200,,ok,,155,6900
+live-70,7000.411,3.616,R,/api/health,live,200,,ok,,63,7000
+db-70,7000.564,27.123,R,SELECT 1,db,,,UP,,0,7000
+catalog-70,7000.684,30.898,R,/api/products/{id},catalog,200,,ok,,155,7000
+catalog-71,7100.572,5.665,R,/api/products/{id},catalog,200,,ok,,155,7100
+db-72,7200.376,13.866,R,SELECT 1,db,,,UP,,0,7200
+catalog-72,7200.455,15.756,R,/api/products/{id},catalog,200,,ok,,155,7200
+catalog-73,7300.479,3.875,R,/api/products/{id},catalog,200,,ok,,155,7300
+catalog-74,7400.549,8.584,R,/api/products/{id},catalog,200,,ok,,155,7400
+db-74,7400.664,2.77,R,SELECT 1,db,,,UP,,0,7400
+catalog-75,7500.605,27.701,R,/api/products/{id},catalog,200,,ok,,155,7500
+db-76,7600.502,19.551,R,SELECT 1,db,,,UP,,0,7600
+catalog-76,7600.565,4.304,R,/api/products/{id},catalog,200,,ok,,155,7600
+catalog-77,7700.247,15.451,R,/api/products/{id},catalog,200,,ok,,155,7700
+catalog-78,7800.567,4.715,R,/api/products/{id},catalog,200,,ok,,155,7800
+db-78,7800.653,23.263,R,SELECT 1,db,,,UP,,0,7800
+catalog-79,7900.423,20.13,R,/api/products/{id},catalog,200,,ok,,155,7900
+catalog-80,8000.481,5.588,R,/api/products/{id},catalog,200,,ok,,155,8000
+db-80,8000.555,2.256,R,SELECT 1,db,,,UP,,0,8000
+live-80,8000.613,2.521,R,/api/health,live,200,,ok,,63,8000
+catalog-81,8100.646,5.041,R,/api/products/{id},catalog,200,,ok,,155,8100
+db-82,8200.376,15.839,R,SELECT 1,db,,,UP,,0,8200
+catalog-82,8200.436,3.632,R,/api/products/{id},catalog,200,,ok,,155,8200
+catalog-83,8300.245,26.955,R,/api/products/{id},catalog,200,,ok,,155,8300
+db-84,8400.332,2.059,R,SELECT 1,db,,,UP,,0,8400
+catalog-84,8400.404,5.179,R,/api/products/{id},catalog,200,,ok,,155,8400
+catalog-85,8500.484,3.929,R,/api/products/{id},catalog,200,,ok,,155,8500
+catalog-86,8600.279,4.314,R,/api/products/{id},catalog,200,,ok,,155,8600
+db-86,8600.418,18.03,R,SELECT 1,db,,,UP,,0,8600
+catalog-87,8700.216,27.999,R,/api/products/{id},catalog,200,,ok,,155,8700
+db-88,8800.194,17.446,R,SELECT 1,db,,,UP,,0,8800
+catalog-88,8800.305,4.147,R,/api/products/{id},catalog,200,,ok,,155,8800
+catalog-89,8900.394,29.497,R,/api/products/{id},catalog,200,,ok,,155,8900
+live-90,9000.938,21.692,R,/api/health,live,200,,ok,,63,9000
+catalog-90,9001.212,23.48,R,/api/products/{id},catalog,200,,ok,,155,9000
+db-90,9001.518,20.841,R,SELECT 1,db,,,UP,,0,9000
+catalog-91,9100.276,17.937,R,/api/products/{id},catalog,200,,ok,,155,9100
+db-92,9200.753,2.516,R,SELECT 1,db,,,UP,,0,9200
+catalog-92,9200.92,30.678,R,/api/products/{id},catalog,200,,ok,,155,9200
+catalog-93,9300.541,8.892,R,/api/products/{id},catalog,200,,ok,,155,9300
+catalog-94,9400.743,3.957,R,/api/products/{id},catalog,200,,ok,,155,9400
+db-94,9400.826,1.757,R,SELECT 1,db,,,UP,,0,9400
+catalog-95,9500.316,24.794,R,/api/products/{id},catalog,200,,ok,,155,9500
+catalog-96,9601.01,4.28,R,/api/products/{id},catalog,200,,ok,,155,9600
+db-96,9601.089,16.43,R,SELECT 1,db,,,UP,,0,9600
+catalog-97,9700.514,28.955,R,/api/products/{id},catalog,200,,ok,,155,9700
+db-98,9800.46,1.731,R,SELECT 1,db,,,UP,,0,9800
+catalog-98,9800.52,22.864,R,/api/products/{id},catalog,200,,ok,,155,9800
+catalog-99,9900.716,16.29,R,/api/products/{id},catalog,200,,ok,,155,9900
+live-100,10000.667,1.891,R,/api/health,live,200,,ok,,63,10000
+db-100,10000.739,1.922,R,SELECT 1,db,,,UP,,0,10000
+catalog-100,10000.877,3.659,R,/api/products/{id},catalog,200,,ok,,155,10000
+catalog-101,10100.613,22.44,R,/api/products/{id},catalog,200,,ok,,155,10100
+db-102,10200.537,1.694,R,SELECT 1,db,,,UP,,0,10200
+catalog-102,10200.627,15.025,R,/api/products/{id},catalog,200,,ok,,155,10200
+catalog-103,10300.434,23.758,R,/api/products/{id},catalog,200,,ok,,155,10300
+db-104,10400.462,14.595,R,SELECT 1,db,,,UP,,0,10400
+catalog-104,10400.545,3.903,R,/api/products/{id},catalog,200,,ok,,155,10400
+catalog-105,10500.676,24.375,R,/api/products/{id},catalog,200,,ok,,155,10500
+db-106,10600.687,1.917,R,SELECT 1,db,,,UP,,0,10600
+catalog-106,10600.748,3.986,R,/api/products/{id},catalog,200,,ok,,155,10600
+catalog-107,10700.392,26.012,R,/api/products/{id},catalog,200,,ok,,155,10700
+catalog-108,10800.372,3.912,R,/api/products/{id},catalog,200,,ok,,155,10800
+db-108,10800.539,1.823,R,SELECT 1,db,,,UP,,0,10800
+catalog-109,10900.513,28.795,R,/api/products/{id},catalog,200,,ok,,155,10900
+live-110,11000.507,1.864,R,/api/health,live,200,,ok,,63,11000
+db-110,11000.576,21.531,R,SELECT 1,db,,,UP,,0,11000
+catalog-110,11000.715,25.46,R,/api/products/{id},catalog,200,,ok,,155,11000
+catalog-111,11100.397,15.463,R,/api/products/{id},catalog,200,,ok,,155,11100
+catalog-112,11200.558,24.542,R,/api/products/{id},catalog,200,,ok,,155,11200
+db-112,11200.66,1.549,R,SELECT 1,db,,,UP,,0,11200
+catalog-113,11300.904,18.546,R,/api/products/{id},catalog,200,,ok,,155,11300
+catalog-114,11400.654,29.197,R,/api/products/{id},catalog,200,,ok,,155,11400
+db-114,11400.782,26.746,R,SELECT 1,db,,,UP,,0,11400
+catalog-115,11500.626,25.742,R,/api/products/{id},catalog,200,,ok,,155,11500
+catalog-116,11600.849,16.12,R,/api/products/{id},catalog,200,,ok,,155,11600
+db-116,11600.926,14.012,R,SELECT 1,db,,,UP,,0,11600
+catalog-117,11700.682,24.674,R,/api/products/{id},catalog,200,,ok,,155,11700
+catalog-118,11800.655,18.491,R,/api/products/{id},catalog,200,,ok,,155,11800
+db-118,11800.842,1.539,R,SELECT 1,db,,,UP,,0,11800
+catalog-119,11900.578,26.692,R,/api/products/{id},catalog,200,,ok,,155,11900
+catalog-120,12000.996,3.764,R,/api/products/{id},catalog,200,,ok,,155,12000
+db-120,12001.139,1.682,R,SELECT 1,db,,,UP,,0,12000
+live-120,12001.282,17.806,R,/api/health,live,200,,ok,,63,12000
+catalog-121,12100.552,14.659,R,/api/products/{id},catalog,200,,ok,,155,12100
+db-122,12200.208,2.007,R,SELECT 1,db,,,UP,,0,12200
+catalog-122,12200.294,21.764,R,/api/products/{id},catalog,200,,ok,,155,12200
+catalog-123,12300.215,16.021,R,/api/products/{id},catalog,200,,ok,,155,12300
+catalog-124,12400.498,5.115,R,/api/products/{id},catalog,200,,ok,,155,12400
+db-124,12400.676,21.939,R,SELECT 1,db,,,UP,,0,12400
+catalog-125,12500.429,18.323,R,/api/products/{id},catalog,200,,ok,,155,12500
+catalog-126,12600.814,26.617,R,/api/products/{id},catalog,200,,ok,,155,12600
+db-126,12600.884,1.533,R,SELECT 1,db,,,UP,,0,12600
+catalog-127,12700.649,21.414,R,/api/products/{id},catalog,200,,ok,,155,12700
+catalog-128,12800.639,16.977,R,/api/products/{id},catalog,200,,ok,,155,12800
+db-128,12800.711,1.385,R,SELECT 1,db,,,UP,,0,12800
+catalog-129,12900.494,4.211,R,/api/products/{id},catalog,200,,ok,,155,12900
+catalog-130,13000.784,3.722,R,/api/products/{id},catalog,200,,ok,,155,13000
+db-130,13000.864,2.1,R,SELECT 1,db,,,UP,,0,13000
+live-130,13000.964,1.815,R,/api/health,live,200,,ok,,63,13000
+catalog-131,13100.637,14.259,R,/api/products/{id},catalog,200,,ok,,155,13100
+db-132,13200.361,1.631,R,SELECT 1,db,,,UP,,0,13200
+catalog-132,13200.456,23.788,R,/api/products/{id},catalog,200,,ok,,155,13200
+catalog-133,13300.294,3.912,R,/api/products/{id},catalog,200,,ok,,155,13300
+db-134,13400.306,1.615,R,SELECT 1,db,,,UP,,0,13400
+catalog-134,13400.4,27.753,R,/api/products/{id},catalog,200,,ok,,155,13400
+catalog-135,13500.645,21.022,R,/api/products/{id},catalog,200,,ok,,155,13500
+db-136,13600.24,13.146,R,SELECT 1,db,,,UP,,0,13600
+catalog-136,13600.314,3.92,R,/api/products/{id},catalog,200,,ok,,155,13600
+catalog-137,13700.498,4.021,R,/api/products/{id},catalog,200,,ok,,155,13700
+db-138,13800.761,1.735,R,SELECT 1,db,,,UP,,0,13800
+catalog-138,13800.836,3.373,R,/api/products/{id},catalog,200,,ok,,155,13800
+catalog-139,13900.609,25.222,R,/api/products/{id},catalog,200,,ok,,155,13900
+catalog-140,14000.683,3.403,R,/api/products/{id},catalog,200,,ok,,155,14000
+db-140,14000.751,1.548,R,SELECT 1,db,,,UP,,0,14000
+live-140,14000.806,15.529,R,/api/health,live,200,,ok,,63,14000
+catalog-141,14100.525,27.287,R,/api/products/{id},catalog,200,,ok,,155,14100
+db-142,14200.46,17.386,R,SELECT 1,db,,,UP,,0,14200
+catalog-142,14200.56,3.568,R,/api/products/{id},catalog,200,,ok,,155,14200
+catalog-143,14300.584,8.148,R,/api/products/{id},catalog,200,,ok,,155,14300
+catalog-144,14400.393,21.919,R,/api/products/{id},catalog,200,,ok,,155,14400
+db-144,14400.512,19.38,R,SELECT 1,db,,,UP,,0,14400
+catalog-145,14500.213,15.009,R,/api/products/{id},catalog,200,,ok,,155,14500
+catalog-146,14600.329,24.818,R,/api/products/{id},catalog,200,,ok,,155,14600
+db-146,14600.442,22.411,R,SELECT 1,db,,,UP,,0,14600
+catalog-147,14700.178,18.117,R,/api/products/{id},catalog,200,,ok,,155,14700
+catalog-148,14800.514,27.369,R,/api/products/{id},catalog,200,,ok,,155,14800
+db-148,14800.645,1.629,R,SELECT 1,db,,,UP,,0,14800
+catalog-149,14900.608,20.097,R,/api/products/{id},catalog,200,,ok,,155,14900
+live-150,15000.437,11.836,R,/api/health,live,200,,ok,,63,15000
+catalog-150,15000.53,3.517,R,/api/products/{id},catalog,200,,ok,,155,15000
+db-150,15000.679,1.377,R,SELECT 1,db,,,UP,,0,15000
+catalog-151,15100.742,21.545,R,/api/products/{id},catalog,200,,ok,,155,15100
+db-152,15201.054,12.375,R,SELECT 1,db,,,UP,,0,15200
+catalog-152,15201.139,3.997,R,/api/products/{id},catalog,200,,ok,,155,15200
+catalog-153,15300.42,25.054,R,/api/products/{id},catalog,200,,ok,,155,15300
+catalog-154,15400.712,3.813,R,/api/products/{id},catalog,200,,ok,,155,15400
+db-154,15400.814,1.39,R,SELECT 1,db,,,UP,,0,15400
+catalog-155,15500.339,28.783,R,/api/products/{id},catalog,200,,ok,,155,15500
+catalog-156,15600.449,4.578,R,/api/products/{id},catalog,200,,ok,,155,15600
+db-156,15600.555,1.82,R,SELECT 1,db,,,UP,,0,15600
+catalog-157,15700.614,14.617,R,/api/products/{id},catalog,200,,ok,,155,15700
+catalog-158,15800.85,25.25,R,/api/products/{id},catalog,200,,ok,,155,15800
+db-158,15800.982,22.363,R,SELECT 1,db,,,UP,,0,15800
+catalog-159,15900.591,16.55,R,/api/products/{id},catalog,200,,ok,,155,15900
+catalog-160,16000.547,25.494,R,/api/products/{id},catalog,200,,ok,,155,16000
+db-160,16000.628,23.092,R,SELECT 1,db,,,UP,,0,16000
+live-160,16000.691,1.729,R,/api/health,live,200,,ok,,63,16000
+catalog-161,16100.763,19.057,R,/api/products/{id},catalog,200,,ok,,155,16100
+db-162,16200.844,1.86,R,SELECT 1,db,,,UP,,0,16200
+catalog-162,16201.03,3.774,R,/api/products/{id},catalog,200,,ok,,155,16200
+catalog-163,16300.807,4.42,R,/api/products/{id},catalog,200,,ok,,155,16300
+catalog-164,16400.755,15.939,R,/api/products/{id},catalog,200,,ok,,155,16400
+db-164,16400.859,13.477,R,SELECT 1,db,,,UP,,0,16400
+catalog-165,16500.823,24.353,R,/api/products/{id},catalog,200,,ok,,155,16500
+db-166,16600.527,14.949,R,SELECT 1,db,,,UP,,0,16600
+catalog-166,16600.664,16.927,R,/api/products/{id},catalog,200,,ok,,155,16600
+catalog-167,16700.463,27.314,R,/api/products/{id},catalog,200,,ok,,155,16700
+db-168,16800.417,19.473,R,SELECT 1,db,,,UP,,0,16800
+catalog-168,16800.513,21.572,R,/api/products/{id},catalog,200,,ok,,155,16800
+catalog-169,16900.367,17.148,R,/api/products/{id},catalog,200,,ok,,155,16900
+db-170,17000.597,2.113,R,SELECT 1,db,,,UP,,0,17000
+live-170,17000.695,1.794,R,/api/health,live,200,,ok,,63,17000
+catalog-170,17000.75,25.562,R,/api/products/{id},catalog,200,,ok,,155,17000
+catalog-171,17100.784,19.183,R,/api/products/{id},catalog,200,,ok,,155,17100
+catalog-172,17200.358,3.97,R,/api/products/{id},catalog,200,,ok,,155,17200
+db-172,17200.438,1.665,R,SELECT 1,db,,,UP,,0,17200
+catalog-173,17300.577,3.96,R,/api/products/{id},catalog,200,,ok,,155,17300
+db-174,17400.583,1.964,R,SELECT 1,db,,,UP,,0,17400
+catalog-174,17400.669,4.034,R,/api/products/{id},catalog,200,,ok,,155,17400
+catalog-175,17500.669,18.942,R,/api/products/{id},catalog,200,,ok,,155,17500
+catalog-176,17601.038,4.269,R,/api/products/{id},catalog,200,,ok,,155,17600
+db-176,17601.206,2.2,R,SELECT 1,db,,,UP,,0,17600
+catalog-177,17700.508,4.566,R,/api/products/{id},catalog,200,,ok,,155,17700
+db-178,17800.77,12.721,R,SELECT 1,db,,,UP,,0,17800
+catalog-178,17800.847,3.632,R,/api/products/{id},catalog,200,,ok,,155,17800
+catalog-179,17900.354,4.107,R,/api/products/{id},catalog,200,,ok,,155,17900
+catalog-180,18000.962,4.851,R,/api/products/{id},catalog,200,,ok,,155,18000
+db-180,18001.075,18.668,R,SELECT 1,db,,,UP,,0,18000
+live-180,18001.265,2.304,R,/api/health,live,200,,ok,,63,18000
+catalog-181,18100.419,14.616,R,/api/products/{id},catalog,200,,ok,,155,18100
+db-182,18200.833,20.311,R,SELECT 1,db,,,UP,,0,18200
+catalog-182,18201.006,22.31,R,/api/products/{id},catalog,200,,ok,,155,18200
+catalog-183,18300.872,29.318,R,/api/products/{id},catalog,200,,ok,,155,18300
+catalog-184,18400.613,21.289,R,/api/products/{id},catalog,200,,ok,,155,18400
+db-184,18400.684,19.231,R,SELECT 1,db,,,UP,,0,18400
+catalog-185,18501.109,29.751,R,/api/products/{id},catalog,200,,ok,,155,18500
+catalog-186,18600.559,21.724,R,/api/products/{id},catalog,200,,ok,,155,18600
+db-186,18600.701,2.066,R,SELECT 1,db,,,UP,,0,18600
+catalog-187,18700.401,5.447,R,/api/products/{id},catalog,200,,ok,,155,18700
+catalog-188,18801.078,22.098,R,/api/products/{id},catalog,200,,ok,,155,18800
+db-188,18801.199,19.811,R,SELECT 1,db,,,UP,,0,18800
+catalog-189,18900.252,4.222,R,/api/products/{id},catalog,200,,ok,,155,18900
+db-190,19000.642,23.502,R,SELECT 1,db,,,UP,,0,19000
+catalog-190,19000.759,25.421,R,/api/products/{id},catalog,200,,ok,,155,19000
+live-190,19000.872,1.891,R,/api/health,live,200,,ok,,63,19000
+catalog-191,19100.806,18.276,R,/api/products/{id},catalog,200,,ok,,155,19100
+catalog-192,19200.749,27.238,R,/api/products/{id},catalog,200,,ok,,155,19200
+db-192,19200.846,1.712,R,SELECT 1,db,,,UP,,0,19200
+catalog-193,19300.411,4.324,R,/api/products/{id},catalog,200,,ok,,155,19300
+catalog-194,19400.857,14.555,R,/api/products/{id},catalog,200,,ok,,155,19400
+db-194,19401.021,12.317,R,SELECT 1,db,,,UP,,0,19400
+catalog-195,19500.512,22.719,R,/api/products/{id},catalog,200,,ok,,155,19500
+catalog-196,19600.758,3.896,R,/api/products/{id},catalog,200,,ok,,155,19600
+db-196,19600.824,1.622,R,SELECT 1,db,,,UP,,0,19600
+catalog-197,19700.602,23.402,R,/api/products/{id},catalog,200,,ok,,155,19700
+db-198,19800.362,1.973,R,SELECT 1,db,,,UP,,0,19800
+catalog-198,19800.443,16.865,R,/api/products/{id},catalog,200,,ok,,155,19800
+catalog-199,19900.409,24.121,R,/api/products/{id},catalog,200,,ok,,155,19900
+live-200,20000.586,15.85,R,/api/health,live,200,,ok,,63,20000
+catalog-200,20000.8,5.569,R,/api/products/{id},catalog,200,,ok,,155,20000
+db-200,20000.892,2.435,R,SELECT 1,db,,,UP,,0,20000
+catalog-201,20100.479,33.328,R,/api/products/{id},catalog,200,,ok,,155,20100
+catalog-202,20200.345,24.921,R,/api/products/{id},catalog,200,,ok,,155,20200
+db-202,20200.451,21.593,R,SELECT 1,db,,,UP,,0,20200
+catalog-203,20300.583,17.855,R,/api/products/{id},catalog,200,,ok,,155,20300
+catalog-204,20400.373,4.464,R,/api/products/{id},catalog,200,,ok,,155,20400
+db-204,20400.476,24.75,R,SELECT 1,db,,,UP,,0,20400
+catalog-205,20500.348,9.422,R,/api/products/{id},catalog,200,,ok,,155,20500
+catalog-206,20600.383,17.479,R,/api/products/{id},catalog,200,,ok,,155,20600
+db-206,20600.497,12.591,R,SELECT 1,db,,,UP,,0,20600
+catalog-207,20700.371,23.168,R,/api/products/{id},catalog,200,,ok,,155,20700
+catalog-208,20800.481,16.646,R,/api/products/{id},catalog,200,,ok,,155,20800
+db-208,20800.557,1.431,R,SELECT 1,db,,,UP,,0,20800
+catalog-209,20900.57,26.496,R,/api/products/{id},catalog,200,,ok,,155,20900
+live-210,21000.872,1.901,R,/api/health,live,200,,ok,,63,21000
+db-210,21001.04,1.906,R,SELECT 1,db,,,UP,,0,21000
+catalog-210,21001.21,3.363,R,/api/products/{id},catalog,200,,ok,,155,21000
+catalog-211,21100.375,28.203,R,/api/products/{id},catalog,200,,ok,,155,21100
+catalog-212,21200.875,23.817,R,/api/products/{id},catalog,200,,ok,,155,21200
+db-212,21200.968,19.675,R,SELECT 1,db,,,UP,,0,21200
+catalog-213,21300.381,15.724,R,/api/products/{id},catalog,200,,ok,,155,21300
+db-214,21400.837,1.657,R,SELECT 1,db,,,UP,,0,21400
+catalog-214,21400.902,3.717,R,/api/products/{id},catalog,200,,ok,,155,21400
+catalog-215,21500.178,3.812,R,/api/products/{id},catalog,200,,ok,,155,21500
+catalog-216,21600.299,26.219,R,/api/products/{id},catalog,200,,ok,,155,21600
+db-216,21600.39,24.034,R,SELECT 1,db,,,UP,,0,21600
+catalog-217,21700.247,19.358,R,/api/products/{id},catalog,200,,ok,,155,21700
+catalog-218,21801.119,26.257,R,/api/products/{id},catalog,200,,ok,,155,21800
+db-218,21801.281,1.539,R,SELECT 1,db,,,UP,,0,21800
+catalog-219,21900.563,21.264,R,/api/products/{id},catalog,200,,ok,,155,21900
+live-220,22000.793,13.871,R,/api/health,live,200,,ok,,63,22000
+db-220,22000.883,1.594,R,SELECT 1,db,,,UP,,0,22000
+catalog-220,22000.996,15.581,R,/api/products/{id},catalog,200,,ok,,155,22000
+catalog-221,22100.306,25.156,R,/api/products/{id},catalog,200,,ok,,155,22100
+catalog-222,22200.386,3.799,R,/api/products/{id},catalog,200,,ok,,155,22200
+db-222,22200.484,15.646,R,SELECT 1,db,,,UP,,0,22200
+catalog-223,22300.568,25.548,R,/api/products/{id},catalog,200,,ok,,155,22300
+catalog-224,22400.607,19.973,R,/api/products/{id},catalog,200,,ok,,155,22400
+db-224,22400.735,1.639,R,SELECT 1,db,,,UP,,0,22400
+catalog-225,22500.194,14.323,R,/api/products/{id},catalog,200,,ok,,155,22500
+catalog-226,22600.485,23.57,R,/api/products/{id},catalog,200,,ok,,155,22600
+db-226,22600.567,21.358,R,SELECT 1,db,,,UP,,0,22600
+catalog-227,22700.397,16.875,R,/api/products/{id},catalog,200,,ok,,155,22700
+db-228,22800.457,23.555,R,SELECT 1,db,,,UP,,0,22800
+catalog-228,22800.62,3.613,R,/api/products/{id},catalog,200,,ok,,155,22800
+catalog-229,22900.792,18.297,R,/api/products/{id},catalog,200,,ok,,155,22900
+catalog-230,23000.679,27.375,R,/api/products/{id},catalog,200,,ok,,155,23000
+db-230,23000.836,2.707,R,SELECT 1,db,,,UP,,0,23000
+live-230,23001.022,1.963,R,/api/health,live,200,,ok,,63,23000
+catalog-231,23100.716,22.672,R,/api/products/{id},catalog,200,,ok,,155,23100
+catalog-232,23200.55,4.568,R,/api/products/{id},catalog,200,,ok,,155,23200
+db-232,23200.624,1.873,R,SELECT 1,db,,,UP,,0,23200
+catalog-233,23300.845,26.286,R,/api/products/{id},catalog,200,,ok,,155,23300
+db-234,23400.839,19.068,R,SELECT 1,db,,,UP,,0,23400
+catalog-234,23400.902,21.206,R,/api/products/{id},catalog,200,,ok,,155,23400
+catalog-235,23500.203,4.143,R,/api/products/{id},catalog,200,,ok,,155,23500
+catalog-236,23600.258,25.401,R,/api/products/{id},catalog,200,,ok,,155,23600
+db-236,23600.361,23.226,R,SELECT 1,db,,,UP,,0,23600
+catalog-237,23700.676,4.011,R,/api/products/{id},catalog,200,,ok,,155,23700
+catalog-238,23800.125,13.746,R,/api/products/{id},catalog,200,,ok,,155,23800
+db-238,23800.202,1.444,R,SELECT 1,db,,,UP,,0,23800
+catalog-239,23900.472,23.228,R,/api/products/{id},catalog,200,,ok,,155,23900
+catalog-240,24000.473,15.562,R,/api/products/{id},catalog,200,,ok,,155,24000
+live-240,24000.564,1.721,R,/api/health,live,200,,ok,,63,24000
+db-240,24000.65,13.311,R,SELECT 1,db,,,UP,,0,24000
+catalog-241,24100.199,24.813,R,/api/products/{id},catalog,200,,ok,,155,24100
+catalog-242,24200.659,18.214,R,/api/products/{id},catalog,200,,ok,,155,24200
+db-242,24200.742,1.484,R,SELECT 1,db,,,UP,,0,24200
+catalog-243,24300.467,27.622,R,/api/products/{id},catalog,200,,ok,,155,24300
+catalog-244,24400.514,22.165,R,/api/products/{id},catalog,200,,ok,,155,24400
+db-244,24400.605,20.14,R,SELECT 1,db,,,UP,,0,24400
+catalog-245,24500.486,13.329,R,/api/products/{id},catalog,200,,ok,,155,24500
+db-246,24600.593,20.171,R,SELECT 1,db,,,UP,,0,24600
+catalog-246,24600.682,22.466,R,/api/products/{id},catalog,200,,ok,,155,24600
+catalog-247,24700.301,3.768,R,/api/products/{id},catalog,200,,ok,,155,24700
+catalog-248,24800.674,25.842,R,/api/products/{id},catalog,200,,ok,,155,24800
+db-248,24800.769,23.132,R,SELECT 1,db,,,UP,,0,24800
+catalog-249,24900.3,24.652,R,/api/products/{id},catalog,200,,ok,,155,24900
+live-250,25002.102,16.571,R,/api/health,live,200,,ok,,63,25000
+db-250,25002.441,3.182,R,SELECT 1,db,,,UP,,0,25000
+catalog-250,25002.642,8.614,R,/api/products/{id},catalog,200,,ok,,155,25000
+catalog-251,25100.245,19.147,R,/api/products/{id},catalog,200,,ok,,155,25100
+catalog-252,25200.864,7.76,R,/api/products/{id},catalog,200,,ok,,155,25200
+db-252,25201.169,3.466,R,SELECT 1,db,,,UP,,0,25200
+catalog-253,25300.934,27.347,R,/api/products/{id},catalog,200,,ok,,155,25300
+catalog-254,25400.652,6.571,R,/api/products/{id},catalog,200,,ok,,155,25400
+db-254,25400.754,2.838,R,SELECT 1,db,,,UP,,0,25400
+catalog-255,25500.881,7.132,R,/api/products/{id},catalog,200,,ok,,155,25500
+db-256,25600.705,3.699,R,SELECT 1,db,,,UP,,0,25600
+catalog-256,25600.853,6.935,R,/api/products/{id},catalog,200,,ok,,155,25600
+catalog-257,25700.597,6.3,R,/api/products/{id},catalog,200,,ok,,155,25700
+catalog-258,25801.269,6.685,R,/api/products/{id},catalog,200,,ok,,155,25800
+db-258,25801.474,3.851,R,SELECT 1,db,,,UP,,0,25800
+catalog-259,25900.819,6.439,R,/api/products/{id},catalog,200,,ok,,155,25900
+live-260,26000.765,3.378,R,/api/health,live,200,,ok,,63,26000
+catalog-260,26001.077,6.02,R,/api/products/{id},catalog,200,,ok,,155,26000
+db-260,26001.405,3.128,R,SELECT 1,db,,,UP,,0,26000
+catalog-261,26100.737,15.712,R,/api/products/{id},catalog,200,,ok,,155,26100
+catalog-262,26200.913,6.767,R,/api/products/{id},catalog,200,,ok,,155,26200
+db-262,26201.1,3.695,R,SELECT 1,db,,,UP,,0,26200
+catalog-263,26301.352,20.704,R,/api/products/{id},catalog,200,,ok,,155,26300
+catalog-264,26400.792,7.909,R,/api/products/{id},catalog,200,,ok,,155,26400
+db-264,26400.918,3.696,R,SELECT 1,db,,,UP,,0,26400
+catalog-265,26500.64,17.889,R,/api/products/{id},catalog,200,,ok,,155,26500
+catalog-266,26600.811,8.951,R,/api/products/{id},catalog,200,,ok,,155,26600
+db-266,26600.955,18.098,R,SELECT 1,db,,,UP,,0,26600
+catalog-267,26700.49,19.562,R,/api/products/{id},catalog,200,,ok,,155,26700
+catalog-268,26801.396,18.33,R,/api/products/{id},catalog,200,,ok,,155,26800
+db-268,26801.583,3.887,R,SELECT 1,db,,,UP,,0,26800
+catalog-269,26900.866,26.677,R,/api/products/{id},catalog,200,,ok,,155,26900
+catalog-270,27000.951,8.385,R,/api/products/{id},catalog,200,,ok,,155,27000
+db-270,27001.87,18.825,R,SELECT 1,db,,,UP,,0,27000
+live-270,27002.774,2.889,R,/api/health,live,200,,ok,,63,27000
+catalog-271,27100.833,8.802,R,/api/products/{id},catalog,200,,ok,,155,27100
+catalog-272,27200.41,28.773,R,/api/products/{id},catalog,200,,ok,,155,27200
+db-272,27201.266,24.569,R,SELECT 1,db,,,UP,,0,27200
+catalog-273,27300.604,22.899,R,/api/products/{id},catalog,200,,ok,,155,27300
+catalog-274,27400.794,7.765,R,/api/products/{id},catalog,200,,ok,,155,27400
+db-274,27401.005,19.811,R,SELECT 1,db,,,UP,,0,27400
+catalog-275,27504.444,29.613,R,/api/products/{id},catalog,200,,ok,,155,27500
+db-276,27600.747,4.302,R,SELECT 1,db,,,UP,,0,27600
+catalog-276,27601.023,8.359,R,/api/products/{id},catalog,200,,ok,,155,27600
+catalog-277,27700.644,29.169,R,/api/products/{id},catalog,200,,ok,,155,27700
+db-278,27800.688,3.781,R,SELECT 1,db,,,UP,,0,27800
+catalog-278,27800.857,8.285,R,/api/products/{id},catalog,200,,ok,,155,27800
+catalog-279,27900.468,8.751,R,/api/products/{id},catalog,200,,ok,,155,27900
+catalog-280,28001.323,9.804,R,/api/products/{id},catalog,200,,ok,,155,28000
+live-280,28001.58,4.399,R,/api/health,live,200,,ok,,63,28000
+db-280,28001.75,20.784,R,SELECT 1,db,,,UP,,0,28000
+catalog-281,28100.645,7.669,R,/api/products/{id},catalog,200,,ok,,155,28100
+catalog-282,28200.524,6.992,R,/api/products/{id},catalog,200,,ok,,155,28200
+db-282,28201.036,3.376,R,SELECT 1,db,,,UP,,0,28200
+catalog-283,28300.874,27.569,R,/api/products/{id},catalog,200,,ok,,155,28300
+catalog-284,28400.483,18.283,R,/api/products/{id},catalog,200,,ok,,155,28400
+db-284,28400.68,2.776,R,SELECT 1,db,,,UP,,0,28400
+catalog-285,28500.581,7.93,R,/api/products/{id},catalog,200,,ok,,155,28500
+catalog-286,28600.673,7.758,R,/api/products/{id},catalog,200,,ok,,155,28600
+db-286,28600.881,3.51,R,SELECT 1,db,,,UP,,0,28600
+catalog-287,28700.399,7.311,R,/api/products/{id},catalog,200,,ok,,155,28700
+db-288,28800.53,2.987,R,SELECT 1,db,,,UP,,0,28800
+catalog-288,28800.692,6.513,R,/api/products/{id},catalog,200,,ok,,155,28800
+catalog-289,28900.618,28.13,R,/api/products/{id},catalog,200,,ok,,155,28900
+catalog-290,29000.887,7.354,R,/api/products/{id},catalog,200,,ok,,155,29000
+live-290,29001.111,3.775,R,/api/health,live,200,,ok,,63,29000
+db-290,29001.233,17.287,R,SELECT 1,db,,,UP,,0,29000
+catalog-291,29100.851,30.685,R,/api/products/{id},catalog,200,,ok,,155,29100
+catalog-292,29200.414,6.803,R,/api/products/{id},catalog,200,,ok,,155,29200
+db-292,29200.619,3.261,R,SELECT 1,db,,,UP,,0,29200
+catalog-293,29300.324,6.947,R,/api/products/{id},catalog,200,,ok,,155,29300
+db-294,29400.61,4.093,R,SELECT 1,db,,,UP,,0,29400
+catalog-294,29400.844,22.08,R,/api/products/{id},catalog,200,,ok,,155,29400
+catalog-295,29500.819,20.147,R,/api/products/{id},catalog,200,,ok,,155,29500
+catalog-296,29600.929,21.153,R,/api/products/{id},catalog,200,,ok,,155,29600
+db-296,29601.296,15.282,R,SELECT 1,db,,,UP,,0,29600
+catalog-297,29701.37,7.053,R,/api/products/{id},catalog,200,,ok,,155,29700
+db-298,29802.249,3.704,R,SELECT 1,db,,,UP,,0,29800
+catalog-298,29802.425,7.099,R,/api/products/{id},catalog,200,,ok,,155,29800
+catalog-299,29900.645,30.99,R,/api/products/{id},catalog,200,,ok,,155,29900
+catalog-300,30001.421,8.04,R,/api/products/{id},catalog,200,,ok,,155,30000
+live-300,30001.642,4.038,R,/api/health,live,200,,ok,,63,30000
+db-300,30001.83,5.183,R,SELECT 1,db,,,UP,,0,30000
+catalog-301,30101.057,67.859,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30100
+catalog-302,30200.534,13.347,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30200
+db-302,30201.474,153.212,R,SELECT 1,db,,,DOWN,,0,30200
+catalog-303,30300.624,31.682,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30300
+catalog-304,30400.861,27.965,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,30400
+db-304,30401.053,152.555,R,SELECT 1,db,,,DOWN,,0,30400
+catalog-305,30500.287,9.952,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,30500
+catalog-306,30600.688,9.337,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30600
+db-306,30600.823,154.157,R,SELECT 1,db,,,DOWN,,0,30600
+catalog-307,30704.347,23.3,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30700
+catalog-308,30800.858,9.649,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30800
+db-308,30801.107,155.373,R,SELECT 1,db,,,DOWN,,0,30800
+catalog-309,30900.978,9.424,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,30900
+catalog-310,31000.803,9.177,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31000
+db-310,31001.016,153.711,R,SELECT 1,db,,,DOWN,,0,31000
+live-310,31001.234,3.085,R,/api/health,live,200,,ok,,63,31000
+catalog-311,31100.373,835.355,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31100
+catalog-312,31200.67,815.496,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31200
+db-312,31201.746,158.404,R,SELECT 1,db,,,DOWN,,0,31200
+catalog-313,31301.377,831.332,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31300
+catalog-314,31400.888,824.674,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,31400
+db-314,31401.142,152.969,R,SELECT 1,db,,,DOWN,,0,31400
+catalog-315,31501.11,806.146,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31500
+catalog-316,31600.96,812.666,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31600
+db-316,31601.126,153.652,R,SELECT 1,db,,,DOWN,,0,31600
+catalog-317,31701.065,823.852,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31700
+catalog-318,31801.428,827.581,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31800
+db-318,31801.863,154.04,R,SELECT 1,db,,,DOWN,,0,31800
+catalog-319,31901.479,817.621,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,31900
+catalog-320,32001.43,833.528,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32000
+live-320,32001.581,26.84,R,/api/health,live,200,,ok,,63,32000
+db-320,32002.05,152.609,R,SELECT 1,db,,,DOWN,,0,32000
+catalog-321,32100.571,825.837,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32100
+catalog-322,32200.58,815.094,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32200
+db-322,32200.984,153.37,R,SELECT 1,db,,,DOWN,,0,32200
+catalog-323,32300.846,805.959,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32300
+catalog-324,32400.678,826.009,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32400
+db-324,32400.779,153.321,R,SELECT 1,db,,,DOWN,,0,32400
+catalog-325,32500.48,807.559,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32500
+db-326,32600.655,153.796,R,SELECT 1,db,,,DOWN,,0,32600
+catalog-326,32600.846,814.696,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32600
+catalog-327,32700.525,821.326,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32700
+db-328,32800.768,159.509,R,SELECT 1,db,,,DOWN,,0,32800
+catalog-328,32800.921,813.014,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32800
+catalog-329,32900.747,813.62,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,32900
+live-330,33001.0,3.533,R,/api/health,live,200,,ok,,63,33000
+db-330,33001.191,152.756,R,SELECT 1,db,,,DOWN,,0,33000
+catalog-330,33001.539,840.565,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33000
+catalog-331,33100.309,807.634,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33100
+catalog-332,33201.518,827.672,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33200
+db-332,33203.105,166.319,R,SELECT 1,db,,,DOWN,,0,33200
+catalog-333,33302.017,823.65,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33300
+catalog-334,33400.979,827.648,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33400
+db-334,33401.129,158.808,R,SELECT 1,db,,,DOWN,,0,33400
+catalog-335,33500.609,806.343,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33500
+db-336,33600.713,157.563,R,SELECT 1,db,,,DOWN,,0,33600
+catalog-336,33600.873,812.798,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33600
+catalog-337,33700.412,838.648,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33700
+catalog-338,33801.299,819.334,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33800
+db-338,33802.342,154.782,R,SELECT 1,db,,,DOWN,,0,33800
+catalog-339,33900.358,828.439,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,33900
+live-340,34000.724,4.49,R,/api/health,live,200,,ok,,63,34000
+catalog-340,34000.958,813.578,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,34000
+db-340,34001.299,152.664,R,SELECT 1,db,,,DOWN,,0,34000
+catalog-341,34100.904,838.115,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34100
+catalog-342,34200.77,822.501,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34200
+db-342,34201.02,152.433,R,SELECT 1,db,,,DOWN,,0,34200
+catalog-343,34300.917,808.002,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34300
+catalog-344,34400.882,836.359,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34400
+db-344,34401.097,151.86,R,SELECT 1,db,,,DOWN,,0,34400
+catalog-345,34500.942,822.068,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34500
+catalog-346,34600.825,819.095,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34600
+db-346,34601.126,152.065,R,SELECT 1,db,,,DOWN,,0,34600
+catalog-347,34700.311,832.176,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34700
+catalog-348,34800.599,819.494,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34800
+db-348,34800.934,163.114,R,SELECT 1,db,,,DOWN,,0,34800
+catalog-349,34900.677,821.468,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,34900
+catalog-350,35000.896,814.844,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35000
+db-350,35001.065,165.106,R,SELECT 1,db,,,DOWN,,0,35000
+live-350,35001.241,3.616,R,/api/health,live,200,,ok,,63,35000
+catalog-351,35100.775,832.263,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35100
+catalog-352,35202.368,808.079,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35200
+db-352,35203.147,156.516,R,SELECT 1,db,,,DOWN,,0,35200
+catalog-353,35300.826,830.902,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35300
+catalog-354,35400.774,821.33,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35400
+db-354,35400.933,158.592,R,SELECT 1,db,,,DOWN,,0,35400
+catalog-355,35500.664,821.281,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35500
+db-356,35600.786,158.48,R,SELECT 1,db,,,DOWN,,0,35600
+catalog-356,35600.986,821.009,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35600
+catalog-357,35700.66,825.893,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35700
+catalog-358,35800.735,807.048,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35800
+db-358,35800.883,159.016,R,SELECT 1,db,,,DOWN,,0,35800
+catalog-359,35902.095,822.548,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,35900
+db-360,36000.66,158.796,R,SELECT 1,db,,,DOWN,,0,36000
+catalog-360,36000.932,822.61,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36000
+live-360,36001.213,13.334,R,/api/health,live,200,,ok,,63,36000
+catalog-361,36101.171,821.609,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36100
+catalog-362,36200.531,821.913,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,36200
+db-362,36200.683,153.029,R,SELECT 1,db,,,DOWN,,0,36200
+catalog-363,36300.554,822.314,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36300
+catalog-364,36400.508,818.858,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36400
+db-364,36400.799,152.275,R,SELECT 1,db,,,DOWN,,0,36400
+catalog-365,36500.634,830.081,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36500
+db-366,36600.827,152.964,R,SELECT 1,db,,,DOWN,,0,36600
+catalog-366,36600.963,824.051,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36600
+catalog-367,36701.108,821.312,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36700
+catalog-368,36800.683,827.602,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36800
+db-368,36800.909,158.916,R,SELECT 1,db,,,DOWN,,0,36800
+catalog-369,36900.846,821.551,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,36900
+catalog-370,37002.541,818.218,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37000
+db-370,37002.761,156.206,R,SELECT 1,db,,,DOWN,,0,37000
+live-370,37002.94,17.227,R,/api/health,live,200,,ok,,63,37000
+catalog-371,37102.16,820.499,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37100
+catalog-372,37202.407,811.015,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37200
+db-372,37202.951,155.426,R,SELECT 1,db,,,DOWN,,0,37200
+catalog-373,37302.49,820.289,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37300
+catalog-374,37400.614,812.069,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37400
+db-374,37400.947,158.216,R,SELECT 1,db,,,DOWN,,0,37400
+catalog-375,37500.612,806.727,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37500
+catalog-376,37601.686,837.73,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37600
+db-376,37602.076,157.348,R,SELECT 1,db,,,DOWN,,0,37600
+catalog-377,37700.548,817.802,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37700
+catalog-378,37801.006,819.903,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37800
+db-378,37801.217,157.699,R,SELECT 1,db,,,DOWN,,0,37800
+catalog-379,37902.23,818.898,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,37900
+catalog-380,38000.909,827.67,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38000
+db-380,38001.129,157.758,R,SELECT 1,db,,,DOWN,,0,38000
+live-380,38001.337,2.975,R,/api/health,live,200,,ok,,63,38000
+catalog-381,38100.907,823.632,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38100
+catalog-382,38201.002,811.403,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38200
+db-382,38201.177,152.866,R,SELECT 1,db,,,DOWN,,0,38200
+catalog-383,38300.926,828.619,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38300
+db-384,38400.569,154.259,R,SELECT 1,db,,,DOWN,,0,38400
+catalog-384,38400.855,821.605,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38400
+catalog-385,38500.816,811.538,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38500
+db-386,38600.828,159.12,R,SELECT 1,db,,,DOWN,,0,38600
+catalog-386,38601.787,811.439,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38600
+catalog-387,38700.639,822.586,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38700
+catalog-388,38801.109,809.34,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38800
+db-388,38802.031,156.759,R,SELECT 1,db,,,DOWN,,0,38800
+catalog-389,38900.678,821.677,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,38900
+live-390,39001.334,3.257,R,/api/health,live,200,,ok,,63,39000
+catalog-390,39002.39,825.231,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39000
+db-390,39002.849,155.544,R,SELECT 1,db,,,DOWN,,0,39000
+catalog-391,39100.517,824.653,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39100
+catalog-392,39200.524,807.696,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39200
+db-392,39200.77,151.662,R,SELECT 1,db,,,DOWN,,0,39200
+catalog-393,39300.81,829.778,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39300
+catalog-394,39401.387,823.659,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39400
+db-394,39402.501,156.356,R,SELECT 1,db,,,DOWN,,0,39400
+catalog-395,39500.781,829.781,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39500
+catalog-396,39603.291,809.618,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39600
+db-396,39604.893,153.001,R,SELECT 1,db,,,DOWN,,0,39600
+catalog-397,39700.563,814.787,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39700
+db-398,39800.963,157.267,R,SELECT 1,db,,,DOWN,,0,39800
+catalog-398,39801.124,826.156,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39800
+catalog-399,39900.569,820.13,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,39900
+catalog-400,40001.16,813.907,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40000
+db-400,40001.395,156.481,R,SELECT 1,db,,,DOWN,,0,40000
+live-400,40002.198,16.857,R,/api/health,live,200,,ok,,63,40000
+catalog-401,40100.652,817.306,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40100
+catalog-402,40200.702,824.598,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40200
+db-402,40201.137,157.385,R,SELECT 1,db,,,DOWN,,0,40200
+catalog-403,40300.658,816.284,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40300
+db-404,40401.041,153.548,R,SELECT 1,db,,,DOWN,,0,40400
+catalog-404,40401.232,819.249,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40400
+catalog-405,40500.479,815.527,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,40500
+catalog-406,40600.821,831.403,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40600
+db-406,40601.034,154.053,R,SELECT 1,db,,,DOWN,,0,40600
+catalog-407,40700.923,819.886,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40700
+catalog-408,40800.732,813.861,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,40800
+db-408,40800.91,156.743,R,SELECT 1,db,,,DOWN,,0,40800
+catalog-409,40900.52,808.436,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,40900
+live-410,41000.555,2.468,R,/api/health,live,200,,ok,,63,41000
+db-410,41000.697,156.913,R,SELECT 1,db,,,DOWN,,0,41000
+catalog-410,41000.843,826.111,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41000
+catalog-411,41100.84,821.912,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41100
+catalog-412,41200.991,825.831,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41200
+db-412,41201.445,156.357,R,SELECT 1,db,,,DOWN,,0,41200
+catalog-413,41300.979,816.115,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41300
+catalog-414,41400.866,842.076,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41400
+db-414,41401.422,156.063,R,SELECT 1,db,,,DOWN,,0,41400
+catalog-415,41500.994,823.174,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41500
+catalog-416,41600.452,817.78,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41600
+db-416,41600.895,153.854,R,SELECT 1,db,,,DOWN,,0,41600
+catalog-417,41701.612,814.487,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41700
+db-418,41800.667,157.105,R,SELECT 1,db,,,DOWN,,0,41800
+catalog-418,41800.89,817.801,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41800
+catalog-419,41901.024,814.031,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,41900
+catalog-420,42009.279,809.219,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42000
+db-420,42009.532,154.401,R,SELECT 1,db,,,DOWN,,0,42000
+live-420,42010.713,3.775,R,/api/health,live,200,,ok,,63,42000
+catalog-421,42100.824,831.293,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42100
+db-422,42200.627,157.799,R,SELECT 1,db,,,DOWN,,0,42200
+catalog-422,42200.915,817.583,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42200
+catalog-423,42300.723,821.274,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42300
+db-424,42400.65,157.052,R,SELECT 1,db,,,DOWN,,0,42400
+catalog-424,42400.811,810.878,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42400
+catalog-425,42500.827,828.909,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42500
+catalog-426,42601.721,812.534,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42600
+db-426,42602.464,161.027,R,SELECT 1,db,,,DOWN,,0,42600
+catalog-427,42700.736,822.743,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,42700
+catalog-428,42800.943,820.521,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42800
+db-428,42802.419,158.963,R,SELECT 1,db,,,DOWN,,0,42800
+catalog-429,42900.58,814.822,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,42900
+live-430,43000.902,3.718,R,/api/health,live,200,,ok,,63,43000
+db-430,43001.157,156.776,R,SELECT 1,db,,,DOWN,,0,43000
+catalog-430,43001.952,804.863,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43000
+catalog-431,43101.812,828.35,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43100
+db-432,43202.127,154.844,R,SELECT 1,db,,,DOWN,,0,43200
+catalog-432,43202.269,811.885,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43200
+catalog-433,43300.735,813.76,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43300
+catalog-434,43400.798,831.174,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,43400
+db-434,43400.919,156.912,R,SELECT 1,db,,,DOWN,,0,43400
+catalog-435,43501.092,813.816,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43500
+db-436,43601.885,153.367,R,SELECT 1,db,,,DOWN,,0,43600
+catalog-436,43602.153,819.312,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43600
+catalog-437,43702.423,809.274,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43700
+catalog-438,43801.011,813.65,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,43800
+db-438,43801.173,156.407,R,SELECT 1,db,,,DOWN,,0,43800
+catalog-439,43902.169,812.837,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,43900
+db-440,44001.762,162.023,R,SELECT 1,db,,,DOWN,,0,44000
+catalog-440,44001.917,830.541,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44000
+live-440,44002.147,2.85,R,/api/health,live,200,,ok,,63,44000
+catalog-441,44100.819,820.045,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44100
+catalog-442,44200.68,819.066,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44200
+db-442,44200.864,156.717,R,SELECT 1,db,,,DOWN,,0,44200
+catalog-443,44300.725,808.66,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44300
+catalog-444,44401.089,821.768,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44400
+db-444,44401.245,156.134,R,SELECT 1,db,,,DOWN,,0,44400
+catalog-445,44500.849,809.918,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44500
+catalog-446,44601.333,815.828,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44600
+db-446,44601.459,155.951,R,SELECT 1,db,,,DOWN,,0,44600
+catalog-447,44700.852,814.676,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44700
+db-448,44800.707,157.077,R,SELECT 1,db,,,DOWN,,0,44800
+catalog-448,44801.465,816.638,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44800
+catalog-449,44900.474,815.456,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,44900
+db-450,45002.071,155.689,R,SELECT 1,db,,,DOWN,,0,45000
+live-450,45002.233,3.683,R,/api/health,live,200,,ok,,63,45000
+catalog-450,45003.513,813.586,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45000
+catalog-451,45100.713,808.184,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45100
+catalog-452,45201.902,811.499,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45200
+db-452,45202.177,155.417,R,SELECT 1,db,,,DOWN,,0,45200
+catalog-453,45300.574,833.722,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45300
+catalog-454,45400.959,824.064,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,45400
+db-454,45401.186,156.006,R,SELECT 1,db,,,DOWN,,0,45400
+catalog-455,45500.96,844.019,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45500
+catalog-456,45600.829,816.293,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45600
+db-456,45601.05,155.945,R,SELECT 1,db,,,DOWN,,0,45600
+catalog-457,45700.65,815.116,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45700
+catalog-458,45800.772,817.648,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45800
+db-458,45802.078,154.69,R,SELECT 1,db,,,DOWN,,0,45800
+catalog-459,45900.393,813.277,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,45900
+db-460,46000.862,153.52,R,SELECT 1,db,,,DOWN,,0,46000
+live-460,46001.114,3.157,R,/api/health,live,200,,ok,,63,46000
+catalog-460,46001.286,815.714,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46000
+catalog-461,46103.838,812.417,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46100
+db-462,46200.464,156.695,R,SELECT 1,db,,,DOWN,,0,46200
+catalog-462,46200.572,806.764,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46200
+catalog-463,46304.453,809.309,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46300
+catalog-464,46400.958,817.625,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46400
+db-464,46402.326,155.484,R,SELECT 1,db,,,DOWN,,0,46400
+catalog-465,46510.266,813.58,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46500
+catalog-466,46609.725,807.363,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46600
+db-466,46610.848,158.227,R,SELECT 1,db,,,DOWN,,0,46600
+catalog-467,46700.606,812.691,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46700
+db-468,46800.515,156.783,R,SELECT 1,db,,,DOWN,,0,46800
+catalog-468,46800.754,817.491,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46800
+catalog-469,46901.614,808.124,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,46900
+catalog-470,47001.186,818.852,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47000
+db-470,47001.338,152.788,R,SELECT 1,db,,,DOWN,,0,47000
+live-470,47001.654,15.628,R,/api/health,live,200,,ok,,63,47000
+catalog-471,47101.41,820.524,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47100
+catalog-472,47200.634,817.738,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47200
+db-472,47201.239,153.274,R,SELECT 1,db,,,DOWN,,0,47200
+catalog-473,47300.664,814.532,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47300
+catalog-474,47401.288,814.232,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47400
+db-474,47401.418,155.548,R,SELECT 1,db,,,DOWN,,0,47400
+catalog-475,47501.69,819.93,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47500
+catalog-476,47601.431,819.224,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47600
+db-476,47602.167,154.543,R,SELECT 1,db,,,DOWN,,0,47600
+catalog-477,47701.256,827.031,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47700
+catalog-478,47800.749,816.991,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47800
+db-478,47800.953,157.323,R,SELECT 1,db,,,DOWN,,0,47800
+catalog-479,47900.888,811.963,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,47900
+catalog-480,48001.02,821.686,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48000
+live-480,48002.493,2.606,R,/api/health,live,200,,ok,,63,48000
+db-480,48002.773,153.979,R,SELECT 1,db,,,DOWN,,0,48000
+catalog-481,48110.284,809.052,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48100
+db-482,48200.797,155.57,R,SELECT 1,db,,,DOWN,,0,48200
+catalog-482,48201.003,815.954,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48200
+catalog-483,48300.987,811.665,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48300
+catalog-484,48402.126,824.076,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48400
+db-484,48402.403,164.243,R,SELECT 1,db,,,DOWN,,0,48400
+catalog-485,48501.362,812.215,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48500
+catalog-486,48601.088,825.265,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48600
+db-486,48601.273,156.891,R,SELECT 1,db,,,DOWN,,0,48600
+catalog-487,48702.343,832.338,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48700
+catalog-488,48801.041,825.882,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48800
+db-488,48801.51,154.975,R,SELECT 1,db,,,DOWN,,0,48800
+catalog-489,48901.928,820.63,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,48900
+live-490,49000.996,3.955,R,/api/health,live,200,,ok,,63,49000
+catalog-490,49001.234,818.104,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49000
+db-490,49001.571,154.874,R,SELECT 1,db,,,DOWN,,0,49000
+catalog-491,49100.967,813.457,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49100
+catalog-492,49204.361,826.916,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49200
+db-492,49205.339,157.099,R,SELECT 1,db,,,DOWN,,0,49200
+catalog-493,49300.53,811.507,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49300
+catalog-494,49401.186,830.814,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49400
+db-494,49401.884,153.95,R,SELECT 1,db,,,DOWN,,0,49400
+catalog-495,49500.847,813.584,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49500
+catalog-496,49600.797,816.025,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49600
+db-496,49602.402,153.495,R,SELECT 1,db,,,DOWN,,0,49600
+catalog-497,49700.959,818.302,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49700
+db-498,49801.01,156.253,R,SELECT 1,db,,,DOWN,,0,49800
+catalog-498,49801.226,822.708,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49800
+catalog-499,49900.782,809.329,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,49900
+catalog-500,50001.152,824.486,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50000
+db-500,50001.329,164.197,R,SELECT 1,db,,,DOWN,,0,50000
+live-500,50002.047,2.79,R,/api/health,live,200,,ok,,63,50000
+catalog-501,50101.896,818.09,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50100
+db-502,50201.037,152.592,R,SELECT 1,db,,,DOWN,,0,50200
+catalog-502,50201.185,815.026,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50200
+catalog-503,50300.639,809.703,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50300
+catalog-504,50401.126,814.152,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50400
+db-504,50402.882,153.062,R,SELECT 1,db,,,DOWN,,0,50400
+catalog-505,50501.14,818.502,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50500
+catalog-506,50600.929,813.759,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50600
+db-506,50602.187,153.958,R,SELECT 1,db,,,DOWN,,0,50600
+catalog-507,50701.102,827.003,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50700
+catalog-508,50800.726,822.583,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50800
+db-508,50801.052,155.192,R,SELECT 1,db,,,DOWN,,0,50800
+catalog-509,50901.155,807.434,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,50900
+live-510,51001.814,20.284,R,/api/health,live,200,,ok,,63,51000
+db-510,51001.977,163.81,R,SELECT 1,db,,,DOWN,,0,51000
+catalog-510,51002.342,834.712,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51000
+catalog-511,51100.616,812.907,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51100
+db-512,51200.724,161.959,R,SELECT 1,db,,,DOWN,,0,51200
+catalog-512,51200.805,829.453,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51200
+catalog-513,51300.973,808.077,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51300
+catalog-514,51400.718,814.399,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51400
+db-514,51400.897,153.99,R,SELECT 1,db,,,DOWN,,0,51400
+catalog-515,51500.507,820.555,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51500
+catalog-516,51600.691,816.471,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51600
+db-516,51600.89,154.742,R,SELECT 1,db,,,DOWN,,0,51600
+catalog-517,51700.998,826.639,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51700
+db-518,51800.681,164.536,R,SELECT 1,db,,,DOWN,,0,51800
+catalog-518,51801.95,820.519,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51800
+catalog-519,51900.865,811.726,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,51900
+live-520,52001.015,3.731,R,/api/health,live,200,,ok,,63,52000
+db-520,52001.588,154.516,R,SELECT 1,db,,,DOWN,,0,52000
+catalog-520,52002.341,809.415,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52000
+catalog-521,52100.619,811.58,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52100
+db-522,52201.007,155.177,R,SELECT 1,db,,,DOWN,,0,52200
+catalog-522,52201.281,805.791,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52200
+catalog-523,52300.658,813.056,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52300
+catalog-524,52401.06,815.722,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52400
+db-524,52401.36,154.987,R,SELECT 1,db,,,DOWN,,0,52400
+catalog-525,52501.289,827.095,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52500
+db-526,52600.979,161.525,R,SELECT 1,db,,,DOWN,,0,52600
+catalog-526,52601.732,822.552,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52600
+catalog-527,52700.538,832.419,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52700
+catalog-528,52800.952,815.203,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52800
+db-528,52802.756,152.909,R,SELECT 1,db,,,DOWN,,0,52800
+catalog-529,52900.938,835.486,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,52900
+catalog-530,53001.001,807.463,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53000
+db-530,53001.938,153.033,R,SELECT 1,db,,,DOWN,,0,53000
+live-530,53002.281,2.35,R,/api/health,live,200,,ok,,63,53000
+catalog-531,53100.827,817.599,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53100
+db-532,53200.532,155.322,R,SELECT 1,db,,,DOWN,,0,53200
+catalog-532,53200.76,815.005,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53200
+catalog-533,53303.788,817.481,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53300
+db-534,53400.975,160.102,R,SELECT 1,db,,,DOWN,,0,53400
+catalog-534,53401.272,814.737,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,53400
+catalog-535,53500.791,812.661,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53500
+db-536,53600.665,153.386,R,SELECT 1,db,,,DOWN,,0,53600
+catalog-536,53600.865,823.385,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53600
+catalog-537,53700.574,812.062,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53700
+catalog-538,53800.779,818.378,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53800
+db-538,53801.293,153.727,R,SELECT 1,db,,,DOWN,,0,53800
+catalog-539,53900.74,818.314,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,53900
+live-540,54000.895,14.608,R,/api/health,live,200,,ok,,63,54000
+db-540,54001.101,153.991,R,SELECT 1,db,,,DOWN,,0,54000
+catalog-540,54001.339,822.426,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54000
+catalog-541,54100.692,812.849,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54100
+db-542,54200.743,154.899,R,SELECT 1,db,,,DOWN,,0,54200
+catalog-542,54200.969,809.96,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54200
+catalog-543,54300.414,818.468,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54300
+catalog-544,54400.608,815.645,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54400
+db-544,54401.009,154.052,R,SELECT 1,db,,,DOWN,,0,54400
+catalog-545,54500.857,808.737,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54500
+catalog-546,54600.665,808.05,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54600
+db-546,54601.836,152.89,R,SELECT 1,db,,,DOWN,,0,54600
+catalog-547,54700.954,811.377,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54700
+catalog-548,54800.915,817.663,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54800
+db-548,54801.144,154.101,R,SELECT 1,db,,,DOWN,,0,54800
+catalog-549,54900.5,814.691,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,54900
+db-550,55001.293,153.607,R,SELECT 1,db,,,DOWN,,0,55000
+live-550,55001.427,3.608,R,/api/health,live,200,,ok,,63,55000
+catalog-550,55001.62,828.929,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55000
+catalog-551,55100.625,817.931,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55100
+db-552,55200.714,153.95,R,SELECT 1,db,,,DOWN,,0,55200
+catalog-552,55200.906,812.838,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55200
+catalog-553,55300.954,825.925,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55300
+catalog-554,55400.803,823.015,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55400
+db-554,55401.983,153.143,R,SELECT 1,db,,,DOWN,,0,55400
+catalog-555,55501.325,822.369,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55500
+catalog-556,55600.854,818.209,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55600
+db-556,55601.587,153.226,R,SELECT 1,db,,,DOWN,,0,55600
+catalog-557,55701.37,809.885,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55700
+catalog-558,55800.905,821.676,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55800
+db-558,55801.195,153.788,R,SELECT 1,db,,,DOWN,,0,55800
+catalog-559,55900.941,823.04,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,55900
+db-560,56002.037,164.775,R,SELECT 1,db,,,DOWN,,0,56000
+catalog-560,56002.17,811.78,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56000
+live-560,56003.354,27.728,R,/api/health,live,200,,ok,,63,56000
+catalog-561,56100.634,816.14,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56100
+catalog-562,56201.095,816.832,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56200
+db-562,56201.37,152.788,R,SELECT 1,db,,,DOWN,,0,56200
+catalog-563,56301.587,806.172,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56300
+catalog-564,56401.246,826.743,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56400
+db-564,56401.591,152.999,R,SELECT 1,db,,,DOWN,,0,56400
+catalog-565,56500.62,816.269,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56500
+catalog-566,56600.754,828.853,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56600
+db-566,56600.921,154.114,R,SELECT 1,db,,,DOWN,,0,56600
+catalog-567,56700.584,839.475,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56700
+catalog-568,56800.528,814.265,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56800
+db-568,56801.828,153.377,R,SELECT 1,db,,,DOWN,,0,56800
+catalog-569,56900.561,807.518,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,56900
+db-570,57001.564,153.178,R,SELECT 1,db,,,DOWN,,0,57000
+live-570,57002.02,3.498,R,/api/health,live,200,,ok,,63,57000
+catalog-570,57002.223,826.554,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57000
+catalog-571,57100.499,831.202,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57100
+db-572,57200.622,153.591,R,SELECT 1,db,,,DOWN,,0,57200
+catalog-572,57200.861,829.32,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57200
+catalog-573,57300.6,820.213,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57300
+catalog-574,57400.527,814.033,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57400
+db-574,57401.396,153.17,R,SELECT 1,db,,,DOWN,,0,57400
+catalog-575,57500.398,816.542,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57500
+catalog-576,57600.602,828.578,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57600
+db-576,57600.854,153.276,R,SELECT 1,db,,,DOWN,,0,57600
+catalog-577,57701.127,811.483,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57700
+catalog-578,57800.828,812.736,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57800
+db-578,57800.997,153.131,R,SELECT 1,db,,,DOWN,,0,57800
+catalog-579,57900.615,818.576,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,57900
+catalog-580,58001.213,813.308,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58000
+live-580,58001.554,25.997,R,/api/health,live,200,,ok,,63,58000
+db-580,58001.72,153.43,R,SELECT 1,db,,,DOWN,,0,58000
+catalog-581,58100.799,815.244,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58100
+db-582,58200.743,153.424,R,SELECT 1,db,,,DOWN,,0,58200
+catalog-582,58200.999,827.628,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58200
+catalog-583,58300.896,806.165,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58300
+catalog-584,58401.819,808.123,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58400
+db-584,58402.981,156.541,R,SELECT 1,db,,,DOWN,,0,58400
+catalog-585,58500.803,822.758,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58500
+catalog-586,58601.893,809.153,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58600
+db-586,58602.072,163.743,R,SELECT 1,db,,,DOWN,,0,58600
+catalog-587,58700.801,808.815,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58700
+catalog-588,58800.81,833.757,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58800
+db-588,58801.1,153.107,R,SELECT 1,db,,,DOWN,,0,58800
+catalog-589,58900.63,815.704,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,58900
+live-590,59000.902,2.75,R,/api/health,live,200,,ok,,63,59000
+catalog-590,59001.171,805.315,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59000
+db-590,59001.721,151.62,R,SELECT 1,db,,,DOWN,,0,59000
+catalog-591,59101.358,832.423,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59100
+catalog-592,59200.556,820.975,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59200
+db-592,59200.772,152.724,R,SELECT 1,db,,,DOWN,,0,59200
+catalog-593,59301.398,814.397,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59300
+catalog-594,59400.326,813.3,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59400
+db-594,59400.844,152.493,R,SELECT 1,db,,,DOWN,,0,59400
+catalog-595,59501.248,814.026,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59500
+catalog-596,59600.712,808.648,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59600
+db-596,59601.004,152.46,R,SELECT 1,db,,,DOWN,,0,59600
+catalog-597,59701.76,810.72,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59700
+catalog-598,59800.544,812.574,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59800
+db-598,59801.65,152.312,R,SELECT 1,db,,,DOWN,,0,59800
+catalog-599,59901.245,813.325,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,59900
+db-600,60002.128,157.166,R,SELECT 1,db,,,DOWN,,0,60000
+catalog-600,60002.499,810.007,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60000
+live-600,60002.931,2.551,R,/api/health,live,200,,ok,,63,60000
+catalog-601,60100.645,811.529,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60100
+catalog-602,60200.614,813.05,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60200
+db-602,60200.945,152.682,R,SELECT 1,db,,,DOWN,,0,60200
+catalog-603,60300.526,815.915,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60300
+catalog-604,60400.859,820.751,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60400
+db-604,60401.35,152.292,R,SELECT 1,db,,,DOWN,,0,60400
+catalog-605,60500.501,824.184,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60500
+catalog-606,60600.414,821.682,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60600
+db-606,60600.625,152.882,R,SELECT 1,db,,,DOWN,,0,60600
+catalog-607,60700.396,806.251,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60700
+catalog-608,60800.741,806.581,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60800
+db-608,60801.099,157.48,R,SELECT 1,db,,,DOWN,,0,60800
+catalog-609,60900.641,816.529,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,60900
+db-610,61003.581,155.656,R,SELECT 1,db,,,DOWN,,0,61000
+live-610,61003.805,3.5,R,/api/health,live,200,,ok,,63,61000
+catalog-610,61004.621,807.634,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61000
+catalog-611,61100.876,815.467,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61100
+db-612,61200.731,158.546,R,SELECT 1,db,,,DOWN,,0,61200
+catalog-612,61200.925,819.777,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61200
+catalog-613,61300.857,817.801,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61300
+db-614,61401.192,30.98,R,SELECT 1,db,,,UP,,0,61400
+catalog-614,61401.328,826.387,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61400
+catalog-615,61500.369,837.045,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61500
+catalog-616,61600.949,812.158,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61600
+db-616,61601.866,3.572,R,SELECT 1,db,,,UP,,0,61600
+catalog-617,61701.373,814.426,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,61700
+catalog-618,61800.425,813.472,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61800
+db-618,61800.569,2.539,R,SELECT 1,db,,,UP,,0,61800
+catalog-619,61900.394,820.628,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,61900
+live-620,62000.629,2.56,R,/api/health,live,200,,ok,,63,62000
+db-620,62000.87,3.192,R,SELECT 1,db,,,UP,,0,62000
+catalog-620,62001.134,816.072,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62000
+catalog-621,62100.881,820.952,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62100
+catalog-622,62200.463,813.707,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62200
+db-622,62200.634,13.167,R,SELECT 1,db,,,UP,,0,62200
+catalog-623,62300.634,815.185,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62300
+db-624,62401.762,3.693,R,SELECT 1,db,,,UP,,0,62400
+catalog-624,62402.043,810.321,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62400
+catalog-625,62500.818,816.802,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62500
+catalog-626,62600.401,811.516,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62600
+db-626,62600.639,4.331,R,SELECT 1,db,,,UP,,0,62600
+catalog-627,62700.428,824.989,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62700
+catalog-628,62800.653,812.319,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62800
+db-628,62802.307,4.087,R,SELECT 1,db,,,UP,,0,62800
+catalog-629,62900.585,823.59,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,62900
+catalog-630,63002.206,810.19,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63000
+live-630,63003.563,2.305,R,/api/health,live,200,,ok,,63,63000
+db-630,63003.914,15.933,R,SELECT 1,db,,,UP,,0,63000
+catalog-631,63100.612,823.508,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63100
+catalog-632,63201.023,814.556,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63200
+db-632,63201.201,12.993,R,SELECT 1,db,,,UP,,0,63200
+catalog-633,63300.356,815.363,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63300
+catalog-634,63400.523,819.316,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63400
+db-634,63400.781,3.832,R,SELECT 1,db,,,UP,,0,63400
+catalog-635,63500.74,817.458,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63500
+catalog-636,63600.613,808.174,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63600
+db-636,63600.826,4.564,R,SELECT 1,db,,,UP,,0,63600
+catalog-637,63700.913,815.39,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63700
+catalog-638,63800.956,808.49,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,63800
+db-638,63801.23,2.605,R,SELECT 1,db,,,UP,,0,63800
+catalog-639,63901.218,808.345,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,63900
+catalog-640,64001.042,808.105,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,64000
+db-640,64001.266,4.535,R,SELECT 1,db,,,UP,,0,64000
+live-640,64001.429,3.267,R,/api/health,live,200,,ok,,63,64000
+catalog-641,64100.358,814.501,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,203,64100
+db-642,64200.882,3.853,R,SELECT 1,db,,,UP,,0,64200
+catalog-642,64201.11,820.793,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,64200
+catalog-643,64300.6,815.566,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,64300
+catalog-644,64401.057,811.269,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,64400
+db-644,64401.874,3.431,R,SELECT 1,db,,,UP,,0,64400
+catalog-645,64500.821,814.973,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,64500
+db-646,64601.152,4.188,R,SELECT 1,db,,,UP,,0,64600
+catalog-646,64601.349,811.942,R,/api/products/{id},catalog,500,DATABASE_ERROR,DATABASE_ERROR,,206,64600
+catalog-647,64700.78,809.862,R,/api/products/{id},catalog,200,,ok,,155,64700
+catalog-648,64800.966,713.322,R,/api/products/{id},catalog,200,,ok,,155,64800
+db-648,64801.876,3.445,R,SELECT 1,db,,,UP,,0,64800
+catalog-649,64900.677,616.908,R,/api/products/{id},catalog,200,,ok,,155,64900
+catalog-650,65002.078,518.779,R,/api/products/{id},catalog,200,,ok,,155,65000
+live-650,65002.41,4.656,R,/api/health,live,200,,ok,,63,65000
+db-650,65002.835,5.309,R,SELECT 1,db,,,UP,,0,65000
+catalog-651,65100.391,423.832,R,/api/products/{id},catalog,200,,ok,,155,65100
+catalog-652,65201.016,325.907,R,/api/products/{id},catalog,200,,ok,,155,65200
+db-652,65201.226,3.671,R,SELECT 1,db,,,UP,,0,65200
+catalog-653,65300.809,230.212,R,/api/products/{id},catalog,200,,ok,,155,65300
+db-654,65400.952,4.327,R,SELECT 1,db,,,UP,,0,65400
+catalog-654,65402.496,128.829,R,/api/products/{id},catalog,200,,ok,,155,65400
+catalog-655,65501.481,33.177,R,/api/products/{id},catalog,200,,ok,,155,65500
+catalog-656,65600.644,28.859,R,/api/products/{id},catalog,200,,ok,,155,65600
+db-656,65601.068,4.249,R,SELECT 1,db,,,UP,,0,65600
+catalog-657,65700.477,18.371,R,/api/products/{id},catalog,200,,ok,,155,65700
+catalog-658,65800.483,7.315,R,/api/products/{id},catalog,200,,ok,,155,65800
+db-658,65800.702,13.969,R,SELECT 1,db,,,UP,,0,65800
+catalog-659,65900.762,6.801,R,/api/products/{id},catalog,200,,ok,,155,65900
+live-660,66000.843,3.489,R,/api/health,live,200,,ok,,63,66000
+db-660,66001.031,5.915,R,SELECT 1,db,,,UP,,0,66000
+catalog-660,66001.194,7.183,R,/api/products/{id},catalog,200,,ok,,155,66000
+catalog-661,66101.169,17.967,R,/api/products/{id},catalog,200,,ok,,155,66100
+db-662,66201.443,4.221,R,SELECT 1,db,,,UP,,0,66200
+catalog-662,66202.679,6.864,R,/api/products/{id},catalog,200,,ok,,155,66200
+catalog-663,66300.853,24.897,R,/api/products/{id},catalog,200,,ok,,155,66300
+catalog-664,66404.182,7.818,R,/api/products/{id},catalog,200,,ok,,155,66400
+db-664,66404.495,4.012,R,SELECT 1,db,,,UP,,0,66400
+catalog-665,66502.173,20.891,R,/api/products/{id},catalog,200,,ok,,155,66500
+catalog-666,66601.49,7.248,R,/api/products/{id},catalog,200,,ok,,155,66600
+db-666,66601.712,3.827,R,SELECT 1,db,,,UP,,0,66600
+catalog-667,66702.31,13.556,R,/api/products/{id},catalog,200,,ok,,155,66700
+catalog-668,66800.921,7.661,R,/api/products/{id},catalog,200,,ok,,155,66800
+db-668,66802.56,17.499,R,SELECT 1,db,,,UP,,0,66800
+catalog-669,66900.616,10.22,R,/api/products/{id},catalog,200,,ok,,155,66900
+catalog-670,67001.126,7.898,R,/api/products/{id},catalog,200,,ok,,155,67000
+db-670,67002.287,4.063,R,SELECT 1,db,,,UP,,0,67000
+live-670,67002.75,2.655,R,/api/health,live,200,,ok,,63,67000
+catalog-671,67100.79,20.355,R,/api/products/{id},catalog,200,,ok,,155,67100
+catalog-672,67200.901,7.099,R,/api/products/{id},catalog,200,,ok,,155,67200
+db-672,67201.538,3.377,R,SELECT 1,db,,,UP,,0,67200
+catalog-673,67300.891,7.254,R,/api/products/{id},catalog,200,,ok,,155,67300
+catalog-674,67400.847,7.526,R,/api/products/{id},catalog,200,,ok,,155,67400
+db-674,67401.409,17.75,R,SELECT 1,db,,,UP,,0,67400
+catalog-675,67500.887,7.186,R,/api/products/{id},catalog,200,,ok,,155,67500
+db-676,67600.574,14.789,R,SELECT 1,db,,,UP,,0,67600
+catalog-676,67600.887,7.571,R,/api/products/{id},catalog,200,,ok,,155,67600
+catalog-677,67700.516,6.776,R,/api/products/{id},catalog,200,,ok,,155,67700
+db-678,67801.289,4.289,R,SELECT 1,db,,,UP,,0,67800
+catalog-678,67802.36,7.028,R,/api/products/{id},catalog,200,,ok,,155,67800
+catalog-679,67900.697,21.579,R,/api/products/{id},catalog,200,,ok,,155,67900
+db-680,68001.477,3.947,R,SELECT 1,db,,,UP,,0,68000
+catalog-680,68002.78,11.312,R,/api/products/{id},catalog,200,,ok,,155,68000
+live-680,68003.164,3.308,R,/api/health,live,200,,ok,,63,68000
+catalog-681,68101.019,8.918,R,/api/products/{id},catalog,200,,ok,,155,68100
+catalog-682,68200.613,16.824,R,/api/products/{id},catalog,200,,ok,,155,68200
+db-682,68201.673,17.48,R,SELECT 1,db,,,UP,,0,68200
+catalog-683,68300.722,20.373,R,/api/products/{id},catalog,200,,ok,,155,68300
+catalog-684,68400.558,7.286,R,/api/products/{id},catalog,200,,ok,,155,68400
+db-684,68401.401,3.709,R,SELECT 1,db,,,UP,,0,68400
+catalog-685,68500.76,7.712,R,/api/products/{id},catalog,200,,ok,,155,68500
+catalog-686,68600.609,5.847,R,/api/products/{id},catalog,200,,ok,,155,68600
+db-686,68601.424,2.508,R,SELECT 1,db,,,UP,,0,68600
+catalog-687,68700.478,6.487,R,/api/products/{id},catalog,200,,ok,,155,68700
+catalog-688,68800.556,7.164,R,/api/products/{id},catalog,200,,ok,,155,68800
+db-688,68800.761,3.393,R,SELECT 1,db,,,UP,,0,68800
+catalog-689,68900.595,10.505,R,/api/products/{id},catalog,200,,ok,,155,68900
+catalog-690,69001.064,7.945,R,/api/products/{id},catalog,200,,ok,,155,69000
+live-690,69001.269,3.149,R,/api/health,live,200,,ok,,63,69000
+db-690,69001.474,3.962,R,SELECT 1,db,,,UP,,0,69000
+catalog-691,69100.706,19.206,R,/api/products/{id},catalog,200,,ok,,155,69100
+catalog-692,69200.939,7.236,R,/api/products/{id},catalog,200,,ok,,155,69200
+db-692,69201.939,23.349,R,SELECT 1,db,,,UP,,0,69200
+catalog-693,69301.303,19.543,R,/api/products/{id},catalog,200,,ok,,155,69300
+catalog-694,69401.136,9.638,R,/api/products/{id},catalog,200,,ok,,155,69400
+db-694,69402.629,22.539,R,SELECT 1,db,,,UP,,0,69400
+catalog-695,69500.908,9.032,R,/api/products/{id},catalog,200,,ok,,155,69500
+catalog-696,69600.891,7.39,R,/api/products/{id},catalog,200,,ok,,155,69600
+db-696,69601.066,3.603,R,SELECT 1,db,,,UP,,0,69600
+catalog-697,69701.016,6.787,R,/api/products/{id},catalog,200,,ok,,155,69700
+catalog-698,69800.808,9.069,R,/api/products/{id},catalog,200,,ok,,155,69800
+db-698,69802.09,4.289,R,SELECT 1,db,,,UP,,0,69800
+catalog-699,69900.739,31.83,R,/api/products/{id},catalog,200,,ok,,155,69900
+live-700,70001.167,3.824,R,/api/health,live,200,,ok,,63,70000
+catalog-700,70001.355,26.685,R,/api/products/{id},catalog,200,,ok,,155,70000
+db-700,70001.663,22.983,R,SELECT 1,db,,,UP,,0,70000
+catalog-701,70101.106,6.804,R,/api/products/{id},catalog,200,,ok,,155,70100
+db-702,70200.525,3.92,R,SELECT 1,db,,,UP,,0,70200
+catalog-702,70200.841,7.339,R,/api/products/{id},catalog,200,,ok,,155,70200
+catalog-703,70300.687,7.062,R,/api/products/{id},catalog,200,,ok,,155,70300
+catalog-704,70404.704,6.299,R,/api/products/{id},catalog,200,,ok,,155,70400
+db-704,70405.123,2.314,R,SELECT 1,db,,,UP,,0,70400
+catalog-705,70502.016,6.302,R,/api/products/{id},catalog,200,,ok,,155,70500
+db-706,70600.607,3.261,R,SELECT 1,db,,,UP,,0,70600
+catalog-706,70601.556,5.069,R,/api/products/{id},catalog,200,,ok,,155,70600
+catalog-707,70700.638,18.49,R,/api/products/{id},catalog,200,,ok,,155,70700
+catalog-708,70801.509,26.805,R,/api/products/{id},catalog,200,,ok,,155,70800
+db-708,70801.812,3.404,R,SELECT 1,db,,,UP,,0,70800
+catalog-709,70904.567,5.91,R,/api/products/{id},catalog,200,,ok,,155,70900
+catalog-710,71001.985,7.136,R,/api/products/{id},catalog,200,,ok,,155,71000
+db-710,71003.228,4.524,R,SELECT 1,db,,,UP,,0,71000
+live-710,71003.495,2.381,R,/api/health,live,200,,ok,,63,71000
+catalog-711,71101.355,8.543,R,/api/products/{id},catalog,200,,ok,,155,71100
+catalog-712,71200.614,8.237,R,/api/products/{id},catalog,200,,ok,,155,71200
+db-712,71200.826,4.412,R,SELECT 1,db,,,UP,,0,71200
+catalog-713,71300.656,6.772,R,/api/products/{id},catalog,200,,ok,,155,71300
+db-714,71400.925,4.521,R,SELECT 1,db,,,UP,,0,71400
+catalog-714,71401.114,8.468,R,/api/products/{id},catalog,200,,ok,,155,71400
+catalog-715,71501.15,17.115,R,/api/products/{id},catalog,200,,ok,,155,71500
+catalog-716,71603.884,20.831,R,/api/products/{id},catalog,200,,ok,,155,71600
+db-716,71605.51,3.529,R,SELECT 1,db,,,UP,,0,71600
+catalog-717,71700.773,6.461,R,/api/products/{id},catalog,200,,ok,,155,71700
+db-718,71801.284,4.416,R,SELECT 1,db,,,UP,,0,71800
+catalog-718,71802.726,8.355,R,/api/products/{id},catalog,200,,ok,,155,71800
+catalog-719,71900.642,17.83,R,/api/products/{id},catalog,200,,ok,,155,71900
+catalog-720,72001.259,6.876,R,/api/products/{id},catalog,200,,ok,,155,72000
+db-720,72003.046,14.623,R,SELECT 1,db,,,UP,,0,72000
+live-720,72003.326,2.337,R,/api/health,live,200,,ok,,63,72000
+catalog-721,72100.606,7.982,R,/api/products/{id},catalog,200,,ok,,155,72100
+catalog-722,72201.176,7.279,R,/api/products/{id},catalog,200,,ok,,155,72200
+db-722,72201.318,3.776,R,SELECT 1,db,,,UP,,0,72200
+catalog-723,72300.569,7.534,R,/api/products/{id},catalog,200,,ok,,155,72300
+catalog-724,72401.634,7.191,R,/api/products/{id},catalog,200,,ok,,155,72400
+db-724,72402.918,21.073,R,SELECT 1,db,,,UP,,0,72400
+catalog-725,72503.693,22.272,R,/api/products/{id},catalog,200,,ok,,155,72500
+db-726,72600.723,17.228,R,SELECT 1,db,,,UP,,0,72600
+catalog-726,72602.074,7.577,R,/api/products/{id},catalog,200,,ok,,155,72600
+catalog-727,72700.563,5.916,R,/api/products/{id},catalog,200,,ok,,155,72700
+catalog-728,72800.955,7.167,R,/api/products/{id},catalog,200,,ok,,155,72800
+db-728,72802.027,15.457,R,SELECT 1,db,,,UP,,0,72800
+catalog-729,72900.939,6.542,R,/api/products/{id},catalog,200,,ok,,155,72900
+catalog-730,73000.806,8.396,R,/api/products/{id},catalog,200,,ok,,155,73000
+db-730,73002.164,3.892,R,SELECT 1,db,,,UP,,0,73000
+live-730,73003.024,4.561,R,/api/health,live,200,,ok,,63,73000
+catalog-731,73106.083,5.476,R,/api/products/{id},catalog,200,,ok,,155,73100
+catalog-732,73201.475,8.858,R,/api/products/{id},catalog,200,,ok,,155,73200
+db-732,73203.075,3.958,R,SELECT 1,db,,,UP,,0,73200
+catalog-733,73301.67,12.26,R,/api/products/{id},catalog,200,,ok,,155,73300
+catalog-734,73401.555,19.685,R,/api/products/{id},catalog,200,,ok,,155,73400
+db-734,73401.813,4.745,R,SELECT 1,db,,,UP,,0,73400
+catalog-735,73500.999,8.258,R,/api/products/{id},catalog,200,,ok,,155,73500
+catalog-736,73602.032,7.763,R,/api/products/{id},catalog,200,,ok,,155,73600
+db-736,73603.056,3.364,R,SELECT 1,db,,,UP,,0,73600
+catalog-737,73702.353,6.363,R,/api/products/{id},catalog,200,,ok,,155,73700
+catalog-738,73802.217,18.966,R,/api/products/{id},catalog,200,,ok,,155,73800
+db-738,73803.649,13.776,R,SELECT 1,db,,,UP,,0,73800
+catalog-739,73900.824,7.85,R,/api/products/{id},catalog,200,,ok,,155,73900
+catalog-740,74001.335,8.669,R,/api/products/{id},catalog,200,,ok,,155,74000
+db-740,74003.114,4.505,R,SELECT 1,db,,,UP,,0,74000
+live-740,74003.333,2.893,R,/api/health,live,200,,ok,,63,74000
+catalog-741,74100.577,24.115,R,/api/products/{id},catalog,200,,ok,,155,74100
+db-742,74200.654,4.316,R,SELECT 1,db,,,UP,,0,74200
+catalog-742,74202.015,7.609,R,/api/products/{id},catalog,200,,ok,,155,74200
+catalog-743,74300.508,8.811,R,/api/products/{id},catalog,200,,ok,,155,74300
+catalog-744,74400.537,9.787,R,/api/products/{id},catalog,200,,ok,,155,74400
+db-744,74400.768,5.135,R,SELECT 1,db,,,UP,,0,74400
+catalog-745,74505.117,7.37,R,/api/products/{id},catalog,200,,ok,,155,74500
+catalog-746,74601.642,7.581,R,/api/products/{id},catalog,200,,ok,,155,74600
+db-746,74602.113,3.782,R,SELECT 1,db,,,UP,,0,74600
+catalog-747,74700.958,5.589,R,/api/products/{id},catalog,200,,ok,,155,74700
+db-748,74800.922,3.494,R,SELECT 1,db,,,UP,,0,74800
+catalog-748,74801.739,5.61,R,/api/products/{id},catalog,200,,ok,,155,74800
+catalog-749,74900.718,5.47,R,/api/products/{id},catalog,200,,ok,,155,74900
+catalog-750,75000.907,8.222,R,/api/products/{id},catalog,200,,ok,,155,75000
+db-750,75002.219,4.514,R,SELECT 1,db,,,UP,,0,75000
+live-750,75003.446,4.093,R,/api/health,live,200,,ok,,63,75000
+catalog-751,75100.479,16.281,R,/api/products/{id},catalog,200,,ok,,155,75100
+catalog-752,75200.561,22.254,R,/api/products/{id},catalog,200,,ok,,155,75200
+db-752,75201.411,18.985,R,SELECT 1,db,,,UP,,0,75200
+catalog-753,75300.455,7.948,R,/api/products/{id},catalog,200,,ok,,155,75300
+catalog-754,75401.685,7.235,R,/api/products/{id},catalog,200,,ok,,155,75400
+db-754,75402.795,14.089,R,SELECT 1,db,,,UP,,0,75400
+catalog-755,75500.864,9.971,R,/api/products/{id},catalog,200,,ok,,155,75500
+catalog-756,75600.991,8.338,R,/api/products/{id},catalog,200,,ok,,155,75600
+db-756,75601.324,15.748,R,SELECT 1,db,,,UP,,0,75600
+catalog-757,75700.911,7.074,R,/api/products/{id},catalog,200,,ok,,155,75700
+db-758,75801.058,3.993,R,SELECT 1,db,,,UP,,0,75800
+catalog-758,75802.344,6.952,R,/api/products/{id},catalog,200,,ok,,155,75800
+catalog-759,75900.699,8.581,R,/api/products/{id},catalog,200,,ok,,155,75900
+catalog-760,76001.998,7.402,R,/api/products/{id},catalog,200,,ok,,155,76000
+db-760,76003.552,13.142,R,SELECT 1,db,,,UP,,0,76000
+live-760,76004.174,2.112,R,/api/health,live,200,,ok,,63,76000
+catalog-761,76101.377,7.906,R,/api/products/{id},catalog,200,,ok,,155,76100
+catalog-762,76200.679,19.825,R,/api/products/{id},catalog,200,,ok,,155,76200
+db-762,76202.394,4.424,R,SELECT 1,db,,,UP,,0,76200
+catalog-763,76300.845,29.469,R,/api/products/{id},catalog,200,,ok,,155,76300
+db-764,76401.657,3.137,R,SELECT 1,db,,,UP,,0,76400
+catalog-764,76401.915,6.85,R,/api/products/{id},catalog,200,,ok,,155,76400
+catalog-765,76501.141,23.373,R,/api/products/{id},catalog,200,,ok,,155,76500
+catalog-766,76600.678,10.754,R,/api/products/{id},catalog,200,,ok,,155,76600
+db-766,76602.574,2.377,R,SELECT 1,db,,,UP,,0,76600
+catalog-767,76700.439,5.438,R,/api/products/{id},catalog,200,,ok,,155,76700
+catalog-768,76800.803,7.985,R,/api/products/{id},catalog,200,,ok,,155,76800
+db-768,76800.935,4.382,R,SELECT 1,db,,,UP,,0,76800
+catalog-769,76900.768,5.11,R,/api/products/{id},catalog,200,,ok,,155,76900
+catalog-770,77001.602,6.47,R,/api/products/{id},catalog,200,,ok,,155,77000
+live-770,77001.873,3.016,R,/api/health,live,200,,ok,,63,77000
+db-770,77002.023,3.996,R,SELECT 1,db,,,UP,,0,77000
+catalog-771,77100.418,6.217,R,/api/products/{id},catalog,200,,ok,,155,77100
+catalog-772,77200.78,4.461,R,/api/products/{id},catalog,200,,ok,,155,77200
+db-772,77201.755,2.315,R,SELECT 1,db,,,UP,,0,77200
+catalog-773,77300.465,6.248,R,/api/products/{id},catalog,200,,ok,,155,77300
+catalog-774,77400.513,6.466,R,/api/products/{id},catalog,200,,ok,,155,77400
+db-774,77401.786,14.196,R,SELECT 1,db,,,UP,,0,77400
+catalog-775,77500.619,6.314,R,/api/products/{id},catalog,200,,ok,,155,77500
+db-776,77600.727,4.38,R,SELECT 1,db,,,UP,,0,77600
+catalog-776,77602.013,18.655,R,/api/products/{id},catalog,200,,ok,,155,77600
+catalog-777,77700.578,5.992,R,/api/products/{id},catalog,200,,ok,,155,77700
+db-778,77800.524,4.618,R,SELECT 1,db,,,UP,,0,77800
+catalog-778,77800.686,7.253,R,/api/products/{id},catalog,200,,ok,,155,77800
+catalog-779,77900.9,7.879,R,/api/products/{id},catalog,200,,ok,,155,77900
+catalog-780,78001.465,9.786,R,/api/products/{id},catalog,200,,ok,,155,78000
+db-780,78001.652,5.087,R,SELECT 1,db,,,UP,,0,78000
+live-780,78002.068,3.761,R,/api/health,live,200,,ok,,63,78000
+catalog-781,78100.771,7.472,R,/api/products/{id},catalog,200,,ok,,155,78100
+db-782,78201.073,4.809,R,SELECT 1,db,,,UP,,0,78200
+catalog-782,78201.369,8.398,R,/api/products/{id},catalog,200,,ok,,155,78200
+catalog-783,78300.848,21.97,R,/api/products/{id},catalog,200,,ok,,155,78300
+catalog-784,78400.403,6.528,R,/api/products/{id},catalog,200,,ok,,155,78400
+db-784,78400.603,2.642,R,SELECT 1,db,,,UP,,0,78400
+catalog-785,78501.272,22.461,R,/api/products/{id},catalog,200,,ok,,155,78500
+catalog-786,78600.967,7.285,R,/api/products/{id},catalog,200,,ok,,155,78600
+db-786,78601.342,3.54,R,SELECT 1,db,,,UP,,0,78600
+catalog-787,78700.787,6.41,R,/api/products/{id},catalog,200,,ok,,155,78700
+catalog-788,78800.592,7.284,R,/api/products/{id},catalog,200,,ok,,155,78800
+db-788,78801.357,3.514,R,SELECT 1,db,,,UP,,0,78800
+catalog-789,78900.612,24.089,R,/api/products/{id},catalog,200,,ok,,155,78900
+catalog-790,79001.538,9.417,R,/api/products/{id},catalog,200,,ok,,155,79000
+db-790,79001.721,4.202,R,SELECT 1,db,,,UP,,0,79000
+live-790,79003.069,26.007,R,/api/health,live,200,,ok,,63,79000
+catalog-791,79100.552,7.58,R,/api/products/{id},catalog,200,,ok,,155,79100
+catalog-792,79202.086,9.136,R,/api/products/{id},catalog,200,,ok,,155,79200
+db-792,79202.311,4.928,R,SELECT 1,db,,,UP,,0,79200
+catalog-793,79300.476,7.198,R,/api/products/{id},catalog,200,,ok,,155,79300
+catalog-794,79400.527,7.644,R,/api/products/{id},catalog,200,,ok,,155,79400
+db-794,79400.703,3.294,R,SELECT 1,db,,,UP,,0,79400
+catalog-795,79500.441,22.941,R,/api/products/{id},catalog,200,,ok,,155,79500
+db-796,79600.669,4.098,R,SELECT 1,db,,,UP,,0,79600
+catalog-796,79600.949,7.205,R,/api/products/{id},catalog,200,,ok,,155,79600
+catalog-797,79700.742,26.578,R,/api/products/{id},catalog,200,,ok,,155,79700
+catalog-798,79801.023,18.438,R,/api/products/{id},catalog,200,,ok,,155,79800
+db-798,79801.367,3.53,R,SELECT 1,db,,,UP,,0,79800
+catalog-799,79900.291,7.428,R,/api/products/{id},catalog,200,,ok,,155,79900
+catalog-800,80001.133,7.227,R,/api/products/{id},catalog,200,,ok,,155,80000
+db-800,80001.3,4.031,R,SELECT 1,db,,,UP,,0,80000
+live-800,80002.741,2.378,R,/api/health,live,200,,ok,,63,80000
+catalog-801,80100.406,23.339,R,/api/products/{id},catalog,200,,ok,,155,80100
+catalog-802,80201.041,28.748,R,/api/products/{id},catalog,200,,ok,,155,80200
+db-802,80202.362,23.008,R,SELECT 1,db,,,UP,,0,80200
+catalog-803,80300.431,28.023,R,/api/products/{id},catalog,200,,ok,,155,80300
+catalog-804,80400.701,6.851,R,/api/products/{id},catalog,200,,ok,,155,80400
+db-804,80400.819,2.863,R,SELECT 1,db,,,UP,,0,80400
+catalog-805,80502.466,6.729,R,/api/products/{id},catalog,200,,ok,,155,80500
+catalog-806,80600.521,7.525,R,/api/products/{id},catalog,200,,ok,,155,80600
+db-806,80600.74,3.509,R,SELECT 1,db,,,UP,,0,80600
+catalog-807,80700.717,7.865,R,/api/products/{id},catalog,200,,ok,,155,80700
+catalog-808,80800.856,7.508,R,/api/products/{id},catalog,200,,ok,,155,80800
+db-808,80801.672,2.951,R,SELECT 1,db,,,UP,,0,80800
+catalog-809,80900.714,6.952,R,/api/products/{id},catalog,200,,ok,,155,80900
+catalog-810,81000.912,6.763,R,/api/products/{id},catalog,200,,ok,,155,81000
+db-810,81001.301,3.504,R,SELECT 1,db,,,UP,,0,81000
+live-810,81001.448,14.173,R,/api/health,live,200,,ok,,63,81000
+catalog-811,81100.668,6.704,R,/api/products/{id},catalog,200,,ok,,155,81100
+catalog-812,81201.139,7.5,R,/api/products/{id},catalog,200,,ok,,155,81200
+db-812,81201.407,3.675,R,SELECT 1,db,,,UP,,0,81200
+catalog-813,81302.227,19.861,R,/api/products/{id},catalog,200,,ok,,155,81300
+db-814,81401.076,6.028,R,SELECT 1,db,,,UP,,0,81400
+catalog-814,81401.222,8.747,R,/api/products/{id},catalog,200,,ok,,155,81400
+catalog-815,81501.111,7.623,R,/api/products/{id},catalog,200,,ok,,155,81500
+catalog-816,81600.776,19.27,R,/api/products/{id},catalog,200,,ok,,155,81600
+db-816,81601.812,14.047,R,SELECT 1,db,,,UP,,0,81600
+catalog-817,81700.574,4.994,R,/api/products/{id},catalog,200,,ok,,155,81700
+catalog-818,81801.214,7.198,R,/api/products/{id},catalog,200,,ok,,155,81800
+db-818,81801.725,13.783,R,SELECT 1,db,,,UP,,0,81800
+catalog-819,81900.582,5.541,R,/api/products/{id},catalog,200,,ok,,155,81900
+catalog-820,82001.095,10.993,R,/api/products/{id},catalog,200,,ok,,155,82000
+db-820,82002.779,5.602,R,SELECT 1,db,,,UP,,0,82000
+live-820,82003.547,5.685,R,/api/health,live,200,,ok,,63,82000
+catalog-821,82100.861,7.76,R,/api/products/{id},catalog,200,,ok,,155,82100
+catalog-822,82200.958,19.487,R,/api/products/{id},catalog,200,,ok,,155,82200
+db-822,82201.137,3.692,R,SELECT 1,db,,,UP,,0,82200
+catalog-823,82300.973,20.554,R,/api/products/{id},catalog,200,,ok,,155,82300
+catalog-824,82400.865,7.209,R,/api/products/{id},catalog,200,,ok,,155,82400
+db-824,82401.161,3.084,R,SELECT 1,db,,,UP,,0,82400
+catalog-825,82502.04,19.819,R,/api/products/{id},catalog,200,,ok,,155,82500
+catalog-826,82600.778,7.913,R,/api/products/{id},catalog,200,,ok,,155,82600
+db-826,82602.206,12.809,R,SELECT 1,db,,,UP,,0,82600
+catalog-827,82700.591,5.696,R,/api/products/{id},catalog,200,,ok,,155,82700
+catalog-828,82800.779,7.525,R,/api/products/{id},catalog,200,,ok,,155,82800
+db-828,82801.026,4.24,R,SELECT 1,db,,,UP,,0,82800
+catalog-829,82900.783,8.232,R,/api/products/{id},catalog,200,,ok,,155,82900
+catalog-830,83001.018,7.071,R,/api/products/{id},catalog,200,,ok,,155,83000
+db-830,83001.979,4.64,R,SELECT 1,db,,,UP,,0,83000
+live-830,83002.463,2.408,R,/api/health,live,200,,ok,,63,83000
+catalog-831,83101.044,17.099,R,/api/products/{id},catalog,200,,ok,,155,83100
+catalog-832,83200.842,8.965,R,/api/products/{id},catalog,200,,ok,,155,83200
+db-832,83201.169,4.281,R,SELECT 1,db,,,UP,,0,83200
+catalog-833,83300.847,7.606,R,/api/products/{id},catalog,200,,ok,,155,83300
+catalog-834,83401.082,6.428,R,/api/products/{id},catalog,200,,ok,,155,83400
+db-834,83401.466,3.025,R,SELECT 1,db,,,UP,,0,83400
+catalog-835,83500.431,7.04,R,/api/products/{id},catalog,200,,ok,,155,83500
+catalog-836,83600.708,8.805,R,/api/products/{id},catalog,200,,ok,,155,83600
+db-836,83602.17,3.717,R,SELECT 1,db,,,UP,,0,83600
+catalog-837,83700.573,5.44,R,/api/products/{id},catalog,200,,ok,,155,83700
+db-838,83800.966,4.378,R,SELECT 1,db,,,UP,,0,83800
+catalog-838,83801.776,6.554,R,/api/products/{id},catalog,200,,ok,,155,83800
+catalog-839,83903.747,18.01,R,/api/products/{id},catalog,200,,ok,,155,83900
+catalog-840,84001.225,8.307,R,/api/products/{id},catalog,200,,ok,,155,84000
+db-840,84001.443,13.512,R,SELECT 1,db,,,UP,,0,84000
+live-840,84001.904,3.012,R,/api/health,live,200,,ok,,63,84000
+catalog-841,84101.369,19.967,R,/api/products/{id},catalog,200,,ok,,155,84100
+db-842,84200.958,3.897,R,SELECT 1,db,,,UP,,0,84200
+catalog-842,84201.31,6.31,R,/api/products/{id},catalog,200,,ok,,155,84200
+catalog-843,84300.657,7.093,R,/api/products/{id},catalog,200,,ok,,155,84300
+catalog-844,84401.0,9.336,R,/api/products/{id},catalog,200,,ok,,155,84400
+db-844,84402.793,3.72,R,SELECT 1,db,,,UP,,0,84400
+catalog-845,84500.686,7.417,R,/api/products/{id},catalog,200,,ok,,155,84500
+catalog-846,84600.437,8.884,R,/api/products/{id},catalog,200,,ok,,155,84600
+db-846,84600.793,4.787,R,SELECT 1,db,,,UP,,0,84600
+catalog-847,84700.785,19.28,R,/api/products/{id},catalog,200,,ok,,155,84700
+catalog-848,84801.297,7.455,R,/api/products/{id},catalog,200,,ok,,155,84800
+db-848,84801.56,4.398,R,SELECT 1,db,,,UP,,0,84800
+catalog-849,84900.472,21.714,R,/api/products/{id},catalog,200,,ok,,155,84900
+catalog-850,85000.556,5.807,R,/api/products/{id},catalog,200,,ok,,155,85000
+db-850,85000.843,3.477,R,SELECT 1,db,,,UP,,0,85000
+live-850,85001.351,1.75,R,/api/health,live,200,,ok,,63,85000
+catalog-851,85100.48,6.127,R,/api/products/{id},catalog,200,,ok,,155,85100
+catalog-852,85200.615,6.737,R,/api/products/{id},catalog,200,,ok,,155,85200
+db-852,85200.792,3.649,R,SELECT 1,db,,,UP,,0,85200
+catalog-853,85300.371,6.221,R,/api/products/{id},catalog,200,,ok,,155,85300
+catalog-854,85400.803,6.712,R,/api/products/{id},catalog,200,,ok,,155,85400
+db-854,85401.018,2.686,R,SELECT 1,db,,,UP,,0,85400
+catalog-855,85501.885,19.619,R,/api/products/{id},catalog,200,,ok,,155,85500
+catalog-856,85600.848,7.08,R,/api/products/{id},catalog,200,,ok,,155,85600
+db-856,85601.921,3.564,R,SELECT 1,db,,,UP,,0,85600
+catalog-857,85700.826,6.054,R,/api/products/{id},catalog,200,,ok,,155,85700
+catalog-858,85800.844,7.903,R,/api/products/{id},catalog,200,,ok,,155,85800
+db-858,85801.118,4.451,R,SELECT 1,db,,,UP,,0,85800
+catalog-859,85900.465,8.198,R,/api/products/{id},catalog,200,,ok,,155,85900
+catalog-860,86000.96,6.829,R,/api/products/{id},catalog,200,,ok,,155,86000
+live-860,86001.149,2.993,R,/api/health,live,200,,ok,,63,86000
+db-860,86002.449,18.21,R,SELECT 1,db,,,UP,,0,86000
+catalog-861,86100.596,18.638,R,/api/products/{id},catalog,200,,ok,,155,86100
+catalog-862,86200.401,6.783,R,/api/products/{id},catalog,200,,ok,,155,86200
+db-862,86200.62,25.071,R,SELECT 1,db,,,UP,,0,86200
+catalog-863,86300.954,22.387,R,/api/products/{id},catalog,200,,ok,,155,86300
+catalog-864,86401.313,7.59,R,/api/products/{id},catalog,200,,ok,,155,86400
+db-864,86401.49,4.116,R,SELECT 1,db,,,UP,,0,86400
+catalog-865,86501.033,5.916,R,/api/products/{id},catalog,200,,ok,,155,86500
+db-866,86600.853,3.844,R,SELECT 1,db,,,UP,,0,86600
+catalog-866,86601.004,15.097,R,/api/products/{id},catalog,200,,ok,,155,86600
+catalog-867,86700.581,19.287,R,/api/products/{id},catalog,200,,ok,,155,86700
+catalog-868,86801.068,17.95,R,/api/products/{id},catalog,200,,ok,,155,86800
+db-868,86801.321,3.896,R,SELECT 1,db,,,UP,,0,86800
+catalog-869,86900.545,6.848,R,/api/products/{id},catalog,200,,ok,,155,86900
+catalog-870,87002.071,5.603,R,/api/products/{id},catalog,200,,ok,,155,87000
+db-870,87002.176,3.551,R,SELECT 1,db,,,UP,,0,87000
+live-870,87002.342,3.143,R,/api/health,live,200,,ok,,63,87000
+catalog-871,87100.351,6.231,R,/api/products/{id},catalog,200,,ok,,155,87100
+catalog-872,87200.782,18.173,R,/api/products/{id},catalog,200,,ok,,155,87200
+db-872,87201.189,14.377,R,SELECT 1,db,,,UP,,0,87200
+catalog-873,87300.534,6.784,R,/api/products/{id},catalog,200,,ok,,155,87300
+db-874,87400.662,3.974,R,SELECT 1,db,,,UP,,0,87400
+catalog-874,87400.862,7.51,R,/api/products/{id},catalog,200,,ok,,155,87400
+catalog-875,87500.716,19.873,R,/api/products/{id},catalog,200,,ok,,155,87500
+catalog-876,87600.582,6.549,R,/api/products/{id},catalog,200,,ok,,155,87600
+db-876,87600.732,3.64,R,SELECT 1,db,,,UP,,0,87600
+catalog-877,87700.671,6.137,R,/api/products/{id},catalog,200,,ok,,155,87700
+catalog-878,87803.492,7.517,R,/api/products/{id},catalog,200,,ok,,155,87800
+db-878,87803.781,4.119,R,SELECT 1,db,,,UP,,0,87800
+catalog-879,87900.924,6.701,R,/api/products/{id},catalog,200,,ok,,155,87900
+catalog-880,88001.172,7.274,R,/api/products/{id},catalog,200,,ok,,155,88000
+live-880,88001.894,3.078,R,/api/health,live,200,,ok,,63,88000
+db-880,88002.048,18.977,R,SELECT 1,db,,,UP,,0,88000
+catalog-881,88100.37,6.982,R,/api/products/{id},catalog,200,,ok,,155,88100
+catalog-882,88200.628,6.941,R,/api/products/{id},catalog,200,,ok,,155,88200
+db-882,88201.829,11.709,R,SELECT 1,db,,,UP,,0,88200
+catalog-883,88300.375,18.208,R,/api/products/{id},catalog,200,,ok,,155,88300
+catalog-884,88400.99,7.175,R,/api/products/{id},catalog,200,,ok,,155,88400
+db-884,88401.259,3.842,R,SELECT 1,db,,,UP,,0,88400
+catalog-885,88501.193,6.833,R,/api/products/{id},catalog,200,,ok,,155,88500
+catalog-886,88600.875,7.256,R,/api/products/{id},catalog,200,,ok,,155,88600
+db-886,88601.831,22.431,R,SELECT 1,db,,,UP,,0,88600
+catalog-887,88700.535,7.074,R,/api/products/{id},catalog,200,,ok,,155,88700
+catalog-888,88800.579,7.525,R,/api/products/{id},catalog,200,,ok,,155,88800
+db-888,88801.174,2.937,R,SELECT 1,db,,,UP,,0,88800
+catalog-889,88901.139,8.202,R,/api/products/{id},catalog,200,,ok,,155,88900
+catalog-890,89001.161,7.937,R,/api/products/{id},catalog,200,,ok,,155,89000
+db-890,89002.624,4.291,R,SELECT 1,db,,,UP,,0,89000
+live-890,89002.843,3.432,R,/api/health,live,200,,ok,,63,89000
+catalog-891,89100.723,19.445,R,/api/products/{id},catalog,200,,ok,,155,89100
+catalog-892,89200.545,7.786,R,/api/products/{id},catalog,200,,ok,,155,89200
+db-892,89200.79,13.302,R,SELECT 1,db,,,UP,,0,89200
+catalog-893,89301.012,8.457,R,/api/products/{id},catalog,200,,ok,,155,89300
+catalog-894,89400.893,6.743,R,/api/products/{id},catalog,200,,ok,,155,89400
+db-894,89401.903,3.088,R,SELECT 1,db,,,UP,,0,89400
+catalog-895,89512.185,6.976,R,/api/products/{id},catalog,200,,ok,,155,89500
+catalog-896,89600.808,8.48,R,/api/products/{id},catalog,200,,ok,,155,89600
+db-896,89601.092,4.292,R,SELECT 1,db,,,UP,,0,89600
+catalog-897,89700.84,6.082,R,/api/products/{id},catalog,200,,ok,,155,89700
+db-898,89801.109,4.015,R,SELECT 1,db,,,UP,,0,89800
+catalog-898,89801.596,21.6,R,/api/products/{id},catalog,200,,ok,,155,89800
+catalog-899,89901.128,7.86,R,/api/products/{id},catalog,200,,ok,,155,89900
+live-900,90001.238,3.227,R,/api/health,live,200,,ok,,63,90000
+catalog-900,90001.37,15.431,R,/api/products/{id},catalog,200,,ok,,155,90000
+db-900,90001.502,3.865,R,SELECT 1,db,,,UP,,0,90000
+catalog-901,90101.522,9.079,R,/api/products/{id},catalog,200,,ok,,155,90100
+catalog-902,90200.753,7.432,R,/api/products/{id},catalog,200,,ok,,155,90200
+db-902,90200.968,13.604,R,SELECT 1,db,,,UP,,0,90200
+catalog-903,90302.384,8.628,R,/api/products/{id},catalog,200,,ok,,155,90300
+catalog-904,90400.719,7.465,R,/api/products/{id},catalog,200,,ok,,155,90400
+db-904,90400.912,3.938,R,SELECT 1,db,,,UP,,0,90400
+catalog-905,90500.626,6.69,R,/api/products/{id},catalog,200,,ok,,155,90500
+catalog-906,90602.238,6.811,R,/api/products/{id},catalog,200,,ok,,155,90600
+db-906,90602.966,2.933,R,SELECT 1,db,,,UP,,0,90600
+catalog-907,90700.715,6.246,R,/api/products/{id},catalog,200,,ok,,155,90700
+db-908,90800.73,4.38,R,SELECT 1,db,,,UP,,0,90800
+catalog-908,90801.634,6.312,R,/api/products/{id},catalog,200,,ok,,155,90800
+catalog-909,90900.953,6.557,R,/api/products/{id},catalog,200,,ok,,155,90900
+catalog-910,91000.813,21.671,R,/api/products/{id},catalog,200,,ok,,155,91000
+db-910,91001.05,4.101,R,SELECT 1,db,,,UP,,0,91000
+live-910,91001.726,16.868,R,/api/health,live,200,,ok,,63,91000
+catalog-911,91100.629,7.432,R,/api/products/{id},catalog,200,,ok,,155,91100
+catalog-912,91200.558,6.104,R,/api/products/{id},catalog,200,,ok,,155,91200
+db-912,91201.42,17.749,R,SELECT 1,db,,,UP,,0,91200
+catalog-913,91300.837,8.623,R,/api/products/{id},catalog,200,,ok,,155,91300
+catalog-914,91400.655,8.025,R,/api/products/{id},catalog,200,,ok,,155,91400
+db-914,91401.919,3.22,R,SELECT 1,db,,,UP,,0,91400
+catalog-915,91500.698,7.426,R,/api/products/{id},catalog,200,,ok,,155,91500
+catalog-916,91600.463,9.125,R,/api/products/{id},catalog,200,,ok,,155,91600
+db-916,91600.681,4.821,R,SELECT 1,db,,,UP,,0,91600
+catalog-917,91700.633,19.745,R,/api/products/{id},catalog,200,,ok,,155,91700
+catalog-918,91800.705,9.324,R,/api/products/{id},catalog,200,,ok,,155,91800
+db-918,91802.53,4.452,R,SELECT 1,db,,,UP,,0,91800
+catalog-919,91900.857,19.279,R,/api/products/{id},catalog,200,,ok,,155,91900
+catalog-920,92001.045,8.956,R,/api/products/{id},catalog,200,,ok,,155,92000
+db-920,92002.448,4.675,R,SELECT 1,db,,,UP,,0,92000
+live-920,92003.391,4.939,R,/api/health,live,200,,ok,,63,92000
+catalog-921,92101.076,7.841,R,/api/products/{id},catalog,200,,ok,,155,92100
+catalog-922,92200.846,7.872,R,/api/products/{id},catalog,200,,ok,,155,92200
+db-922,92200.993,3.95,R,SELECT 1,db,,,UP,,0,92200
+catalog-923,92301.243,18.593,R,/api/products/{id},catalog,200,,ok,,155,92300
+catalog-924,92401.175,23.111,R,/api/products/{id},catalog,200,,ok,,155,92400
+db-924,92402.229,5.027,R,SELECT 1,db,,,UP,,0,92400
+catalog-925,92500.782,6.926,R,/api/products/{id},catalog,200,,ok,,155,92500
+catalog-926,92605.273,9.192,R,/api/products/{id},catalog,200,,ok,,155,92600
+db-926,92606.05,14.045,R,SELECT 1,db,,,UP,,0,92600
+catalog-927,92708.009,5.963,R,/api/products/{id},catalog,200,,ok,,155,92700
+catalog-928,92800.676,21.186,R,/api/products/{id},catalog,200,,ok,,155,92800
+db-928,92801.882,4.34,R,SELECT 1,db,,,UP,,0,92800
+catalog-929,92901.002,6.725,R,/api/products/{id},catalog,200,,ok,,155,92900
+catalog-930,93002.647,6.964,R,/api/products/{id},catalog,200,,ok,,155,93000
+live-930,93002.867,3.433,R,/api/health,live,200,,ok,,63,93000
+db-930,93003.038,15.464,R,SELECT 1,db,,,UP,,0,93000
+catalog-931,93101.153,7.412,R,/api/products/{id},catalog,200,,ok,,155,93100
+db-932,93201.106,4.127,R,SELECT 1,db,,,UP,,0,93200
+catalog-932,93201.368,6.997,R,/api/products/{id},catalog,200,,ok,,155,93200
+catalog-933,93300.824,6.845,R,/api/products/{id},catalog,200,,ok,,155,93300
+catalog-934,93400.845,7.051,R,/api/products/{id},catalog,200,,ok,,155,93400
+db-934,93401.082,4.584,R,SELECT 1,db,,,UP,,0,93400
+catalog-935,93500.733,8.591,R,/api/products/{id},catalog,200,,ok,,155,93500
+catalog-936,93600.904,7.71,R,/api/products/{id},catalog,200,,ok,,155,93600
+db-936,93601.776,3.066,R,SELECT 1,db,,,UP,,0,93600
+catalog-937,93701.39,6.206,R,/api/products/{id},catalog,200,,ok,,155,93700
+catalog-938,93800.673,7.013,R,/api/products/{id},catalog,200,,ok,,155,93800
+db-938,93800.881,3.847,R,SELECT 1,db,,,UP,,0,93800
+catalog-939,93900.839,6.827,R,/api/products/{id},catalog,200,,ok,,155,93900
+live-940,94001.054,16.848,R,/api/health,live,200,,ok,,63,94000
+db-940,94001.309,3.791,R,SELECT 1,db,,,UP,,0,94000
+catalog-940,94001.466,6.464,R,/api/products/{id},catalog,200,,ok,,155,94000
+catalog-941,94102.106,6.619,R,/api/products/{id},catalog,200,,ok,,155,94100
+catalog-942,94200.524,7.42,R,/api/products/{id},catalog,200,,ok,,155,94200
+db-942,94200.752,4.106,R,SELECT 1,db,,,UP,,0,94200
+catalog-943,94300.578,7.429,R,/api/products/{id},catalog,200,,ok,,155,94300
+catalog-944,94400.619,6.225,R,/api/products/{id},catalog,200,,ok,,155,94400
+db-944,94400.895,3.038,R,SELECT 1,db,,,UP,,0,94400
+catalog-945,94500.555,8.991,R,/api/products/{id},catalog,200,,ok,,155,94500
+db-946,94602.544,3.861,R,SELECT 1,db,,,UP,,0,94600
+catalog-946,94602.74,7.429,R,/api/products/{id},catalog,200,,ok,,155,94600
+catalog-947,94700.87,27.33,R,/api/products/{id},catalog,200,,ok,,155,94700
+catalog-948,94801.156,8.299,R,/api/products/{id},catalog,200,,ok,,155,94800
+db-948,94802.388,15.66,R,SELECT 1,db,,,UP,,0,94800
+catalog-949,94901.049,7.915,R,/api/products/{id},catalog,200,,ok,,155,94900
+catalog-950,95001.034,6.776,R,/api/products/{id},catalog,200,,ok,,155,95000
+db-950,95001.337,22.9,R,SELECT 1,db,,,UP,,0,95000
+live-950,95002.057,22.245,R,/api/health,live,200,,ok,,63,95000
+catalog-951,95101.094,7.581,R,/api/products/{id},catalog,200,,ok,,155,95100
+db-952,95200.645,4.389,R,SELECT 1,db,,,UP,,0,95200
+catalog-952,95201.937,14.55,R,/api/products/{id},catalog,200,,ok,,155,95200
+catalog-953,95300.88,6.785,R,/api/products/{id},catalog,200,,ok,,155,95300
+catalog-954,95401.09,19.354,R,/api/products/{id},catalog,200,,ok,,155,95400
+db-954,95401.364,15.788,R,SELECT 1,db,,,UP,,0,95400
+catalog-955,95500.709,25.363,R,/api/products/{id},catalog,200,,ok,,155,95500
+catalog-956,95600.948,7.044,R,/api/products/{id},catalog,200,,ok,,155,95600
+db-956,95602.177,2.934,R,SELECT 1,db,,,UP,,0,95600
+catalog-957,95700.73,17.73,R,/api/products/{id},catalog,200,,ok,,155,95700
+catalog-958,95800.384,8.145,R,/api/products/{id},catalog,200,,ok,,155,95800
+db-958,95800.645,5.5,R,SELECT 1,db,,,UP,,0,95800
+catalog-959,95900.877,7.128,R,/api/products/{id},catalog,200,,ok,,155,95900
+catalog-960,96000.927,6.978,R,/api/products/{id},catalog,200,,ok,,155,96000
+live-960,96001.107,3.401,R,/api/health,live,200,,ok,,63,96000
+db-960,96002.26,3.218,R,SELECT 1,db,,,UP,,0,96000
+catalog-961,96100.407,16.353,R,/api/products/{id},catalog,200,,ok,,155,96100
+catalog-962,96200.595,4.542,R,/api/products/{id},catalog,200,,ok,,155,96200
+db-962,96201.253,2.42,R,SELECT 1,db,,,UP,,0,96200
+catalog-963,96300.473,5.124,R,/api/products/{id},catalog,200,,ok,,155,96300
+catalog-964,96400.588,5.523,R,/api/products/{id},catalog,200,,ok,,155,96400
+db-964,96400.816,2.615,R,SELECT 1,db,,,UP,,0,96400
+catalog-965,96500.305,5.204,R,/api/products/{id},catalog,200,,ok,,155,96500
+catalog-966,96600.54,7.131,R,/api/products/{id},catalog,200,,ok,,155,96600
+db-966,96600.734,3.822,R,SELECT 1,db,,,UP,,0,96600
+catalog-967,96700.807,8.089,R,/api/products/{id},catalog,200,,ok,,155,96700
+catalog-968,96800.931,9.073,R,/api/products/{id},catalog,200,,ok,,155,96800
+db-968,96801.194,4.374,R,SELECT 1,db,,,UP,,0,96800
+catalog-969,96900.666,6.867,R,/api/products/{id},catalog,200,,ok,,155,96900
+db-970,97000.898,4.279,R,SELECT 1,db,,,UP,,0,97000
+catalog-970,97001.089,6.734,R,/api/products/{id},catalog,200,,ok,,155,97000
+live-970,97001.378,3.195,R,/api/health,live,200,,ok,,63,97000
+catalog-971,97100.603,6.427,R,/api/products/{id},catalog,200,,ok,,155,97100
+catalog-972,97200.639,8.211,R,/api/products/{id},catalog,200,,ok,,155,97200
+db-972,97202.193,4.615,R,SELECT 1,db,,,UP,,0,97200
+catalog-973,97301.117,17.829,R,/api/products/{id},catalog,200,,ok,,155,97300
+db-974,97401.489,3.763,R,SELECT 1,db,,,UP,,0,97400
+catalog-974,97401.69,24.127,R,/api/products/{id},catalog,200,,ok,,155,97400
+catalog-975,97500.402,6.923,R,/api/products/{id},catalog,200,,ok,,155,97500
+catalog-976,97600.672,7.252,R,/api/products/{id},catalog,200,,ok,,155,97600
+db-976,97600.854,3.438,R,SELECT 1,db,,,UP,,0,97600
+catalog-977,97700.634,17.821,R,/api/products/{id},catalog,200,,ok,,155,97700
+catalog-978,97800.542,7.752,R,/api/products/{id},catalog,200,,ok,,155,97800
+db-978,97800.732,3.995,R,SELECT 1,db,,,UP,,0,97800
+catalog-979,97900.319,6.601,R,/api/products/{id},catalog,200,,ok,,155,97900
+catalog-980,98001.025,7.15,R,/api/products/{id},catalog,200,,ok,,155,98000
+db-980,98001.237,4.222,R,SELECT 1,db,,,UP,,0,98000
+live-980,98002.416,2.721,R,/api/health,live,200,,ok,,63,98000
+catalog-981,98100.719,10.136,R,/api/products/{id},catalog,200,,ok,,155,98100
+db-982,98200.415,4.596,R,SELECT 1,db,,,UP,,0,98200
+catalog-982,98200.64,8.24,R,/api/products/{id},catalog,200,,ok,,155,98200
+catalog-983,98300.861,5.909,R,/api/products/{id},catalog,200,,ok,,155,98300
+db-984,98400.64,5.108,R,SELECT 1,db,,,UP,,0,98400
+catalog-984,98400.912,7.549,R,/api/products/{id},catalog,200,,ok,,155,98400
+catalog-985,98500.762,6.976,R,/api/products/{id},catalog,200,,ok,,155,98500
+catalog-986,98600.608,5.968,R,/api/products/{id},catalog,200,,ok,,155,98600
+db-986,98601.014,3.628,R,SELECT 1,db,,,UP,,0,98600
+catalog-987,98700.587,6.355,R,/api/products/{id},catalog,200,,ok,,155,98700
+catalog-988,98800.591,7.336,R,/api/products/{id},catalog,200,,ok,,155,98800
+db-988,98800.858,3.736,R,SELECT 1,db,,,UP,,0,98800
+catalog-989,98900.743,7.371,R,/api/products/{id},catalog,200,,ok,,155,98900
+catalog-990,99001.523,11.125,R,/api/products/{id},catalog,200,,ok,,155,99000
+db-990,99002.872,3.862,R,SELECT 1,db,,,UP,,0,99000
+live-990,99003.044,13.07,R,/api/health,live,200,,ok,,63,99000
+catalog-991,99101.214,11.514,R,/api/products/{id},catalog,200,,ok,,155,99100
+db-992,99200.695,3.94,R,SELECT 1,db,,,UP,,0,99200
+catalog-992,99200.929,20.553,R,/api/products/{id},catalog,200,,ok,,155,99200
+catalog-993,99300.828,25.98,R,/api/products/{id},catalog,200,,ok,,155,99300
+catalog-994,99400.593,21.694,R,/api/products/{id},catalog,200,,ok,,155,99400
+db-994,99400.793,4.213,R,SELECT 1,db,,,UP,,0,99400
+catalog-995,99500.426,5.728,R,/api/products/{id},catalog,200,,ok,,155,99500
+catalog-996,99600.871,6.945,R,/api/products/{id},catalog,200,,ok,,155,99600
+db-996,99601.112,3.576,R,SELECT 1,db,,,UP,,0,99600
+catalog-997,99700.367,5.39,R,/api/products/{id},catalog,200,,ok,,155,99700
+db-998,99800.66,4.324,R,SELECT 1,db,,,UP,,0,99800
+catalog-998,99801.998,6.318,R,/api/products/{id},catalog,200,,ok,,155,99800
+catalog-999,99900.744,7.026,R,/api/products/{id},catalog,200,,ok,,155,99900
+catalog-1000,100000.797,8.952,R,/api/products/{id},catalog,200,,ok,,155,100000
+db-1000,100002.365,3.66,R,SELECT 1,db,,,UP,,0,100000
+live-1000,100003.452,4.138,R,/api/health,live,200,,ok,,63,100000
+catalog-1001,100100.908,5.874,R,/api/products/{id},catalog,200,,ok,,155,100100
+catalog-1002,100200.75,9.171,R,/api/products/{id},catalog,200,,ok,,155,100200
+db-1002,100202.698,3.235,R,SELECT 1,db,,,UP,,0,100200
+catalog-1003,100301.39,10.375,R,/api/products/{id},catalog,200,,ok,,155,100300
+catalog-1004,100401.167,8.1,R,/api/products/{id},catalog,200,,ok,,155,100400
+db-1004,100401.366,4.518,R,SELECT 1,db,,,UP,,0,100400
+catalog-1005,100500.446,7.378,R,/api/products/{id},catalog,200,,ok,,155,100500
+db-1006,100601.395,4.455,R,SELECT 1,db,,,UP,,0,100600
+catalog-1006,100601.585,6.181,R,/api/products/{id},catalog,200,,ok,,155,100600
+catalog-1007,100702.282,6.439,R,/api/products/{id},catalog,200,,ok,,155,100700
+db-1008,100801.002,3.936,R,SELECT 1,db,,,UP,,0,100800
+catalog-1008,100802.427,6.721,R,/api/products/{id},catalog,200,,ok,,155,100800
+catalog-1009,100900.739,16.328,R,/api/products/{id},catalog,200,,ok,,155,100900
+catalog-1010,101001.39,7.578,R,/api/products/{id},catalog,200,,ok,,155,101000
+db-1010,101002.121,4.654,R,SELECT 1,db,,,UP,,0,101000
+live-1010,101002.316,13.047,R,/api/health,live,200,,ok,,63,101000
+catalog-1011,101100.711,21.517,R,/api/products/{id},catalog,200,,ok,,155,101100
+catalog-1012,101200.798,6.973,R,/api/products/{id},catalog,200,,ok,,155,101200
+db-1012,101202.306,3.2,R,SELECT 1,db,,,UP,,0,101200
+catalog-1013,101300.489,16.638,R,/api/products/{id},catalog,200,,ok,,155,101300
+catalog-1014,101400.693,6.779,R,/api/products/{id},catalog,200,,ok,,155,101400
+db-1014,101401.549,21.402,R,SELECT 1,db,,,UP,,0,101400
+catalog-1015,101500.905,16.525,R,/api/products/{id},catalog,200,,ok,,155,101500
+catalog-1016,101600.585,4.901,R,/api/products/{id},catalog,200,,ok,,155,101600
+db-1016,101600.783,3.128,R,SELECT 1,db,,,UP,,0,101600
+catalog-1017,101701.318,8.467,R,/api/products/{id},catalog,200,,ok,,155,101700
+catalog-1018,101800.317,7.381,R,/api/products/{id},catalog,200,,ok,,155,101800
+db-1018,101801.289,15.467,R,SELECT 1,db,,,UP,,0,101800
+catalog-1019,101900.682,6.579,R,/api/products/{id},catalog,200,,ok,,155,101900
+catalog-1020,102001.237,5.629,R,/api/products/{id},catalog,200,,ok,,155,102000
+live-1020,102002.681,2.329,R,/api/health,live,200,,ok,,63,102000
+db-1020,102003.204,12.505,R,SELECT 1,db,,,UP,,0,102000
+catalog-1021,102100.694,7.777,R,/api/products/{id},catalog,200,,ok,,155,102100
+catalog-1022,102200.453,7.417,R,/api/products/{id},catalog,200,,ok,,155,102200
+db-1022,102202.253,3.915,R,SELECT 1,db,,,UP,,0,102200
+catalog-1023,102300.511,7.29,R,/api/products/{id},catalog,200,,ok,,155,102300
+db-1024,102400.9,3.711,R,SELECT 1,db,,,UP,,0,102400
+catalog-1024,102401.984,6.064,R,/api/products/{id},catalog,200,,ok,,155,102400
+catalog-1025,102500.823,5.935,R,/api/products/{id},catalog,200,,ok,,155,102500
+db-1026,102600.917,3.868,R,SELECT 1,db,,,UP,,0,102600
+catalog-1026,102602.149,17.852,R,/api/products/{id},catalog,200,,ok,,155,102600
+catalog-1027,102700.991,6.832,R,/api/products/{id},catalog,200,,ok,,155,102700
+catalog-1028,102809.183,7.251,R,/api/products/{id},catalog,200,,ok,,155,102800
+db-1028,102809.392,4.285,R,SELECT 1,db,,,UP,,0,102800
+catalog-1029,102900.403,5.964,R,/api/products/{id},catalog,200,,ok,,155,102900
+catalog-1030,103001.232,7.311,R,/api/products/{id},catalog,200,,ok,,155,103000
+db-1030,103002.332,4.164,R,SELECT 1,db,,,UP,,0,103000
+live-1030,103002.545,3.486,R,/api/health,live,200,,ok,,63,103000
+catalog-1031,103100.873,6.333,R,/api/products/{id},catalog,200,,ok,,155,103100
+db-1032,103200.423,4.003,R,SELECT 1,db,,,UP,,0,103200
+catalog-1032,103200.598,7.295,R,/api/products/{id},catalog,200,,ok,,155,103200
+catalog-1033,103300.585,8.331,R,/api/products/{id},catalog,200,,ok,,155,103300
+catalog-1034,103402.348,7.072,R,/api/products/{id},catalog,200,,ok,,155,103400
+db-1034,103402.58,4.924,R,SELECT 1,db,,,UP,,0,103400
+catalog-1035,103501.112,8.181,R,/api/products/{id},catalog,200,,ok,,155,103500
+catalog-1036,103600.921,6.601,R,/api/products/{id},catalog,200,,ok,,155,103600
+db-1036,103602.317,22.475,R,SELECT 1,db,,,UP,,0,103600
+catalog-1037,103700.51,5.997,R,/api/products/{id},catalog,200,,ok,,155,103700
+catalog-1038,103800.613,8.64,R,/api/products/{id},catalog,200,,ok,,155,103800
+db-1038,103802.435,2.709,R,SELECT 1,db,,,UP,,0,103800
+catalog-1039,103900.723,5.628,R,/api/products/{id},catalog,200,,ok,,155,103900
+catalog-1040,104002.052,8.156,R,/api/products/{id},catalog,200,,ok,,155,104000
+db-1040,104002.442,5.331,R,SELECT 1,db,,,UP,,0,104000
+live-1040,104002.708,3.676,R,/api/health,live,200,,ok,,63,104000
+catalog-1041,104101.81,7.492,R,/api/products/{id},catalog,200,,ok,,155,104100
+catalog-1042,104200.608,7.905,R,/api/products/{id},catalog,200,,ok,,155,104200
+db-1042,104200.957,3.708,R,SELECT 1,db,,,UP,,0,104200
+catalog-1043,104300.686,7.289,R,/api/products/{id},catalog,200,,ok,,155,104300
+catalog-1044,104401.056,7.898,R,/api/products/{id},catalog,200,,ok,,155,104400
+db-1044,104401.556,4.048,R,SELECT 1,db,,,UP,,0,104400
+catalog-1045,104500.991,6.747,R,/api/products/{id},catalog,200,,ok,,155,104500
+db-1046,104600.941,3.642,R,SELECT 1,db,,,UP,,0,104600
+catalog-1046,104601.094,5.683,R,/api/products/{id},catalog,200,,ok,,155,104600
+catalog-1047,104700.754,7.607,R,/api/products/{id},catalog,200,,ok,,155,104700
+db-1048,104800.566,3.406,R,SELECT 1,db,,,UP,,0,104800
+catalog-1048,104802.179,6.096,R,/api/products/{id},catalog,200,,ok,,155,104800
+catalog-1049,104901.482,5.945,R,/api/products/{id},catalog,200,,ok,,155,104900
+catalog-1050,105001.744,6.982,R,/api/products/{id},catalog,200,,ok,,155,105000
+live-1050,105001.968,3.328,R,/api/health,live,200,,ok,,63,105000
+db-1050,105002.216,16.93,R,SELECT 1,db,,,UP,,0,105000
+catalog-1051,105100.765,6.236,R,/api/products/{id},catalog,200,,ok,,155,105100
+db-1052,105200.738,6.319,R,SELECT 1,db,,,UP,,0,105200
+catalog-1052,105201.014,10.623,R,/api/products/{id},catalog,200,,ok,,155,105200
+catalog-1053,105300.88,18.916,R,/api/products/{id},catalog,200,,ok,,155,105300
+catalog-1054,105401.501,20.467,R,/api/products/{id},catalog,200,,ok,,155,105400
+db-1054,105402.003,15.732,R,SELECT 1,db,,,UP,,0,105400
+catalog-1055,105502.122,6.66,R,/api/products/{id},catalog,200,,ok,,155,105500
+catalog-1056,105601.044,6.908,R,/api/products/{id},catalog,200,,ok,,155,105600
+db-1056,105601.692,3.061,R,SELECT 1,db,,,UP,,0,105600
+catalog-1057,105701.186,4.892,R,/api/products/{id},catalog,200,,ok,,155,105700
+catalog-1058,105800.781,6.932,R,/api/products/{id},catalog,200,,ok,,155,105800
+db-1058,105800.981,4.007,R,SELECT 1,db,,,UP,,0,105800
+catalog-1059,105900.508,27.327,R,/api/products/{id},catalog,200,,ok,,155,105900
+live-1060,106001.006,13.932,R,/api/health,live,200,,ok,,63,106000
+db-1060,106001.156,3.793,R,SELECT 1,db,,,UP,,0,106000
+catalog-1060,106001.466,6.515,R,/api/products/{id},catalog,200,,ok,,155,106000
+catalog-1061,106100.936,22.839,R,/api/products/{id},catalog,200,,ok,,155,106100
+db-1062,106200.653,3.308,R,SELECT 1,db,,,UP,,0,106200
+catalog-1062,106200.9,6.088,R,/api/products/{id},catalog,200,,ok,,155,106200
+catalog-1063,106300.329,18.382,R,/api/products/{id},catalog,200,,ok,,155,106300
+db-1064,106400.538,5.858,R,SELECT 1,db,,,UP,,0,106400
+catalog-1064,106400.727,28.697,R,/api/products/{id},catalog,200,,ok,,155,106400
+catalog-1065,106500.985,7.889,R,/api/products/{id},catalog,200,,ok,,155,106500
+catalog-1066,106600.761,8.099,R,/api/products/{id},catalog,200,,ok,,155,106600
+db-1066,106600.926,15.589,R,SELECT 1,db,,,UP,,0,106600
+catalog-1067,106700.273,7.289,R,/api/products/{id},catalog,200,,ok,,155,106700
+db-1068,106800.788,14.789,R,SELECT 1,db,,,UP,,0,106800
+catalog-1068,106801.461,5.942,R,/api/products/{id},catalog,200,,ok,,155,106800
+catalog-1069,106900.613,7.067,R,/api/products/{id},catalog,200,,ok,,155,106900
+catalog-1070,107001.704,6.183,R,/api/products/{id},catalog,200,,ok,,155,107000
+db-1070,107002.034,4.417,R,SELECT 1,db,,,UP,,0,107000
+live-1070,107003.087,2.85,R,/api/health,live,200,,ok,,63,107000
+catalog-1071,107100.621,6.631,R,/api/products/{id},catalog,200,,ok,,155,107100
+catalog-1072,107201.072,7.477,R,/api/products/{id},catalog,200,,ok,,155,107200
+db-1072,107202.52,12.524,R,SELECT 1,db,,,UP,,0,107200
+catalog-1073,107300.636,7.023,R,/api/products/{id},catalog,200,,ok,,155,107300
+catalog-1074,107400.469,8.263,R,/api/products/{id},catalog,200,,ok,,155,107400
+db-1074,107400.664,15.478,R,SELECT 1,db,,,UP,,0,107400
+catalog-1075,107500.618,20.392,R,/api/products/{id},catalog,200,,ok,,155,107500
+catalog-1076,107600.85,22.559,R,/api/products/{id},catalog,200,,ok,,155,107600
+db-1076,107601.08,4.918,R,SELECT 1,db,,,UP,,0,107600
+catalog-1077,107700.525,5.809,R,/api/products/{id},catalog,200,,ok,,155,107700
+db-1078,107800.633,13.206,R,SELECT 1,db,,,UP,,0,107800
+catalog-1078,107801.016,16.119,R,/api/products/{id},catalog,200,,ok,,155,107800
+catalog-1079,107900.725,43.216,R,/api/products/{id},catalog,200,,ok,,155,107900
+catalog-1080,108001.498,23.691,R,/api/products/{id},catalog,200,,ok,,155,108000
+db-1080,108001.722,5.199,R,SELECT 1,db,,,UP,,0,108000
+live-1080,108002.022,19.216,R,/api/health,live,200,,ok,,63,108000
+catalog-1081,108100.829,8.835,R,/api/products/{id},catalog,200,,ok,,155,108100
+catalog-1082,108200.424,8.295,R,/api/products/{id},catalog,200,,ok,,155,108200
+db-1082,108200.656,4.333,R,SELECT 1,db,,,UP,,0,108200
+catalog-1083,108300.726,6.724,R,/api/products/{id},catalog,200,,ok,,155,108300
+catalog-1084,108400.989,7.101,R,/api/products/{id},catalog,200,,ok,,155,108400
+db-1084,108401.173,3.745,R,SELECT 1,db,,,UP,,0,108400
+catalog-1085,108500.526,20.862,R,/api/products/{id},catalog,200,,ok,,155,108500
+catalog-1086,108600.878,8.036,R,/api/products/{id},catalog,200,,ok,,155,108600
+db-1086,108601.332,4.055,R,SELECT 1,db,,,UP,,0,108600
+catalog-1087,108700.519,7.717,R,/api/products/{id},catalog,200,,ok,,155,108700
+catalog-1088,108800.689,7.013,R,/api/products/{id},catalog,200,,ok,,155,108800
+db-1088,108801.023,4.088,R,SELECT 1,db,,,UP,,0,108800
+catalog-1089,108900.326,17.875,R,/api/products/{id},catalog,200,,ok,,155,108900
+live-1090,109000.977,13.707,R,/api/health,live,200,,ok,,63,109000
+catalog-1090,109001.265,5.163,R,/api/products/{id},catalog,200,,ok,,155,109000
+db-1090,109001.97,2.495,R,SELECT 1,db,,,UP,,0,109000
+catalog-1091,109100.334,5.65,R,/api/products/{id},catalog,200,,ok,,155,109100
+catalog-1092,109200.279,17.848,R,/api/products/{id},catalog,200,,ok,,155,109200
+db-1092,109200.491,14.327,R,SELECT 1,db,,,UP,,0,109200
+catalog-1093,109300.482,26.693,R,/api/products/{id},catalog,200,,ok,,155,109300
+catalog-1094,109400.96,6.948,R,/api/products/{id},catalog,200,,ok,,155,109400
+db-1094,109401.283,13.082,R,SELECT 1,db,,,UP,,0,109400
+catalog-1095,109500.615,8.908,R,/api/products/{id},catalog,200,,ok,,155,109500
+catalog-1096,109601.329,8.977,R,/api/products/{id},catalog,200,,ok,,155,109600
+db-1096,109601.766,5.194,R,SELECT 1,db,,,UP,,0,109600
+catalog-1097,109700.638,7.351,R,/api/products/{id},catalog,200,,ok,,155,109700
+catalog-1098,109801.981,6.728,R,/api/products/{id},catalog,200,,ok,,155,109800
+db-1098,109802.426,3.484,R,SELECT 1,db,,,UP,,0,109800
+catalog-1099,109901.582,7.222,R,/api/products/{id},catalog,200,,ok,,155,109900
+catalog-1100,110000.968,10.226,R,/api/products/{id},catalog,200,,ok,,155,110000
+db-1100,110002.414,2.881,R,SELECT 1,db,,,UP,,0,110000
+live-1100,110003.0,6.541,R,/api/health,live,200,,ok,,63,110000
+catalog-1101,110100.544,8.277,R,/api/products/{id},catalog,200,,ok,,155,110100
+catalog-1102,110200.653,9.981,R,/api/products/{id},catalog,200,,ok,,155,110200
+db-1102,110200.844,5.065,R,SELECT 1,db,,,UP,,0,110200
+catalog-1103,110301.61,19.252,R,/api/products/{id},catalog,200,,ok,,155,110300
+db-1104,110400.77,3.956,R,SELECT 1,db,,,UP,,0,110400
+catalog-1104,110402.078,6.772,R,/api/products/{id},catalog,200,,ok,,155,110400
+catalog-1105,110500.998,26.893,R,/api/products/{id},catalog,200,,ok,,155,110500
+catalog-1106,110601.083,8.078,R,/api/products/{id},catalog,200,,ok,,155,110600
+db-1106,110601.938,15.954,R,SELECT 1,db,,,UP,,0,110600
+catalog-1107,110700.784,6.76,R,/api/products/{id},catalog,200,,ok,,155,110700
+db-1108,110801.874,25.648,R,SELECT 1,db,,,UP,,0,110800
+catalog-1108,110802.081,6.334,R,/api/products/{id},catalog,200,,ok,,155,110800
+catalog-1109,110901.055,19.281,R,/api/products/{id},catalog,200,,ok,,155,110900
+catalog-1110,111001.012,21.326,R,/api/products/{id},catalog,200,,ok,,155,111000
+live-1110,111001.325,4.624,R,/api/health,live,200,,ok,,63,111000
+db-1110,111001.546,4.755,R,SELECT 1,db,,,UP,,0,111000
+catalog-1111,111100.833,19.424,R,/api/products/{id},catalog,200,,ok,,155,111100
+catalog-1112,111200.581,17.155,R,/api/products/{id},catalog,200,,ok,,155,111200
+db-1112,111200.79,3.061,R,SELECT 1,db,,,UP,,0,111200
+catalog-1113,111301.32,6.451,R,/api/products/{id},catalog,200,,ok,,155,111300
+db-1114,111400.451,3.998,R,SELECT 1,db,,,UP,,0,111400
+catalog-1114,111400.747,6.143,R,/api/products/{id},catalog,200,,ok,,155,111400
+catalog-1115,111501.088,19.427,R,/api/products/{id},catalog,200,,ok,,155,111500
+catalog-1116,111601.112,7.399,R,/api/products/{id},catalog,200,,ok,,155,111600
+db-1116,111602.11,3.455,R,SELECT 1,db,,,UP,,0,111600
+catalog-1117,111700.588,5.035,R,/api/products/{id},catalog,200,,ok,,155,111700
+db-1118,111800.942,14.089,R,SELECT 1,db,,,UP,,0,111800
+catalog-1118,111801.067,7.978,R,/api/products/{id},catalog,200,,ok,,155,111800
+catalog-1119,111900.765,8.666,R,/api/products/{id},catalog,200,,ok,,155,111900
+db-1120,112000.929,4.644,R,SELECT 1,db,,,UP,,0,112000
+live-1120,112001.159,4.995,R,/api/health,live,200,,ok,,63,112000
+catalog-1120,112002.424,15.217,R,/api/products/{id},catalog,200,,ok,,155,112000
+catalog-1121,112101.092,31.508,R,/api/products/{id},catalog,200,,ok,,155,112100
+db-1122,112200.666,35.803,R,SELECT 1,db,,,UP,,0,112200
+catalog-1122,112200.905,8.032,R,/api/products/{id},catalog,200,,ok,,155,112200
+catalog-1123,112303.178,5.665,R,/api/products/{id},catalog,200,,ok,,155,112300
+catalog-1124,112400.794,6.394,R,/api/products/{id},catalog,200,,ok,,155,112400
+db-1124,112401.539,3.552,R,SELECT 1,db,,,UP,,0,112400
+catalog-1125,112500.724,6.75,R,/api/products/{id},catalog,200,,ok,,155,112500
+catalog-1126,112600.808,7.005,R,/api/products/{id},catalog,200,,ok,,155,112600
+db-1126,112601.205,11.753,R,SELECT 1,db,,,UP,,0,112600
+catalog-1127,112700.664,18.198,R,/api/products/{id},catalog,200,,ok,,155,112700
+catalog-1128,112800.603,6.324,R,/api/products/{id},catalog,200,,ok,,155,112800
+db-1128,112800.757,13.214,R,SELECT 1,db,,,UP,,0,112800
+catalog-1129,112900.901,19.301,R,/api/products/{id},catalog,200,,ok,,155,112900
+catalog-1130,113001.56,15.907,R,/api/products/{id},catalog,200,,ok,,155,113000
+live-1130,113001.806,4.155,R,/api/health,live,200,,ok,,63,113000
+db-1130,113002.152,4.708,R,SELECT 1,db,,,UP,,0,113000
+catalog-1131,113100.592,20.378,R,/api/products/{id},catalog,200,,ok,,155,113100
+catalog-1132,113200.606,6.489,R,/api/products/{id},catalog,200,,ok,,155,113200
+db-1132,113201.492,18.848,R,SELECT 1,db,,,UP,,0,113200
+catalog-1133,113301.605,18.211,R,/api/products/{id},catalog,200,,ok,,155,113300
+db-1134,113400.8,23.121,R,SELECT 1,db,,,UP,,0,113400
+catalog-1134,113401.025,25.802,R,/api/products/{id},catalog,200,,ok,,155,113400
+catalog-1135,113500.432,6.278,R,/api/products/{id},catalog,200,,ok,,155,113500
+catalog-1136,113600.764,25.385,R,/api/products/{id},catalog,200,,ok,,155,113600
+db-1136,113601.097,22.973,R,SELECT 1,db,,,UP,,0,113600
+catalog-1137,113700.912,17.476,R,/api/products/{id},catalog,200,,ok,,155,113700
+db-1138,113800.711,4.473,R,SELECT 1,db,,,UP,,0,113800
+catalog-1138,113800.855,7.318,R,/api/products/{id},catalog,200,,ok,,155,113800
+catalog-1139,113902.128,5.839,R,/api/products/{id},catalog,200,,ok,,155,113900
+live-1140,114001.359,3.881,R,/api/health,live,200,,ok,,63,114000
+db-1140,114001.618,3.953,R,SELECT 1,db,,,UP,,0,114000
+catalog-1140,114002.686,20.607,R,/api/products/{id},catalog,200,,ok,,155,114000
+catalog-1141,114100.659,6.589,R,/api/products/{id},catalog,200,,ok,,155,114100
+catalog-1142,114200.89,19.974,R,/api/products/{id},catalog,200,,ok,,155,114200
+db-1142,114201.139,18.199,R,SELECT 1,db,,,UP,,0,114200
+catalog-1143,114301.468,6.964,R,/api/products/{id},catalog,200,,ok,,155,114300
+catalog-1144,114400.879,18.907,R,/api/products/{id},catalog,200,,ok,,155,114400
+db-1144,114401.085,4.254,R,SELECT 1,db,,,UP,,0,114400
+catalog-1145,114500.863,7.584,R,/api/products/{id},catalog,200,,ok,,155,114500
+db-1146,114600.634,4.508,R,SELECT 1,db,,,UP,,0,114600
+catalog-1146,114600.902,8.205,R,/api/products/{id},catalog,200,,ok,,155,114600
+catalog-1147,114700.83,16.876,R,/api/products/{id},catalog,200,,ok,,155,114700
+catalog-1148,114800.559,20.962,R,/api/products/{id},catalog,200,,ok,,155,114800
+db-1148,114800.666,19.986,R,SELECT 1,db,,,UP,,0,114800
+catalog-1149,114900.212,4.385,R,/api/products/{id},catalog,200,,ok,,155,114900
+catalog-1150,115000.669,22.993,R,/api/products/{id},catalog,200,,ok,,155,115000
+live-1150,115000.819,2.287,R,/api/health,live,200,,ok,,63,115000
+db-1150,115000.916,2.623,R,SELECT 1,db,,,UP,,0,115000
+catalog-1151,115100.409,4.237,R,/api/products/{id},catalog,200,,ok,,155,115100
+db-1152,115200.501,2.301,R,SELECT 1,db,,,UP,,0,115200
+catalog-1152,115200.606,3.561,R,/api/products/{id},catalog,200,,ok,,155,115200
+catalog-1153,115300.518,17.895,R,/api/products/{id},catalog,200,,ok,,155,115300
+catalog-1154,115400.344,5.917,R,/api/products/{id},catalog,200,,ok,,155,115400
+db-1154,115401.389,2.267,R,SELECT 1,db,,,UP,,0,115400
+catalog-1155,115500.611,5.484,R,/api/products/{id},catalog,200,,ok,,155,115500
+db-1156,115600.59,2.495,R,SELECT 1,db,,,UP,,0,115600
+catalog-1156,115600.712,28.764,R,/api/products/{id},catalog,200,,ok,,155,115600
+catalog-1157,115701.03,4.535,R,/api/products/{id},catalog,200,,ok,,155,115700
+catalog-1158,115800.636,5.994,R,/api/products/{id},catalog,200,,ok,,155,115800
+db-1158,115801.677,2.878,R,SELECT 1,db,,,UP,,0,115800
+catalog-1159,115901.044,4.091,R,/api/products/{id},catalog,200,,ok,,155,115900
+db-1160,116001.23,4.668,R,SELECT 1,db,,,UP,,0,116000
+catalog-1160,116002.578,8.456,R,/api/products/{id},catalog,200,,ok,,155,116000
+live-1160,116002.804,3.44,R,/api/health,live,200,,ok,,63,116000
+catalog-1161,116100.545,5.923,R,/api/products/{id},catalog,200,,ok,,155,116100
+catalog-1162,116200.429,6.54,R,/api/products/{id},catalog,200,,ok,,155,116200
+db-1162,116200.594,3.692,R,SELECT 1,db,,,UP,,0,116200
+catalog-1163,116300.775,4.338,R,/api/products/{id},catalog,200,,ok,,155,116300
+db-1164,116400.416,4.016,R,SELECT 1,db,,,UP,,0,116400
+catalog-1164,116400.855,7.313,R,/api/products/{id},catalog,200,,ok,,155,116400
+catalog-1165,116501.053,5.962,R,/api/products/{id},catalog,200,,ok,,155,116500
+catalog-1166,116600.608,5.477,R,/api/products/{id},catalog,200,,ok,,155,116600
+db-1166,116600.789,3.102,R,SELECT 1,db,,,UP,,0,116600
+catalog-1167,116700.677,16.487,R,/api/products/{id},catalog,200,,ok,,155,116700
+catalog-1168,116800.877,6.748,R,/api/products/{id},catalog,200,,ok,,155,116800
+db-1168,116800.993,3.098,R,SELECT 1,db,,,UP,,0,116800
+catalog-1169,116900.521,6.842,R,/api/products/{id},catalog,200,,ok,,155,116900
+live-1170,117000.796,3.846,R,/api/health,live,200,,ok,,63,117000
+catalog-1170,117001.104,6.196,R,/api/products/{id},catalog,200,,ok,,155,117000
+db-1170,117001.343,4.083,R,SELECT 1,db,,,UP,,0,117000
+catalog-1171,117100.46,8.633,R,/api/products/{id},catalog,200,,ok,,155,117100
+db-1172,117200.914,3.995,R,SELECT 1,db,,,UP,,0,117200
+catalog-1172,117201.294,6.227,R,/api/products/{id},catalog,200,,ok,,155,117200
+catalog-1173,117301.453,7.791,R,/api/products/{id},catalog,200,,ok,,155,117300
+catalog-1174,117401.063,5.013,R,/api/products/{id},catalog,200,,ok,,155,117400
+db-1174,117401.225,17.061,R,SELECT 1,db,,,UP,,0,117400
+catalog-1175,117500.838,17.008,R,/api/products/{id},catalog,200,,ok,,155,117500
+db-1176,117600.463,3.804,R,SELECT 1,db,,,UP,,0,117600
+catalog-1176,117600.865,5.867,R,/api/products/{id},catalog,200,,ok,,155,117600
+catalog-1177,117700.701,5.696,R,/api/products/{id},catalog,200,,ok,,155,117700
+db-1178,117800.629,4.443,R,SELECT 1,db,,,UP,,0,117800
+catalog-1178,117800.832,17.226,R,/api/products/{id},catalog,200,,ok,,155,117800
+catalog-1179,117900.904,7.668,R,/api/products/{id},catalog,200,,ok,,155,117900
+catalog-1180,118001.703,9.146,R,/api/products/{id},catalog,200,,ok,,155,118000
+db-1180,118003.451,4.593,R,SELECT 1,db,,,UP,,0,118000
+live-1180,118004.745,17.91,R,/api/health,live,200,,ok,,63,118000
+catalog-1181,118101.305,5.725,R,/api/products/{id},catalog,200,,ok,,155,118100
+db-1182,118200.715,3.799,R,SELECT 1,db,,,UP,,0,118200
+catalog-1182,118200.952,6.697,R,/api/products/{id},catalog,200,,ok,,155,118200
+catalog-1183,118300.611,26.735,R,/api/products/{id},catalog,200,,ok,,155,118300
+catalog-1184,118400.844,6.24,R,/api/products/{id},catalog,200,,ok,,155,118400
+db-1184,118401.099,3.978,R,SELECT 1,db,,,UP,,0,118400
+catalog-1185,118500.752,5.527,R,/api/products/{id},catalog,200,,ok,,155,118500
+db-1186,118600.391,2.676,R,SELECT 1,db,,,UP,,0,118600
+catalog-1186,118600.514,17.294,R,/api/products/{id},catalog,200,,ok,,155,118600
+catalog-1187,118700.658,5.028,R,/api/products/{id},catalog,200,,ok,,155,118700
+catalog-1188,118800.336,6.227,R,/api/products/{id},catalog,200,,ok,,155,118800
+db-1188,118800.471,3.486,R,SELECT 1,db,,,UP,,0,118800
+catalog-1189,118900.463,5.276,R,/api/products/{id},catalog,200,,ok,,155,118900
+live-1190,119001.235,3.3,R,/api/health,live,200,,ok,,63,119000
+db-1190,119001.568,4.81,R,SELECT 1,db,,,UP,,0,119000
+catalog-1190,119003.108,4.916,R,/api/products/{id},catalog,200,,ok,,155,119000
+catalog-1191,119100.802,5.513,R,/api/products/{id},catalog,200,,ok,,155,119100
+catalog-1192,119200.703,5.79,R,/api/products/{id},catalog,200,,ok,,155,119200
+db-1192,119200.886,3.652,R,SELECT 1,db,,,UP,,0,119200
+catalog-1193,119300.761,5.679,R,/api/products/{id},catalog,200,,ok,,155,119300
+catalog-1194,119400.491,4.757,R,/api/products/{id},catalog,200,,ok,,155,119400
+db-1194,119401.232,2.504,R,SELECT 1,db,,,UP,,0,119400
+catalog-1195,119500.875,5.969,R,/api/products/{id},catalog,200,,ok,,155,119500
+catalog-1196,119601.185,6.701,R,/api/products/{id},catalog,200,,ok,,155,119600
+db-1196,119601.571,3.181,R,SELECT 1,db,,,UP,,0,119600
+catalog-1197,119700.675,15.515,R,/api/products/{id},catalog,200,,ok,,155,119700
+catalog-1198,119800.747,6.626,R,/api/products/{id},catalog,200,,ok,,155,119800
+db-1198,119800.928,4.101,R,SELECT 1,db,,,UP,,0,119800
+catalog-1199,119900.705,23.608,R,/api/products/{id},catalog,200,,ok,,155,119900

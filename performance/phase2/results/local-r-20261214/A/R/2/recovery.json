@@ -1,0 +1,23 @@
+{
+  "db_down_ms": 30355.565,
+  "db_up_ms": 61427.941,
+  "mysql_start_ms": 1427.162,
+  "ready_down_ms": null,
+  "ready_up_ms": null,
+  "open_ms": null,
+  "closed_ms": null,
+  "first_ok_ms": 65525.39,
+  "stable_ms": 65531.964,
+  "catalog": {
+    "ok": 854,
+    "DATABASE_ERROR": 346
+  },
+  "sent": 1200,
+  "adapter_total": 1200,
+  "adapter_down": 311,
+  "guarded": 0,
+  "trials": 0,
+  "open_admissions": 0,
+  "live_ok": 120,
+  "ready_probes": 0
+}

@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from http.client import HTTPConnection
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import shutil
@@ -90,18 +91,18 @@ class Database:
             raise RuntimeError("Previous lab MySQL is still running")
         self.process = subprocess.Popen(self.command + list(extra))
 
-    def sql(self, statement, admin=False):
+    def sql(self, statement, admin=False, connect_timeout=1):
         with pymysql.connect(host="127.0.0.1", port=self.port, database="store_r",
                              user="root" if admin else "runner",
                              password=self.admin if admin else self.password,
-                             connect_timeout=1, read_timeout=2, write_timeout=2) as db:
+                             connect_timeout=connect_timeout, read_timeout=2, write_timeout=2) as db:
             with db.cursor() as cur:
                 cur.execute(statement)
                 return cur.fetchall()
 
     def up(self):
         try:
-            return self.sql("SELECT 1") == ((1,),)
+            return self.sql("SELECT 1", connect_timeout=.15) == ((1,),)
         except pymysql.MySQLError:
             return False
 
@@ -138,9 +139,9 @@ def lab(jar, settings=None):
                        DB_USERNAME="runner", DB_PASSWORD=db.password,
                        BOOTSTRAP_ADMIN_EMAIL="", BOOTSTRAP_ADMIN_PASSWORD="",
                        JWT_SECRET=base64.b64encode(secrets.token_bytes(48)).decode(),
-                       SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE="10",
-                       SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT="800",
-                       SPRING_DATASOURCE_HIKARI_VALIDATION_TIMEOUT="500", **settings)
+                       SPRING_APPLICATION_JSON=json.dumps({"spring.datasource.hikari": {
+                           "register-mbeans": True, "maximum-pool-size": 10,
+                           "connection-timeout": 800, "validation-timeout": 500}}), **settings)
             log = home / "api.log"
             with log.open("wb") as output:
                 api = subprocess.Popen(["java", "-Xms256m", "-Xmx512m", "-jar", str(Path(jar).resolve())],
@@ -152,7 +153,12 @@ def lab(jar, settings=None):
                         except OSError:
                             return False
 
-                    wait_for(live, api, 120)
+                    try:
+                        wait_for(live, api, 120)
+                    except (RuntimeError, TimeoutError) as failure:
+                        errors = re.findall(r"(?:Caused by: |Reason: |^)([\w.]+(?:Exception|Error)):",
+                                            log.read_text(encoding="utf8", errors="replace"), re.M)
+                        raise RuntimeError(f"JVM startup failed: {errors[-6:]}") from failure
                     versions = db.sql("SELECT version, success FROM flyway_schema_history ORDER BY installed_rank")
                     tables = {t for t, in db.sql("SHOW TABLES")}
                     if versions != (("1", 1), ("2", 1)) or tables != {

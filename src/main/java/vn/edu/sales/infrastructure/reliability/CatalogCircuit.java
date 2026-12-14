@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.QueryTimeoutException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import vn.edu.sales.application.port.out.CatalogReadGuard;
 import vn.edu.sales.application.service.CatalogUnavailableException;
 
@@ -124,7 +125,14 @@ public final class CatalogCircuit implements CatalogReadGuard {
     }
 
     private static Throwable databaseFailure(Throwable error) {
+        boolean startingTransaction = false;
         for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+            if (cause instanceof CannotCreateTransactionException) startingTransaction = true;
+            // Hikari's closed proxy can fail transaction setup without a SQLState during shutdown.
+            if (startingTransaction && cause instanceof SQLException sql && sql.getSQLState() == null
+                    && "Connection is closed".equalsIgnoreCase(sql.getMessage())) {
+                return sql;
+            }
             if (cause instanceof SQLTransientConnectionException || cause instanceof SQLNonTransientConnectionException
                     || cause instanceof SQLTimeoutException || cause instanceof SQLRecoverableException
                     || cause instanceof CannotGetJdbcConnectionException || cause instanceof JDBCConnectionException

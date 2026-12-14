@@ -1,5 +1,7 @@
 # Kiểm tra truy vấn danh sách đơn trên MySQL
 
+[Bàn giao B1 và biểu đồ](HANDOFF.md) · [Kịch bản 3 phút](DEFENSE.md) · [Bảng đối chứng của nhóm](../../../docs/phase2/07-results.md) · [Ảnh demo dự phòng](results/demo.svg)
+
 ## Kết quả cục bộ ngày 1–7
 
 Đối chứng [A](results/A.csv) tại `c5009257fb3488cf63ded9209795cb85cb839354` với [B1](results/B1.csv) tại `70ece1a0ef46e0deab0e4a0145bf7c0bb546ca61`. Cả hai dùng cùng bộ kiểm tra B1, JDK 21, MySQL 8.4.13, Python 3.12 và dữ liệu cố định. Mỗi ô dưới đây là số câu lệnh trong một request. Hai cột SELECT chỉ đếm dữ liệu đơn, hai cột cuối tính cả tra cứu khách và điều khiển giao dịch.
@@ -99,3 +101,26 @@ Mỗi thư mục đầu ra phải mới. `responses.json` lưu mã HTTP và JSON
 
 - `orders` và `users` lần lượt đếm SELECT dữ liệu đơn và SELECT tài khoản.
 - `control` đếm lệnh điều khiển phiên và giao dịch, gồm cả đọc biến `@@session`. `other` đếm lệnh chưa phân loại và yêu cầu rà lại bộ đếm nếu khác 0. `total` cộng cả bốn nhóm.
+
+## Ngày 9–10 · Tái lập bằng chứng bàn giao
+
+`verify.py` cũng ghi `demo.json` sau khi đổi giá qua API admin và kiểm tra lại đơn cũ. [Dữ liệu demo A](results/demo-A.json) và [B1](results/demo-B1.json) lấy từ các JAR `c5009257` và `e406dd90`. Thời gian từng lần gọi bao gồm xử lý phản hồi ở client. Khi bật general log chỉ dùng chúng để minh họa, không so với p95 Kaggle.
+
+Từ thư mục gốc, dùng Python 3.10 trở lên. Lệnh đầu chỉ đọc các lượt đã lưu, kiểm tra SHA bộ đo, đối soát dữ liệu, tính lại p50/p95/p99 rồi dựng bốn SVG và [phụ lục CSV](results/runs.csv). Lệnh thứ hai dùng JAR B1 đã build ở trên và tự tạo MySQL tạm.
+
+```powershell
+$q = "performance/phase2/order-query"
+python "$q/figures.py"
+python "$q/check_shared_sku.py" $jar "$lab/x01-b1.json"
+```
+
+X-01 tạo 200 khách, kho 50 món, dùng 8 luồng đọc lịch sử trong khi đặt đơn. Thời gian chờ HTTP là 20 giây để kiểm tra chức năng. Sau tải, script so lại lịch sử từng khách và đối chiếu ID đơn, dòng hàng, SALE và tồn với DB. Mỗi tệp đầu ra phải dùng tên mới.
+
+Các lệnh sau dành riêng cho JAR đã có B4 và B3. Đặt `$combinedJar` trỏ đến tệp nhóm muốn kiểm tra. [Báo cáo ghép thử](../../../docs/phase2/07-results.md#hồi-quy-ghép-thử-tại-máy) và [bản ghi cục bộ](results/regression.json) nêu các phiên bản đã dùng. B1 chạy độc lập không cần các lệnh này.
+
+```powershell
+python "$q/verify.py" $combinedJar "$lab/combined" --compare "$lab/A"
+python "$q/check_inventory_page.py" $combinedJar
+python "$q/check_shared_sku.py" $combinedJar "$lab/x01-off.json"
+python "$q/check_shared_sku.py" $combinedJar "$lab/x01-tb.json" --limits
+```

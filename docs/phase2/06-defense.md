@@ -2,6 +2,8 @@
 
 [Đặc tả](../../PHA2_SPEC.md) · [Quy trình đo](05-evaluation.md) · [Báo cáo Kaggle Pha 1](../../performance/REPORT.md)
 
+[Kết quả A, B1–B4 và trạng thái C](07-results.md) · [Biểu đồ B1](../../performance/phase2/order-query/HANDOFF.md) · [Lời trình bày và demo dự phòng](../../performance/phase2/order-query/DEFENSE.md)
+
 Bản này là khung trình bày. Khi chuẩn bị báo cáo chính thức, thay ô **Chưa đo** bằng kết quả có đường dẫn tới lượt chạy. Nếu bản tích hợp chưa chạy, giữ trạng thái đó. Phân biệt ví dụ minh họa, kết quả kiểm tra cục bộ và số liệu thực nghiệm trên Kaggle.
 
 ## 1. Dàn ý 10 phút cho 4 thành viên

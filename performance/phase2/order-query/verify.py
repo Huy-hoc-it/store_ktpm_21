@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -43,7 +44,9 @@ def measure(container, base, token, path):
     # Only this isolated server is instrumented. Count executions, not prepares.
     sql(container, "SET GLOBAL log_output='TABLE'; TRUNCATE mysql.general_log; SET GLOBAL general_log=ON;")
     try:
+        start = time.perf_counter()
         status, page = request(base, path, token)
+        elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
     finally:
         sql(container, "SET GLOBAL general_log=OFF")
     if status != 200:
@@ -63,18 +66,23 @@ def measure(container, base, token, path):
             counts["users"] += 1
         else:
             counts["other"] += 1
-    return page, counts
+    return page, counts, elapsed_ms
 
 
 def verify_sql(container, base, tokens, output, candidate):
+    samples = []
     with (output / "sql.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["actor", "page", "size", "returned", "orders", "users", "control", "other", "total"])
         for actor, route in [("alice", MINE), ("admin", ADMIN)]:
             for index, size in [(0, 10), (0, 20), (0, 50), (0, 100), (20, 10)]:
                 path = f"{route}?page={index}&size={size}"
-                page, counts = measure(container, base, tokens[actor], path)
+                page, counts, elapsed_ms = measure(container, base, tokens[actor], path)
                 returned = len(page["items"])
+                samples.append(dict(actor=actor, page=index, size=size, returned=returned,
+                                    lines=sum(len(o["items"]) for o in page["items"]), elapsed_ms=elapsed_ms,
+                                    order_selects=counts["orders"], user_selects=counts["users"],
+                                    total_sql=sum(counts.values())))
                 writer.writerow([actor, index, size, returned, counts["orders"], counts["users"],
                                  counts["control"], counts["other"], sum(counts.values())])
                 if returned != (size if index == 0 else 0) or not counts["orders"]:
@@ -84,6 +92,31 @@ def verify_sql(container, base, tokens, output, candidate):
                 if candidate and counts["orders"] > (3 if returned else 2):
                     raise AssertionError(f"{path}: {counts['orders']} order SELECTs exceed Q-07")
     print("PASS SQL capture for 10 pages", flush=True)
+    return samples
+
+
+def demo_snapshot(base, tokens, responses):
+    """Change the catalogue after reading the order, retaining only synthetic evidence."""
+    first = responses["alice " + MINE][1]["items"][0]
+    line = first["items"][0]
+    path = f"/api/products/{line['productId']}"
+    status, updated = request(base, path, tokens["admin"],
+                              {"name": "New price", "price": 199, "stockQuantity": 0}, method="PUT")
+    if status != 200 or updated["price"] != 199 or updated["price"] == line["unitPrice"]:
+        raise AssertionError("Q-05: catalogue update failed")
+    status, page = request(base, MINE, tokens["alice"])
+    if status != 200 or page["items"][0] != first:
+        raise AssertionError("Q-05: order changed with catalogue")
+    filtered = {}
+    for actor in CUSTOMER_IDS:
+        items = responses[actor + " " + MINE + "/search" + FILTER][1]["items"]
+        filtered[actor] = [o["id"] for o in items]
+    if set(filtered["alice"]) & set(filtered["bob"]):
+        raise AssertionError("Q-01: shared order across two customers")
+    return dict(order_id=first["id"], lines=len(first["items"]), product_id=line["productId"],
+                purchase_name=line["productName"], purchase_price=line["unitPrice"],
+                current_name=updated["name"], current_price=updated["price"], quantity=line["quantity"],
+                line_total=line["lineTotal"], order_total=first["totalAmount"], filtered_ids=filtered)
 
 
 def verify_snapshot(base, token):
@@ -143,9 +176,14 @@ def main():
                            if expected.get(key) != responses.get(key)]
                 raise AssertionError(f"HTTP or JSON mismatch: {changed}")
         print(f"PASS {len(responses)} HTTP snapshots", flush=True)
-        verify_sql(container, base, tokens, args.output, candidate=args.compare is not None)
+        samples = verify_sql(container, base, tokens, args.output, candidate=args.compare is not None)
+        evidence = dict(samples=samples, snapshot=demo_snapshot(base, tokens, responses),
+                        responses_sha256=hashlib.sha256((args.output / "responses.json").read_bytes()).hexdigest())
         if args.compare:
             verify_snapshot(base, tokens["admin"])
+        (args.output / "demo.json").write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n",
+                                               encoding="utf-8")
+        print("PASS Q-01 and Q-05: distinct owners, purchase price and lines preserved")
 
 
 if __name__ == "__main__":

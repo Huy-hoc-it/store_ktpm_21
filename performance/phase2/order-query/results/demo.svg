@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Khách có 125 đơn, trang vượt phạm vi trả về rỗng</title><desc id="desc">GET /api/orders/me  ·  page = 0 hoặc 20  ·  Thời gian từng lần gọi khi bật log SQL, tách khỏi p95.</desc>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1200.00" height="680" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1200.00" height="7" rx="0" fill="#027a72"/>
+<text x="52.00" y="51" font-size="18" fill="#027a72" font-weight="700" text-anchor="start">04   /   DEMO DỰ PHÒNG</text>
+<text x="52.00" y="105" font-size="36" fill="#102e43" font-weight="700" text-anchor="start">Khách có 125 đơn, trang vượt phạm vi trả về rỗng</text>
+<text x="52.00" y="143" font-size="21" fill="#456177" font-weight="400" text-anchor="start">GET /api/orders/me  ·  page = 0 hoặc 20  ·  Thời gian từng lần gọi khi bật log SQL, tách khỏi p95.</text>
+<rect x="52" y="170" width="1096.00" height="43" rx="5" fill="#102e43"/>
+<text x="94.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Bản</text>
+<text x="206.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Trang</text>
+<text x="316.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Cỡ</text>
+<text x="431.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Đơn</text>
+<text x="552.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Dòng</text>
+<text x="698.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">SQL đơn</text>
+<text x="862.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">SQL user / tổng</text>
+<text x="1052.00" y="198" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">GET (ms)</text>
+<rect x="52" y="215" width="1096.00" height="36" rx="0" fill="#f3f6fa"/>
+<text x="94.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">A</text>
+<text x="206.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">0</text>
+<text x="316.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">10</text>
+<text x="431.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">10</text>
+<text x="552.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">30</text>
+<text x="698.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">12</text>
+<text x="862.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">1 / 13</text>
+<text x="1052.00" y="240" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">47,38</text>
+<rect x="52" y="252" width="1096.00" height="36" rx="0" fill="#e5f6f2"/>
+<text x="94.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">B1</text>
+<text x="206.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">0</text>
+<text x="316.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">10</text>
+<text x="431.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">10</text>
+<text x="552.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">30</text>
+<text x="698.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">2</text>
+<text x="862.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">1 / 9</text>
+<text x="1052.00" y="277" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">25,71</text>
+<rect x="52" y="289" width="1096.00" height="36" rx="0" fill="#f3f6fa"/>
+<text x="94.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">A</text>
+<text x="206.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">0</text>
+<text x="316.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">100</text>
+<text x="431.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">100</text>
+<text x="552.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">300</text>
+<text x="698.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">102</text>
+<text x="862.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">1 / 103</text>
+<text x="1052.00" y="314" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">386,98</text>
+<rect x="52" y="326" width="1096.00" height="36" rx="0" fill="#e5f6f2"/>
+<text x="94.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">B1</text>
+<text x="206.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">0</text>
+<text x="316.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">100</text>
+<text x="431.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">100</text>
+<text x="552.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">300</text>
+<text x="698.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">2</text>
+<text x="862.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">1 / 9</text>
+<text x="1052.00" y="351" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">47,63</text>
+<rect x="52" y="363" width="1096.00" height="36" rx="0" fill="#f3f6fa"/>
+<text x="94.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">A</text>
+<text x="206.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">20</text>
+<text x="316.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">10</text>
+<text x="431.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">0</text>
+<text x="552.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">0</text>
+<text x="698.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">2</text>
+<text x="862.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">1 / 3</text>
+<text x="1052.00" y="388" font-size="19" fill="#425875" font-weight="700" text-anchor="middle">27,79</text>
+<rect x="52" y="400" width="1096.00" height="36" rx="0" fill="#e5f6f2"/>
+<text x="94.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">B1</text>
+<text x="206.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">20</text>
+<text x="316.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">10</text>
+<text x="431.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">0</text>
+<text x="552.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">0</text>
+<text x="698.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">1</text>
+<text x="862.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">1 / 8</text>
+<text x="1052.00" y="425" font-size="19" fill="#027a72" font-weight="700" text-anchor="middle">24,79</text>
+<text x="52.00" y="479" font-size="22" fill="#102e43" font-weight="700" text-anchor="start">Đơn #125  ·  5 dòng  ·  Tổng 1.558,75</text>
+<text x="52.00" y="513" font-size="21" fill="#102e43" font-weight="400" text-anchor="start">Món Q5 khi mua  105,25 × 5 = 526,25   /   Sau khi đổi giá danh mục thành 199</text>
+<text x="52.00" y="555" font-size="21" fill="#027a72" font-weight="700" text-anchor="start">Cùng bộ lọc PENDING và ORD-Q-01  ·  Alice 7 đơn, Bob 6 đơn, 0 ID chung.</text>
+<rect x="52" y="592" width="1096.00" height="2" rx="0" fill="#d9e3e9"/>
+<text x="52.00" y="627" font-size="18" fill="#102e43" font-weight="700" text-anchor="start">MySQL 8.4.13  ·  A c5009257  /  B1 e406dd90</text>
+<text x="52.00" y="656" font-size="17" fill="#456177" font-weight="400" text-anchor="start">Nguồn  ·  results/demo-A.json và demo-B1.json   /   Dữ liệu thử, không chứa thông tin đăng nhập</text>
+</g></svg>

@@ -10,7 +10,7 @@ def check(condition, message):
         raise AssertionError(message)
 
 
-def exercise(jar, ready=False):
+def exercise(jar, ready=False, circuit=False):
     with lab(jar) as (db, port, api, _):
         start = time.monotonic()
 
@@ -36,7 +36,11 @@ def exercise(jar, ready=False):
         try:
             db.stop()
             check(not db.up(), "MySQL is still responding")
-            check(observe("down")[0] >= 500, "Unexpected response during outage")
+            failed = observe("down")
+            check(failed[0] >= 500, "Unexpected response during outage")
+            if circuit:
+                check(failed[0] == 503 and failed[1]["code"] == "CATALOG_UNAVAILABLE"
+                      and int(failed[2]) > 0, "Expected a classified database failure")
         finally:
             if db.process.poll() is not None:
                 db.start()
@@ -49,5 +53,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--jar", required=True)
     parser.add_argument("--ready", action="store_true")
+    parser.add_argument("--circuit", action="store_true")
     args = parser.parse_args()
-    exercise(args.jar, args.ready)
+    exercise(args.jar, args.ready or args.circuit, args.circuit)

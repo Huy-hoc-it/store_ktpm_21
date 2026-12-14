@@ -31,7 +31,7 @@ class ProductServiceTest {
     private ProductService service(InMemoryProductRepository repository, InventoryStore inventory) {
         return new ProductService(repository, inventory, new TransactionRunner() {
             @Override public <T> T execute(java.util.function.Supplier<T> work) { return work.get(); }
-        }, new InMemoryAdminRepository());
+        }, new InMemoryAdminRepository(), java.util.function.Supplier::get);
     }
 
     @Test

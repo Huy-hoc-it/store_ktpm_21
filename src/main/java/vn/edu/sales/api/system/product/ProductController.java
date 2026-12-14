@@ -1,6 +1,7 @@
 package vn.edu.sales.api.product;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
@@ -36,12 +37,16 @@ public class ProductController {
         this.productService = productService;
     }
 
+    @SecurityRequirements
+    @CatalogResponses
     @GetMapping
     public PagedProducts getAll(@RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "20") int size) {
         return search("", page, size);
     }
 
+    @SecurityRequirements
+    @CatalogResponses
     @GetMapping("/search")
     public PagedProducts search(@RequestParam(defaultValue = "") String q,
                                 @RequestParam(defaultValue = "0") int page,
@@ -55,6 +60,8 @@ public class ProductController {
                                 long totalElements, int totalPages) {
     }
 
+    @SecurityRequirements
+    @CatalogResponses
     @GetMapping("/{id}")
     public ProductResponse getById(@PathVariable Long id) {
         return ProductResponse.from(productService.getById(id));

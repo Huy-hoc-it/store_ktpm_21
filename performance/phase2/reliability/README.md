@@ -1,5 +1,13 @@
 # Thử nghiệm R · MySQL dừng và phục hồi
 
+## Kaggle CPU
+
+Nhập [Kaggle-B2.ipynb](Kaggle-B2.ipynb) vào phiên mới, chọn Accelerator **None**, bật Internet và chạy **Save & Run All**. Notebook dùng gói `mysql-server-core-8.0` trên Ubuntu để runner tự quản lý MySQL tạm. Gói `mysql-server` đầy đủ có thể lỗi ngay khi cài vì chờ dừng dịch vụ hệ thống trong container. Hãy giữ nguyên SHA trong notebook khi tái lập ba cặp.
+
+Lượt thử ngắn và kiểm thử phải qua trước khi đo chính thức. Sau khi chạy xong, tải tệp `kaggle-r-*.zip` trong Output. Kiểm tra `environment.json` (CPU và giới hạn tài nguyên nếu có), `paired.json` và sáu thư mục kết quả. Dùng `python performance/phase2/reliability/report.py <thư-mục-kết-quả>` từ nhánh báo cáo để tạo CSV và đồ thị. Giữ riêng từng môi trường khi so sánh.
+
+## Chạy trên máy cá nhân
+
 Từ thư mục gốc của B2, chuẩn bị JDK 21 đầy đủ (có `jdk.attach`), MySQL Server 8 với `mysqld` trong PATH, Python 3.10+ và Git. Dùng hai checkout độc lập. Trên Linux thay `.\mvnw.cmd` bằng `bash mvnw`. Chọn đúng commit bộ đo ghi trong báo cáo trước khi build.
 
 ```powershell

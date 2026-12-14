@@ -15,6 +15,7 @@ import vn.edu.sales.domain.model.UserStatus;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class ProductService {
@@ -22,15 +23,19 @@ public class ProductService {
     private final InventoryStore inventory;
     private final TransactionRunner transactions;
     private final UserRepository users;
-    private final CatalogReadGuard catalog;
+    private final CatalogReadGuard catalogReadGuard;
 
-    public ProductService(ProductRepository productRepository, InventoryStore inventory,
-                          TransactionRunner transactions, UserRepository users, CatalogReadGuard catalog) {
+    public ProductService(
+            ProductRepository productRepository,
+            InventoryStore inventory,
+            TransactionRunner transactions,
+            UserRepository users,
+            CatalogReadGuard catalogReadGuard) {
         this.productRepository = productRepository;
         this.inventory = inventory;
         this.transactions = transactions;
         this.users = users;
-        this.catalog = catalog;
+        this.catalogReadGuard = catalogReadGuard;
     }
 
     public List<Product> getAllActive() {
@@ -38,17 +43,26 @@ public class ProductService {
     }
 
     public ProductPage search(String query, int page, int size) {
-        if (page < 0 || size < 1 || size > 100)
+        if (page < 0 || size < 1 || size > 100) {
             throw new IllegalArgumentException("page phải >= 0 và size trong khoảng 1-100");
-        String normalized = query == null ? "" : query.trim();
-        if (normalized.length() > 100) throw new IllegalArgumentException("Từ khóa quá dài");
-        return catalog.read(() -> productRepository.searchActive(normalized, page, size));
+        }
+        String keyword = query == null ? "" : query.trim();
+        if (keyword.length() > 100) {
+            throw new IllegalArgumentException("Từ khóa quá dài");
+        }
+        return catalogReadGuard.read(() -> productRepository.searchActive(keyword, page, size));
     }
 
     public Product getById(Long id) {
-        return catalog.read(() -> productRepository.findById(id)
-                .filter(product -> product.status() == ProductStatus.ACTIVE)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm: " + id)));
+        return catalogReadGuard.read(() -> findActiveProduct(id));
+    }
+
+    private Product findActiveProduct(Long productId) {
+        Optional<Product> productOpt = productRepository.findById(productId);
+        if (productOpt.isEmpty() || productOpt.get().status() != ProductStatus.ACTIVE) {
+            throw new ResourceNotFoundException("Không tìm thấy sản phẩm: " + productId);
+        }
+        return productOpt.get();
     }
 
     public Product create(String actorEmail, String sku, String name, String description, BigDecimal price, int stockQuantity) {

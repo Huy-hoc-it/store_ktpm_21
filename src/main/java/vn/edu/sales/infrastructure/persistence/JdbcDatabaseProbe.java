@@ -6,7 +6,10 @@ import org.springframework.stereotype.Component;
 import vn.edu.sales.application.port.out.DatabaseProbe;
 
 import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.LongAdder;
 
@@ -20,7 +23,9 @@ public final class JdbcDatabaseProbe implements DatabaseProbe {
             new SynchronousQueue<>(), Thread.ofPlatform().daemon().name("mysql-ready").factory());
 
     public JdbcDatabaseProbe(DataSource dataSource, @Value("${DB_PROBE_TIMEOUT_MS:1500}") int timeoutMs) {
-        if (timeoutMs <= 0) throw new IllegalArgumentException("DB_PROBE_TIMEOUT_MS must be positive");
+        if (timeoutMs <= 0) {
+            throw new IllegalArgumentException("DB_PROBE_TIMEOUT_MS must be positive");
+        }
         this.dataSource = dataSource;
         this.timeoutMs = timeoutMs;
     }
@@ -30,7 +35,7 @@ public final class JdbcDatabaseProbe implements DatabaseProbe {
         probes.increment();
         Future<Boolean> result;
         try {
-            result = worker.submit(this::query);
+            result = worker.submit(this::checkConnection);
         } catch (RejectedExecutionException busy) {
             return false;
         }
@@ -42,16 +47,18 @@ public final class JdbcDatabaseProbe implements DatabaseProbe {
         } catch (TimeoutException | ExecutionException failure) {
             return false;
         } finally {
-            if (!result.isDone()) result.cancel(true);
+            if (!result.isDone()) {
+                result.cancel(true);
+            }
         }
     }
 
-    private boolean query() throws SQLException {
-        try (var connection = dataSource.getConnection();
-             var statement = connection.createStatement()) {
+    private boolean checkConnection() throws SQLException {
+        try (Connection connection = dataSource.getConnection();
+             Statement statement = connection.createStatement()) {
             statement.setQueryTimeout(1);
-            try (var rows = statement.executeQuery("SELECT 1")) {
-                return rows.next() && rows.getInt(1) == 1;
+            try (ResultSet result = statement.executeQuery("SELECT 1")) {
+                return result.next() && result.getInt(1) == 1;
             }
         }
     }

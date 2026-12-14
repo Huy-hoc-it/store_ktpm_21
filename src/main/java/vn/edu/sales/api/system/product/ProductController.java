@@ -1,7 +1,7 @@
 package vn.edu.sales.api.product;
 
-import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
@@ -37,34 +37,36 @@ public class ProductController {
         this.productService = productService;
     }
 
+    @GetMapping
     @SecurityRequirements
     @CatalogResponses
-    @GetMapping
     public PagedProducts getAll(@RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "20") int size) {
         return search("", page, size);
     }
 
+    @GetMapping("/search")
     @SecurityRequirements
     @CatalogResponses
-    @GetMapping("/search")
     public PagedProducts search(@RequestParam(defaultValue = "") String q,
                                 @RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "20") int size) {
-        ProductPage result = productService.search(q, page, size);
-        return new PagedProducts(result.items().stream().map(ProductResponse::from).toList(),
-                result.page(), result.size(), result.totalElements(), result.totalPages());
+        ProductPage productPage = productService.search(q, page, size);
+        List<ProductResponse> products = productPage.items().stream().map(ProductResponse::from).toList();
+        return new PagedProducts(products, productPage.page(), productPage.size(),
+                productPage.totalElements(), productPage.totalPages());
     }
 
     public record PagedProducts(List<ProductResponse> items, int page, int size,
                                 long totalElements, int totalPages) {
     }
 
+    @GetMapping("/{id}")
     @SecurityRequirements
     @CatalogResponses
-    @GetMapping("/{id}")
     public ProductResponse getById(@PathVariable Long id) {
-        return ProductResponse.from(productService.getById(id));
+        Product product = productService.getById(id);
+        return ProductResponse.from(product);
     }
 
     @PostMapping

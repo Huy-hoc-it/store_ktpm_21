@@ -10,12 +10,22 @@ def check(condition, message):
         raise AssertionError(message)
 
 
-def exercise(jar):
+def exercise(jar, ready=False):
     with lab(jar) as (db, port, api, _):
         start = time.monotonic()
 
         def observe(stage):
             live = http(port, "/api/health")
+            if ready:
+                probe_start = time.monotonic()
+                probe = http(port, "/api/health/ready")
+                duration = time.monotonic() - probe_start
+                print(f"ready={probe[0]} in {duration:.3f}s", flush=True)
+                # Hikari may still be reconnecting after the separate MySQL probe succeeds.
+                if stage == "recovery" and probe[:2] == (503, {"status": "DOWN"}) and duration < 2:
+                    return probe
+                expected = (503, {"status": "DOWN"}) if stage == "down" else (200, {"status": "UP"})
+                check(probe[:2] == expected and duration < 2, "Incorrect or slow readiness")
             product = http(port, "/api/products/1")
             print(f"{time.monotonic()-start:.3f}s {stage} live={live[0]} GET={product[0]}", flush=True)
             check(live[0] == 200 and live[1]["status"] == "UP", "Liveness changed")
@@ -38,4 +48,6 @@ def exercise(jar):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--jar", required=True)
-    exercise(parser.parse_args().jar)
+    parser.add_argument("--ready", action="store_true")
+    args = parser.parse_args()
+    exercise(args.jar, args.ready)

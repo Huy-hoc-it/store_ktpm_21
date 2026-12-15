@@ -1,0 +1,88 @@
+{
+  "1000": {
+    "legacy": {
+      "elapsed_ms": 46.983000000182074,
+      "bytes": 227316,
+      "http_calls": 1,
+      "rows": 1030
+    },
+    "first": {
+      "elapsed_ms": 20.1734000002034,
+      "bytes": 22005,
+      "http_calls": 1,
+      "rows": 100
+    },
+    "deep": {
+      "elapsed_ms": 13.947899999038782,
+      "bytes": 22068,
+      "http_calls": 1,
+      "rows": 100
+    },
+    "page_traversal": {
+      "elapsed_ms": 170.66909999994095,
+      "bytes": 228064,
+      "http_calls": 11,
+      "rows": 1030
+    }
+  },
+  "10000": {
+    "legacy": {
+      "elapsed_ms": 197.8088000032585,
+      "bytes": 2216348,
+      "http_calls": 1,
+      "rows": 10030
+    },
+    "first": {
+      "elapsed_ms": 11.224899993976578,
+      "bytes": 22008,
+      "http_calls": 1,
+      "rows": 100
+    },
+    "deep": {
+      "elapsed_ms": 20.61840000533266,
+      "bytes": 22171,
+      "http_calls": 1,
+      "rows": 100
+    }
+  },
+  "50000": {
+    "legacy": {
+      "elapsed_ms": 669.2547999991802,
+      "bytes": 11196375,
+      "http_calls": 1,
+      "rows": 50030
+    },
+    "first": {
+      "elapsed_ms": 12.149499998486135,
+      "bytes": 22207,
+      "http_calls": 1,
+      "rows": 100
+    },
+    "deep": {
+      "elapsed_ms": 60.007299995049834,
+      "bytes": 22472,
+      "http_calls": 1,
+      "rows": 100
+    }
+  },
+  "100000": {
+    "legacy": {
+      "elapsed_ms": 1119.7850000025937,
+      "bytes": 22296377,
+      "http_calls": 1,
+      "rows": 100030
+    },
+    "first": {
+      "elapsed_ms": 24.205599998822436,
+      "bytes": 22109,
+      "http_calls": 1,
+      "rows": 100
+    },
+    "deep": {
+      "elapsed_ms": 111.38840000057826,
+      "bytes": 22374,
+      "http_calls": 1,
+      "rows": 100
+    }
+  }
+}

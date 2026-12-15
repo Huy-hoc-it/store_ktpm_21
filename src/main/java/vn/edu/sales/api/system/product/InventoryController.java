@@ -22,6 +22,13 @@ public class InventoryController {
         return service.byProduct(productId);
     }
 
+    @GetMapping("/page")
+    public InventoryService.MovementPage movementPage(@PathVariable Long productId,
+                                                      @RequestParam(defaultValue = "0") int page,
+                                                      @RequestParam(defaultValue = "20") int size) {
+        return service.pageByProduct(productId, page, size);
+    }
+
     @PostMapping("/adjustments")
     @ResponseStatus(HttpStatus.CREATED)
     public InventoryStore.Movement adjust(Authentication authentication, @PathVariable Long productId,

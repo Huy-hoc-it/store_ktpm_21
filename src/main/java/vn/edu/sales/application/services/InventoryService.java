@@ -1,5 +1,6 @@
 package vn.edu.sales.application.service;
 
+import vn.edu.sales.application.exception.InventoryReceiptException;
 import vn.edu.sales.application.port.out.InventoryStore;
 import vn.edu.sales.application.port.out.ProductRepository;
 import vn.edu.sales.application.port.out.TransactionRunner;
@@ -31,6 +32,21 @@ public class InventoryService {
         return movements.byProduct(productId);
     }
 
+    public MovementPage pageByProduct(Long productId, int page, int size) {
+        if (page < 0 || size < 1 || size > 100)
+            throw new IllegalArgumentException("page phải >= 0 và size trong khoảng 1-100");
+        return transactions.execute(() -> {
+            product(productId);
+            var result = movements.pageByProduct(productId, (long) page * size, size);
+            long total = result.totalElements();
+            long pages = Math.ceilDiv(total, size);
+            return new MovementPage(result.items(), page, size, total, pages);
+        });
+    }
+
+    public record MovementPage(List<InventoryStore.Movement> items, int page, int size,
+                               long totalElements, long totalPages) {}
+
     public InventoryStore.Movement adjust(String actorEmail, Long productId, int change, String note) {
         return transactions.execute(() -> {
             if (change == 0) throw new IllegalArgumentException("Biến động kho phải khác 0");
@@ -45,8 +61,8 @@ public class InventoryService {
             String reference = "ADJ-" + UUID.randomUUID().toString().substring(0, 18).toUpperCase(Locale.ROOT);
             movements.record(productId, null, change > 0 ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
                     change, before.stockQuantity(), (int) after, reference, note, actorId);
-            return movements.byProduct(productId).stream()
-                    .filter(movement -> reference.equals(movement.referenceCode())).findFirst().orElseThrow();
+            return movements.findByReference(productId, reference)
+                    .orElseThrow(InventoryReceiptException::new);
         });
     }
 

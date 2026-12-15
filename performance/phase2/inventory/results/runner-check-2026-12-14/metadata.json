@@ -1,0 +1,28 @@
+{
+  "run_id": "storeb4follow1214-results",
+  "environment": "Docker Desktop - runner verification",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 12,
+  "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "python": "3.14.5",
+  "mysql": "8.4.13",
+  "version": "B4",
+  "sha": "d3c80080606072834f6a9287e5b464e57d62a543",
+  "runner_sha": "d3c80080606072834f6a9287e5b464e57d62a543",
+  "timestamp_utc": "2026-12-14T16:49:20.981419+00:00",
+  "sizes": [
+    1000,
+    10000,
+    50000,
+    100000
+  ],
+  "requests": 100,
+  "repeats": 1,
+  "repeat_offset": 0,
+  "sequential_clients": 1,
+  "contention_clients": 8,
+  "fixture": "stock 10 with alternating +1/-1 movements",
+  "warmup_seconds": 30,
+  "http_timeout_seconds": 6,
+  "base_url": "http://127.0.0.1:58091"
+}

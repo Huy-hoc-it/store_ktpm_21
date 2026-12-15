@@ -104,7 +104,7 @@ Truyền các biến sau cho JAR hoặc Compose. Đây là mặc định của n
 | PATCH | `/api/products/{id}/stock` | ADMIN | Cập nhật nhanh số lượng tồn kho của sản phẩm |
 | DELETE | `/api/products/{id}` | ADMIN | Xoá 1 sản phẩm |
 
-### 6.2. Giả hàng, đơn hàng và kho
+### 6.2. Giỏ hàng, đơn hàng và kho
 | Method | Đường dẫn | Quyền | Mục đích |
 | :--- | :--- | :--- | :--- |
 | GET | `/api/cart` | CUSTOMER | Lấy danh sách các sản phẩm và số lượng hiện có trong giỏ hàng của user đăng nhập |
@@ -124,6 +124,16 @@ Truyền các biến sau cho JAR hoặc Compose. Đây là mặc định của n
 | GET | `/api/admin/products/{productId}/inventory` | ADMIN | Xem lịch sử biến động / xuất nhập tồn kho của 1 sản phẩm cụ thể |
 | GET | `/api/admin/products/{productId}/inventory/page?page=0&size=20` | ADMIN | Xem lịch sử kho theo trang, tối đa 100 phiếu mỗi trang |
 | POST | `/api/admin/products/{productId}/inventory/adjustments` | ADMIN | Tạo phiếu điều chỉnh số lượng tồn kho ( tăng / giảm số lượng và ghi chú lý do ) |
+
+Khi bật giới hạn, `POST /api/orders` và `POST /api/cart/checkout` dùng chung hạn mức và suất ghi.
+Cả hai có thể trả `ApiError` trước khi bắt đầu giao dịch, nên yêu cầu bị từ chối chưa tạo đơn, trừ kho hay xóa giỏ.
+
+| Phản hồi | Điều kiện | `Retry-After` |
+| --- | --- | --- |
+| `429 ORDER_RATE_EXCEEDED` | Bật `ORDER_THROTTLE_ENABLED` và hết lượt đặt đơn | Số giây đến lượt kế tiếp, làm tròn lên, tối thiểu 1 |
+| `503 ORDER_CAPACITY_EXCEEDED` | Bật `ORDER_BULKHEAD_ENABLED` và hết suất ghi | 1 giây |
+
+Hai giới hạn mặc định đều tắt. Nếu POST bị timeout, hãy kiểm tra lịch sử đơn trước khi gửi lại để tránh tạo đơn trùng.
 
 ## 7. Cài đặt và chạy
 

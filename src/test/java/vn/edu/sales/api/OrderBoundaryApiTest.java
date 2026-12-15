@@ -1,5 +1,6 @@
 package vn.edu.sales.api;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import vn.edu.sales.domain.model.Role;
@@ -12,6 +13,30 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class OrderBoundaryApiTest extends MemberAApiTestSupport {
+    @Test
+    void openApiDescribesAdmissionErrorsOnBothOrderWrites() throws Exception {
+        var result = mvc.perform(get("/v3/api-docs")).andExpect(status().isOk()).andReturn();
+        JsonNode paths = payload(result).path("paths");
+        for (String path : new String[]{"/api/orders", "/api/cart/checkout"}) {
+            JsonNode responses = paths.path(path).path("post").path("responses");
+            assertThat(responses.at("/201/content/application~1json/schema/$ref").asText())
+                    .isEqualTo("#/components/schemas/OrderResponse");
+            assertAdmissionError(responses.path("429"), "ORDER_RATE_EXCEEDED");
+            assertAdmissionError(responses.path("503"), "ORDER_CAPACITY_EXCEEDED");
+            assertThat(responses.at("/503/headers/Retry-After/schema/maximum").asInt()).isEqualTo(1);
+        }
+    }
+
+    private void assertAdmissionError(JsonNode response, String code) {
+        assertThat(response.path("description").asText()).contains(code);
+        assertThat(response.at("/content/application~1json/schema/$ref").asText())
+                .isEqualTo("#/components/schemas/ApiError");
+        JsonNode retry = response.at("/headers/Retry-After");
+        assertThat(retry.path("required").asBoolean()).isTrue();
+        assertThat(retry.at("/schema/type").asText()).isEqualTo("integer");
+        assertThat(retry.at("/schema/minimum").asInt()).isEqualTo(1);
+    }
+
     private String admin() throws Exception {
         createUser("boundary-admin@example.test", Role.ADMIN);
         return login("boundary-admin@example.test", ORIGINAL);

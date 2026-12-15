@@ -43,6 +43,7 @@ public class CartController {
 
     @PostMapping("/checkout")
     @ResponseStatus(HttpStatus.CREATED)
+    @OrderWriteResponses
     public OrderController.OrderResponse checkout(Authentication authentication,
                                                   @Valid @RequestBody CheckoutRequest request) {
         return OrderController.OrderResponse.from(service.checkout(authentication.getName(),

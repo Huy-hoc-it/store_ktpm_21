@@ -1,0 +1,9 @@
+kind,route,outcome,count,p50_ms,p95_ms,p99_ms
+probe,/api/products/{id},200,26,15.674,20.355,22.628
+probe,/api/products/{id},all,26,15.674,20.355,22.628
+recovery,/api/products/{id},200,3,21.246,21.432,21.432
+recovery,/api/products/{id},all,3,21.246,21.432,21.432
+write,/api/orders,201,254,32.438,63.936,100.842
+write,/api/orders,ORDER_CAPACITY_EXCEEDED,5,16.192,17.073,17.073
+write,/api/orders,ORDER_RATE_EXCEEDED,6356,13.788,22.17,28.199
+write,/api/orders,all,6615,14.006,26.181,38.359

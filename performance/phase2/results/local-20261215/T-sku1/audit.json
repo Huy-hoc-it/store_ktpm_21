@@ -1,0 +1,27 @@
+{
+  "audit_valid": true,
+  "orders_committed": 257,
+  "sales": 257,
+  "stock_initial_each": 1000000,
+  "stock_final_by_product": {
+    "9": 999743
+  },
+  "stock_chain_errors": [],
+  "order_sale_errors": [],
+  "orphan_movement_ids": [],
+  "http_order_ids_missing_from_mysql": [],
+  "mysql_order_ids_without_http_201": [],
+  "unknown_post_outcomes": 0,
+  "post_outcomes": {
+    "201": 257,
+    "ORDER_RATE_EXCEEDED": 5134
+  },
+  "get_probes": 26,
+  "get_valid": 26,
+  "missed_probe_intervals": 0,
+  "get_recovery_seconds": 0.594,
+  "recovery_post_status": 201,
+  "recovery_post_code": "",
+  "unexpected_post_outcomes": [],
+  "commit_per_second": 51.063522027949034
+}

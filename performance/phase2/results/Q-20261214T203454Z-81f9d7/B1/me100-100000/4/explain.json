@@ -1,0 +1,17 @@
+{
+  "before": [
+    "1\tPRIMARY\t<derived2>\tNULL\tALL\tNULL\tNULL\tNULL\tNULL\t100\t100.00\tUsing temporary; Using filesort",
+    "1\tPRIMARY\to\tNULL\teq_ref\tPRIMARY,idx_orders_user_created_at\tPRIMARY\t8\tselected.id\t1\t50.00\tUsing where",
+    "1\tPRIMARY\ti\tNULL\tref\tuk_order_items_order_product\tuk_order_items_order_product\t8\tselected.id\t2\t100.00\tNULL",
+    "2\tDERIVED\torders\tNULL\tref\tidx_orders_user_created_at\tidx_orders_user_created_at\t8\tconst\t49749\t100.00\tBackward index scan; Using index"
+  ],
+  "after": [
+    "1\tPRIMARY\t<derived2>\tNULL\tALL\tNULL\tNULL\tNULL\tNULL\t100\t100.00\tUsing temporary; Using filesort",
+    "1\tPRIMARY\to\tNULL\teq_ref\tPRIMARY,idx_orders_user_created_at\tPRIMARY\t8\tselected.id\t1\t50.00\tUsing where",
+    "1\tPRIMARY\ti\tNULL\tref\tuk_order_items_order_product\tuk_order_items_order_product\t8\tselected.id\t2\t100.00\tNULL",
+    "2\tDERIVED\torders\tNULL\tref\tidx_orders_user_created_at\tidx_orders_user_created_at\t8\tconst\t49749\t100.00\tBackward index scan; Using index"
+  ],
+  "actual": [
+    "-> Sort: o.created_at DESC, o.id DESC, i.id  (actual time=2.86..2.91 rows=300 loops=1)\\n    -> Stream results  (cost=5189 rows=150) (actual time=0.431..2.6 rows=300 loops=1)\\n        -> Nested loop left join  (cost=5189 rows=150) (actual time=0.409..1.99 rows=300 loops=1)\\n            -> Nested loop inner join  (cost=5136 rows=50) (actual time=0.386..0.745 rows=100 loops=1)\\n                -> Table scan on selected  (cost=5097..5101 rows=100) (actual time=0.367..0.382 rows=100 loops=1)\\n                    -> Materialize  (cost=5097..5097 rows=100) (actual time=0.365..0.365 rows=100 loops=1)\\n                        -> Limit: 100 row(s)  (cost=5087 rows=100) (actual time=0.0722..0.147 rows=100 loops=1)\\n                            -> Covering index lookup on orders using idx_orders_user_created_at (user_id=2) (reverse)  (cost=5087 rows=49749) (actual time=0.0681..0.135 rows=100 loops=1)\\n                -> Filter: (o.user_id = 2)  (cost=0.251 rows=0.5) (actual time=0.0033..0.0034 rows=1 loops=100)\\n                    -> Single-row index lookup on o using PRIMARY (id=selected.id)  (cost=0.251 rows=1) (actual time=0.0031..0.00313 rows=1 loops=100)\\n            -> Index lookup on i using uk_order_items_order_product (order_id=selected.id)  (cost=0.756 rows=3) (actual time=0.0102..0.012 rows=3 loops=100)\\n"
+  ]
+}

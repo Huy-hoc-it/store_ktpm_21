@@ -1,0 +1,8 @@
+t_ms_from_sampler_start,mysql_active,mysql_sleeping,mysql_row_lock_waits
+0.001,3,7,0
+817.431,6,4,0
+1633.706,4,6,0
+2573.506,2,8,0
+3482.39,4,6,0
+4285.185,9,1,0
+5152.089,0,10,0

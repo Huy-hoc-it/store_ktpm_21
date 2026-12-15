@@ -122,6 +122,7 @@ Truyền các biến sau cho JAR hoặc Compose. Đây là mặc định của n
 | GET | `/api/admin/orders/{id}` | ADMIN | Xem chi tiết thông tin bất kì đơn hàng nào theo ID |
 | PATCH | `/api/admin/orders/{id}/status` | ADMIN | Cập nhật tiến trình trạng thái đơn hàng (CONFIRMED, SHIPPING, DELIVERED, CANCELED) |
 | GET | `/api/admin/products/{productId}/inventory` | ADMIN | Xem lịch sử biến động / xuất nhập tồn kho của 1 sản phẩm cụ thể |
+| GET | `/api/admin/products/{productId}/inventory/page?page=0&size=20` | ADMIN | Xem lịch sử kho theo trang, tối đa 100 phiếu mỗi trang |
 | POST | `/api/admin/products/{productId}/inventory/adjustments` | ADMIN | Tạo phiếu điều chỉnh số lượng tồn kho ( tăng / giảm số lượng và ghi chú lý do ) |
 
 ## 7. Cài đặt và chạy
@@ -189,9 +190,9 @@ cổng `3306`; mật khẩu database cũng không phải mật khẩu đăng nh�
 ## 8. Dùng thử tính năng và xem đặc tả API
 
 - File chuẩn OpenAPI: [docs/openapi.json](docs/openapi.json), có request/response,
-  tham số, validation, JWT, quyền và lỗi cho 29 thao tác API trên nhánh B2.
+  tham số, validation, JWT, quyền và lỗi cho đủ 30 thao tác API.
 - Preview không gửi request: [docs/api-preview.html](docs/api-preview.html).
-  Mở file HTML rồi chọn `openapi.json.
+  Mở file HTML rồi chọn `openapi.json`.
   Hoặc mở [Swagger Editor](https://editor.swagger.io/) và import/dán JSON.
 - Swagger của ứng dụng dùng để gọi API thật. JSON sinh từ app đang chạy:
   [H2](http://localhost:18080/v3/api-docs) / [Docker](http://localhost:18081/v3/api-docs).

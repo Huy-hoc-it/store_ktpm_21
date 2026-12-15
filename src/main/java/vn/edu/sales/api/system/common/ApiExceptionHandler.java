@@ -18,6 +18,7 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import vn.edu.sales.application.exception.InventoryReceiptException;
 import vn.edu.sales.domain.exception.BusinessConflictException;
 import vn.edu.sales.application.service.CatalogUnavailableException;
 import vn.edu.sales.domain.exception.InvalidCredentialsException;
@@ -57,7 +58,7 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler({DataAccessException.class, CannotCreateTransactionException.class,
-            TransactionSystemException.class})
+            TransactionSystemException.class, InventoryReceiptException.class})
     ResponseEntity<ApiError> handleDatabaseFailure(Exception exception, HttpServletRequest request) {
         log.error("Database operation failed at {}", request.getRequestURI(), exception);
         return error(HttpStatus.INTERNAL_SERVER_ERROR, "DATABASE_ERROR",

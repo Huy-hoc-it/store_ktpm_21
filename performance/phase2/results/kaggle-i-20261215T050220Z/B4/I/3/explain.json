@@ -1,0 +1,96 @@
+{
+  "history": {
+    "query_block": {
+      "select_id": 1,
+      "cost_info": {
+        "query_cost": "8328.95"
+      },
+      "ordering_operation": {
+        "using_filesort": false,
+        "table": {
+          "table_name": "inventory_movements",
+          "access_type": "ref",
+          "possible_keys": [
+            "idx_inventory_product_time"
+          ],
+          "key": "idx_inventory_product_time",
+          "used_key_parts": [
+            "product_id"
+          ],
+          "key_length": "8",
+          "ref": [
+            "const"
+          ],
+          "rows_examined_per_scan": 76802,
+          "rows_produced_per_join": 76802,
+          "filtered": "100.00",
+          "cost_info": {
+            "read_cost": "648.75",
+            "eval_cost": "7680.20",
+            "prefix_cost": "8328.95",
+            "data_read_per_join": "174M"
+          },
+          "used_columns": [
+            "id",
+            "product_id",
+            "order_id",
+            "movement_type",
+            "quantity_change",
+            "stock_before",
+            "stock_after",
+            "reference_code",
+            "note",
+            "created_by_user_id",
+            "created_at"
+          ]
+        }
+      }
+    }
+  },
+  "reference": {
+    "query_block": {
+      "select_id": 1,
+      "cost_info": {
+        "query_cost": "1.00"
+      },
+      "table": {
+        "table_name": "inventory_movements",
+        "access_type": "const",
+        "possible_keys": [
+          "reference_code",
+          "idx_inventory_product_time"
+        ],
+        "key": "reference_code",
+        "used_key_parts": [
+          "reference_code"
+        ],
+        "key_length": "323",
+        "ref": [
+          "const"
+        ],
+        "rows_examined_per_scan": 1,
+        "rows_produced_per_join": 1,
+        "filtered": "100.00",
+        "cost_info": {
+          "read_cost": "0.00",
+          "eval_cost": "0.10",
+          "prefix_cost": "0.00",
+          "data_read_per_join": "2K"
+        },
+        "used_columns": [
+          "id",
+          "product_id",
+          "order_id",
+          "movement_type",
+          "quantity_change",
+          "stock_before",
+          "stock_after",
+          "reference_code",
+          "note",
+          "created_by_user_id",
+          "created_at"
+        ]
+      }
+    }
+  }
+}

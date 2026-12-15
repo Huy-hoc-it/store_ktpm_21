@@ -2,7 +2,7 @@
 
 [Phân công](../../PHA2_SPEC.md) · [Quy trình đo](05-evaluation.md) · [Dàn ý bảo vệ](06-defense.md) · [B1 và biểu đồ](../../performance/phase2/order-query/HANDOFF.md) · [Ba phút mở đầu](../../performance/phase2/order-query/DEFENSE.md)
 
-**Kết luận theo môi trường.** B1 đạt mục tiêu p95 trang admin trên Kaggle. B2 đạt các ngưỡng phát hiện, giảm truy cập adapter và phục hồi, nhưng phục hồi chậm hơn A. B3 và B4 mới có kết quả cục bộ. Chưa có SHA C do nhóm chốt. Các bản ghép tạm dưới đây chỉ dùng kiểm thử chức năng.
+**Kết luận theo môi trường.** B1 đạt mục tiêu p95 trang admin trên Kaggle. B2 đạt các ngưỡng phát hiện, giảm truy cập adapter và phục hồi, nhưng phục hồi chậm hơn A. B3 mới có kết quả cục bộ. [B4][i] giảm 94,19% p95 khi có 100.000 phiếu trên Kaggle, nhưng tăng 5,29% ở 1.000 phiếu. Chưa có SHA C do nhóm chốt. Các bản ghép tạm dưới đây chỉ dùng kiểm thử chức năng.
 
 ## A, từng nhánh B và bản tích hợp C
 
@@ -21,8 +21,9 @@
 | L · 429 / 503 hết suất / 503 do DB | 0 / 0 / 0 | 6.356 / 5 / 0 | Chưa đo | Tách từ chối chủ động và lỗi DB |
 | L · đơn commit/giây | 147,0 | 50,7 | Chưa đo | TB giảm thông lượng, chưa chọn làm mặc định |
 | L · phục hồi GET, giây | 0,523 | 0,611 | Chưa đo | Dưới 5 giây trong thử nghiệm này |
-| [I · số dòng trả về để tìm phiếu mới][i] · Docker, 100.000 phiếu đầu | 100.015,5 | B4 · 1 | Chưa đo | Đạt một dòng trên Docker. A là trung bình khi lịch sử tăng dần |
-| I · p95 POST điều chỉnh kho, ms | 604,51 | B4 · 19,35 | Chưa đo | Giảm 96,8% cục bộ, chưa xác nhận trên Kaggle |
+| [I · dòng tìm phiếu mới/POST][ip] · Kaggle, 100.000 phiếu đầu | 100.050,5 | B4 · 1 | Chưa đo | Đạt một dòng mỗi lần tra cứu |
+| [I · p95 POST điều chỉnh, ms][ip] · Kaggle, 100.000 phiếu đầu | 634,32 | B4 · 36,87 | Chưa đo | Giảm 94,19%, mục tiêu ≥ 30% |
+| I · p95 POST điều chỉnh, ms · Kaggle, 1.000 phiếu đầu | 41,14 | B4 · 43,31 | Chưa đo | Tăng 5,29%, khoảng dao động ba lượt chồng lấn |
 | [X-01 · đơn sai chủ, thiếu dòng, lệch SALE hoặc tồn][reg] | Chưa chạy đủ X-01 | B1 · 0 | Chưa chốt | Thử ghép cục bộ cũng không thấy sai lệch |
 
 ## Dữ liệu và quyết định
@@ -51,7 +52,9 @@ Giữ việc tách readiness khỏi liveness. Mạch mở giảm số lần gọ
 
 ### I · Người 4, lịch sử kho
 
-[Báo cáo Docker][i] dùng JAR B4 `cd6ad26` và bộ đo `bfffabc`. Ở mức 100.000 phiếu, từng lượt 30 POST. p95 [A][ia] là 866,68 / 419,73 / 604,51 ms. [B4][ib] là 38,01 / 19,35 / 17,37 ms. Giữ tra cứu phiếu theo mã duy nhất. Ở 1.000 phiếu, p95 tăng từ 31,69 lên 83,50 ms. Đợt chạy riêng 100 POST/lượt của B4 kiểm tra bộ đo, không thay thế cặp A/B4 trên Kaggle.
+[Notebook B4](../../performance/phase2/inventory/Kaggle-B4.ipynb) chạy ba cặp A/B4 trên cùng phiên Kaggle CPU ngày 15/12/2026. Bản B4 và bộ đo cùng dùng [`f8cb70d`][b4]. Ở 100.000 phiếu, mỗi lượt 100 POST. P95 của A là 647,53 / 613,26 / 634,32 ms. B4 đạt 36,54 / 36,87 / 38,82 ms. [Bảng từng lượt](../../performance/phase2/results/kaggle-i-20261215T050220Z/per-round.csv) và [biểu đồ](../../performance/phase2/results/kaggle-i-20261215T050220Z/p95.png) cho thấy lợi ích rõ nhất khi lịch sử lớn.
+
+Giữ cách tìm theo mã phiếu duy nhất ngay trong giao dịch. A tải toàn bộ lịch sử rồi lọc trong Java. B4 trả đúng một dòng và giữ nguyên hợp đồng HTTP. Toàn bộ 2.400 POST tuần tự và [96 POST từ tám client](../../performance/phase2/results/kaggle-i-20261215T050220Z/stock-audit.csv) trả 201 và khớp số liệu MySQL. [Báo cáo B4][i] tách kết quả Kaggle khỏi các lượt Docker ban đầu ([A][ia], [B4][ib], mỗi lượt 30 POST).
 
 ## Kiểm tra chéo B4
 
@@ -60,12 +63,12 @@ Mốc rà mã [`f8cb70d`][b4] so với `0979671`. Phạm vi [I3, I-06 và I5](04
 **Standards**
 
 - [InventoryService][is] bao kiểm tra sản phẩm và lấy trang trong một giao dịch. [JdbcInventoryStore][ij] dùng `product_id` cho cả đếm và lấy trang, sắp theo `created_at, id`. Nhật ký xác nhận thứ tự bắt đầu giao dịch → COUNT → lấy trang → COMMIT trên cùng kết nối. Nên dùng chung phần sắp xếp giữa hai API để tránh lệch về sau.
-- [Bộ đo GET của B4][bench] dùng timeout 45 giây, trong khi cấu hình chung ghi 6 giây. Cần ghi đúng timeout GET thực tế. Từng GET chưa có dòng tương ứng trong `requests.csv` và `summary.csv`. Nên lưu cả trạng thái và thời gian của từng trang, kể cả khi lỗi theo [quy ước mục 6](05-evaluation.md).
+- [Bộ đo GET của B4][bench] dùng timeout 45 giây, trong khi cấu hình chung ghi 6 giây. Báo cáo B4 đã tách hai mức timeout. Từng GET chưa có dòng tương ứng trong `requests.csv` và `summary.csv`. Nên lưu cả trạng thái và thời gian của từng trang, kể cả khi lỗi theo [quy ước mục 6](05-evaluation.md).
 
 **Spec**
 
 - Khi 25 phiếu trùng giờ, bốn trang trả 10/10/5/0, có đủ 25 ID duy nhất. Khi đưa các ID chẵn về thời điểm sớm hơn, thứ tự vẫn đúng theo thời gian rồi ID. Cả hai lần ghép trang đều bằng toàn bộ mảng API cũ. Ca mới bổ sung cho [test trùng giờ của B4][it].
-- Đồng hồ của [GET cũ][bench] dừng trước giải mã JSON. Thời gian ghép trang lại gồm giải mã, nối mảng và so khớp. Cần đo đến cùng điểm ở hai bên trước khi dùng con số 46,98 và 170,67 ms để kết luận. Phần nghiệm thu Kaggle vẫn thiếu cặp chính.
+- Đồng hồ của [GET cũ][bench] dừng trước giải mã JSON. Thời gian ghép trang lại gồm giải mã, nối mảng và so khớp. Cần đo đến cùng điểm ở hai bên trước khi dùng con số 46,98 và 170,67 ms để kết luận. Ba cặp Kaggle đã xác nhận mục tiêu POST. Chi phí tải đủ qua nhiều trang vẫn cần đo với cùng cách tính thời gian.
 
 Tóm tắt rà soát gồm hai vấn đề ghi số liệu và một gợi ý bảo trì theo quy ước, hai hạn chế phương pháp và bằng chứng theo đặc tả. Không phát hiện lỗi phân trang trong các ca đã thử.
 
@@ -111,7 +114,8 @@ Các liên kết bên dưới ghim dữ liệu vào commit của từng nhóm đ
 [l]: https://github.com/Huy-hoc-it/store_ktpm_21/blob/6ddb7fc53f35e015deb919a3117fc4e428f9f778/performance/phase2/results/local-20261215/REPORT.md
 [la]: https://github.com/Huy-hoc-it/store_ktpm_21/blob/6ddb7fc53f35e015deb919a3117fc4e428f9f778/performance/phase2/results/local-20261215/A-sku1/summary.csv
 [lt]: https://github.com/Huy-hoc-it/store_ktpm_21/blob/6ddb7fc53f35e015deb919a3117fc4e428f9f778/performance/phase2/results/local-20261215/TB-sku1/summary.csv
-[i]: https://github.com/Huy-hoc-it/store_ktpm_21/blob/f8cb70de552541b07046f146c610cb67650e4187/performance/phase2/inventory/RESULTS.md
+[i]: ../../performance/phase2/inventory/RESULTS.md
+[ip]: ../../performance/phase2/results/kaggle-i-20261215T050220Z/paired.csv
 [ia]: https://github.com/Huy-hoc-it/store_ktpm_21/blob/f8cb70de552541b07046f146c610cb67650e4187/performance/phase2/inventory/results/local-2026-12-14/A/adjustments.json
 [ib]: https://github.com/Huy-hoc-it/store_ktpm_21/blob/f8cb70de552541b07046f146c610cb67650e4187/performance/phase2/inventory/results/local-2026-12-14/B4/adjustments.json
 [b4]: https://github.com/Huy-hoc-it/store_ktpm_21/tree/f8cb70de552541b07046f146c610cb67650e4187

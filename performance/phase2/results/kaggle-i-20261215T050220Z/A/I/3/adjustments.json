@@ -1,0 +1,1774 @@
+[
+  {
+    "history_size": 1000,
+    "repeat": 3,
+    "samples": 100,
+    "successes": 100,
+    "outcomes": {
+      "201": 100
+    },
+    "p50_ms": 32.11668199992346,
+    "p50_success_ms": 32.11668199992346,
+    "p95_ms": 45.78166600003897,
+    "p95_success_ms": 45.78166600003897,
+    "p99_ms": 57.220392000090214,
+    "p99_success_ms": 57.220392000090214,
+    "mysql_rows_sent": 105050,
+    "mysql_rows_examined": 105050,
+    "mysql_transactions": 100,
+    "mysql_transaction_total_ms": 2681.493529,
+    "mysql_transaction_mean_ms": 26.814935289999998,
+    "rss_before_kib": 559096,
+    "rss_after_kib": 559472,
+    "rss_before_epoch_ms": 1797311517090.7756,
+    "rss_after_epoch_ms": 1797311520478.746,
+    "elapsed_seconds": 3.3625468729999284,
+    "valid_for_comparison": true,
+    "committed_per_second": 29.739362387172925,
+    "audit_valid": true,
+    "errors": [],
+    "initial": {
+      "stock_quantity": 11,
+      "n": 1000,
+      "last_id": 1866
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 1100,
+      "last_id": 1990
+    },
+    "committed_sales": 0,
+    "committed_adjustments": 100,
+    "reconciled": [
+      {
+        "request_id": "b4-4-0",
+        "entity_id": 1891
+      },
+      {
+        "request_id": "b4-4-1",
+        "entity_id": 1892
+      },
+      {
+        "request_id": "b4-4-2",
+        "entity_id": 1893
+      },
+      {
+        "request_id": "b4-4-3",
+        "entity_id": 1894
+      },
+      {
+        "request_id": "b4-4-4",
+        "entity_id": 1895
+      },
+      {
+        "request_id": "b4-4-5",
+        "entity_id": 1896
+      },
+      {
+        "request_id": "b4-4-6",
+        "entity_id": 1897
+      },
+      {
+        "request_id": "b4-4-7",
+        "entity_id": 1898
+      },
+      {
+        "request_id": "b4-4-8",
+        "entity_id": 1899
+      },
+      {
+        "request_id": "b4-4-9",
+        "entity_id": 1900
+      },
+      {
+        "request_id": "b4-4-10",
+        "entity_id": 1901
+      },
+      {
+        "request_id": "b4-4-11",
+        "entity_id": 1902
+      },
+      {
+        "request_id": "b4-4-12",
+        "entity_id": 1903
+      },
+      {
+        "request_id": "b4-4-13",
+        "entity_id": 1904
+      },
+      {
+        "request_id": "b4-4-14",
+        "entity_id": 1905
+      },
+      {
+        "request_id": "b4-4-15",
+        "entity_id": 1906
+      },
+      {
+        "request_id": "b4-4-16",
+        "entity_id": 1907
+      },
+      {
+        "request_id": "b4-4-17",
+        "entity_id": 1908
+      },
+      {
+        "request_id": "b4-4-18",
+        "entity_id": 1909
+      },
+      {
+        "request_id": "b4-4-19",
+        "entity_id": 1910
+      },
+      {
+        "request_id": "b4-4-20",
+        "entity_id": 1911
+      },
+      {
+        "request_id": "b4-4-21",
+        "entity_id": 1912
+      },
+      {
+        "request_id": "b4-4-22",
+        "entity_id": 1913
+      },
+      {
+        "request_id": "b4-4-23",
+        "entity_id": 1914
+      },
+      {
+        "request_id": "b4-4-24",
+        "entity_id": 1915
+      },
+      {
+        "request_id": "b4-4-25",
+        "entity_id": 1916
+      },
+      {
+        "request_id": "b4-4-26",
+        "entity_id": 1917
+      },
+      {
+        "request_id": "b4-4-27",
+        "entity_id": 1918
+      },
+      {
+        "request_id": "b4-4-28",
+        "entity_id": 1919
+      },
+      {
+        "request_id": "b4-4-29",
+        "entity_id": 1920
+      },
+      {
+        "request_id": "b4-4-30",
+        "entity_id": 1921
+      },
+      {
+        "request_id": "b4-4-31",
+        "entity_id": 1922
+      },
+      {
+        "request_id": "b4-4-32",
+        "entity_id": 1923
+      },
+      {
+        "request_id": "b4-4-33",
+        "entity_id": 1924
+      },
+      {
+        "request_id": "b4-4-34",
+        "entity_id": 1925
+      },
+      {
+        "request_id": "b4-4-35",
+        "entity_id": 1926
+      },
+      {
+        "request_id": "b4-4-36",
+        "entity_id": 1927
+      },
+      {
+        "request_id": "b4-4-37",
+        "entity_id": 1928
+      },
+      {
+        "request_id": "b4-4-38",
+        "entity_id": 1929
+      },
+      {
+        "request_id": "b4-4-39",
+        "entity_id": 1930
+      },
+      {
+        "request_id": "b4-4-40",
+        "entity_id": 1931
+      },
+      {
+        "request_id": "b4-4-41",
+        "entity_id": 1932
+      },
+      {
+        "request_id": "b4-4-42",
+        "entity_id": 1933
+      },
+      {
+        "request_id": "b4-4-43",
+        "entity_id": 1934
+      },
+      {
+        "request_id": "b4-4-44",
+        "entity_id": 1935
+      },
+      {
+        "request_id": "b4-4-45",
+        "entity_id": 1936
+      },
+      {
+        "request_id": "b4-4-46",
+        "entity_id": 1937
+      },
+      {
+        "request_id": "b4-4-47",
+        "entity_id": 1938
+      },
+      {
+        "request_id": "b4-4-48",
+        "entity_id": 1939
+      },
+      {
+        "request_id": "b4-4-49",
+        "entity_id": 1940
+      },
+      {
+        "request_id": "b4-4-50",
+        "entity_id": 1941
+      },
+      {
+        "request_id": "b4-4-51",
+        "entity_id": 1942
+      },
+      {
+        "request_id": "b4-4-52",
+        "entity_id": 1943
+      },
+      {
+        "request_id": "b4-4-53",
+        "entity_id": 1944
+      },
+      {
+        "request_id": "b4-4-54",
+        "entity_id": 1945
+      },
+      {
+        "request_id": "b4-4-55",
+        "entity_id": 1946
+      },
+      {
+        "request_id": "b4-4-56",
+        "entity_id": 1947
+      },
+      {
+        "request_id": "b4-4-57",
+        "entity_id": 1948
+      },
+      {
+        "request_id": "b4-4-58",
+        "entity_id": 1949
+      },
+      {
+        "request_id": "b4-4-59",
+        "entity_id": 1950
+      },
+      {
+        "request_id": "b4-4-60",
+        "entity_id": 1951
+      },
+      {
+        "request_id": "b4-4-61",
+        "entity_id": 1952
+      },
+      {
+        "request_id": "b4-4-62",
+        "entity_id": 1953
+      },
+      {
+        "request_id": "b4-4-63",
+        "entity_id": 1954
+      },
+      {
+        "request_id": "b4-4-64",
+        "entity_id": 1955
+      },
+      {
+        "request_id": "b4-4-65",
+        "entity_id": 1956
+      },
+      {
+        "request_id": "b4-4-66",
+        "entity_id": 1957
+      },
+      {
+        "request_id": "b4-4-67",
+        "entity_id": 1958
+      },
+      {
+        "request_id": "b4-4-68",
+        "entity_id": 1959
+      },
+      {
+        "request_id": "b4-4-69",
+        "entity_id": 1960
+      },
+      {
+        "request_id": "b4-4-70",
+        "entity_id": 1961
+      },
+      {
+        "request_id": "b4-4-71",
+        "entity_id": 1962
+      },
+      {
+        "request_id": "b4-4-72",
+        "entity_id": 1963
+      },
+      {
+        "request_id": "b4-4-73",
+        "entity_id": 1964
+      },
+      {
+        "request_id": "b4-4-74",
+        "entity_id": 1965
+      },
+      {
+        "request_id": "b4-4-75",
+        "entity_id": 1966
+      },
+      {
+        "request_id": "b4-4-76",
+        "entity_id": 1967
+      },
+      {
+        "request_id": "b4-4-77",
+        "entity_id": 1968
+      },
+      {
+        "request_id": "b4-4-78",
+        "entity_id": 1969
+      },
+      {
+        "request_id": "b4-4-79",
+        "entity_id": 1970
+      },
+      {
+        "request_id": "b4-4-80",
+        "entity_id": 1971
+      },
+      {
+        "request_id": "b4-4-81",
+        "entity_id": 1972
+      },
+      {
+        "request_id": "b4-4-82",
+        "entity_id": 1973
+      },
+      {
+        "request_id": "b4-4-83",
+        "entity_id": 1974
+      },
+      {
+        "request_id": "b4-4-84",
+        "entity_id": 1975
+      },
+      {
+        "request_id": "b4-4-85",
+        "entity_id": 1976
+      },
+      {
+        "request_id": "b4-4-86",
+        "entity_id": 1977
+      },
+      {
+        "request_id": "b4-4-87",
+        "entity_id": 1978
+      },
+      {
+        "request_id": "b4-4-88",
+        "entity_id": 1979
+      },
+      {
+        "request_id": "b4-4-89",
+        "entity_id": 1980
+      },
+      {
+        "request_id": "b4-4-90",
+        "entity_id": 1981
+      },
+      {
+        "request_id": "b4-4-91",
+        "entity_id": 1982
+      },
+      {
+        "request_id": "b4-4-92",
+        "entity_id": 1983
+      },
+      {
+        "request_id": "b4-4-93",
+        "entity_id": 1984
+      },
+      {
+        "request_id": "b4-4-94",
+        "entity_id": 1985
+      },
+      {
+        "request_id": "b4-4-95",
+        "entity_id": 1986
+      },
+      {
+        "request_id": "b4-4-96",
+        "entity_id": 1987
+      },
+      {
+        "request_id": "b4-4-97",
+        "entity_id": 1988
+      },
+      {
+        "request_id": "b4-4-98",
+        "entity_id": 1989
+      },
+      {
+        "request_id": "b4-4-99",
+        "entity_id": 1990
+      }
+    ]
+  },
+  {
+    "history_size": 10000,
+    "repeat": 3,
+    "samples": 100,
+    "successes": 100,
+    "outcomes": {
+      "201": 100
+    },
+    "p50_ms": 77.12515799994435,
+    "p50_success_ms": 77.12515799994435,
+    "p95_ms": 99.33067199995094,
+    "p95_success_ms": 99.33067199995094,
+    "p99_ms": 109.57391100009772,
+    "p99_success_ms": 109.57391100009772,
+    "mysql_rows_sent": 1005050,
+    "mysql_rows_examined": 1005050,
+    "mysql_transactions": 100,
+    "mysql_transaction_total_ms": 7082.645959,
+    "mysql_transaction_mean_ms": 70.82645959,
+    "rss_before_kib": 559500,
+    "rss_after_kib": 584176,
+    "rss_before_epoch_ms": 1797311521461.4314,
+    "rss_after_epoch_ms": 1797311529307.0828,
+    "elapsed_seconds": 7.834758737999891,
+    "valid_for_comparison": true,
+    "committed_per_second": 12.763634892161166,
+    "audit_valid": true,
+    "errors": [],
+    "initial": {
+      "stock_quantity": 11,
+      "n": 10000,
+      "last_id": 11990
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 10100,
+      "last_id": 18474
+    },
+    "committed_sales": 0,
+    "committed_adjustments": 100,
+    "reconciled": [
+      {
+        "request_id": "b4-5-0",
+        "entity_id": 18375
+      },
+      {
+        "request_id": "b4-5-1",
+        "entity_id": 18376
+      },
+      {
+        "request_id": "b4-5-2",
+        "entity_id": 18377
+      },
+      {
+        "request_id": "b4-5-3",
+        "entity_id": 18378
+      },
+      {
+        "request_id": "b4-5-4",
+        "entity_id": 18379
+      },
+      {
+        "request_id": "b4-5-5",
+        "entity_id": 18380
+      },
+      {
+        "request_id": "b4-5-6",
+        "entity_id": 18381
+      },
+      {
+        "request_id": "b4-5-7",
+        "entity_id": 18382
+      },
+      {
+        "request_id": "b4-5-8",
+        "entity_id": 18383
+      },
+      {
+        "request_id": "b4-5-9",
+        "entity_id": 18384
+      },
+      {
+        "request_id": "b4-5-10",
+        "entity_id": 18385
+      },
+      {
+        "request_id": "b4-5-11",
+        "entity_id": 18386
+      },
+      {
+        "request_id": "b4-5-12",
+        "entity_id": 18387
+      },
+      {
+        "request_id": "b4-5-13",
+        "entity_id": 18388
+      },
+      {
+        "request_id": "b4-5-14",
+        "entity_id": 18389
+      },
+      {
+        "request_id": "b4-5-15",
+        "entity_id": 18390
+      },
+      {
+        "request_id": "b4-5-16",
+        "entity_id": 18391
+      },
+      {
+        "request_id": "b4-5-17",
+        "entity_id": 18392
+      },
+      {
+        "request_id": "b4-5-18",
+        "entity_id": 18393
+      },
+      {
+        "request_id": "b4-5-19",
+        "entity_id": 18394
+      },
+      {
+        "request_id": "b4-5-20",
+        "entity_id": 18395
+      },
+      {
+        "request_id": "b4-5-21",
+        "entity_id": 18396
+      },
+      {
+        "request_id": "b4-5-22",
+        "entity_id": 18397
+      },
+      {
+        "request_id": "b4-5-23",
+        "entity_id": 18398
+      },
+      {
+        "request_id": "b4-5-24",
+        "entity_id": 18399
+      },
+      {
+        "request_id": "b4-5-25",
+        "entity_id": 18400
+      },
+      {
+        "request_id": "b4-5-26",
+        "entity_id": 18401
+      },
+      {
+        "request_id": "b4-5-27",
+        "entity_id": 18402
+      },
+      {
+        "request_id": "b4-5-28",
+        "entity_id": 18403
+      },
+      {
+        "request_id": "b4-5-29",
+        "entity_id": 18404
+      },
+      {
+        "request_id": "b4-5-30",
+        "entity_id": 18405
+      },
+      {
+        "request_id": "b4-5-31",
+        "entity_id": 18406
+      },
+      {
+        "request_id": "b4-5-32",
+        "entity_id": 18407
+      },
+      {
+        "request_id": "b4-5-33",
+        "entity_id": 18408
+      },
+      {
+        "request_id": "b4-5-34",
+        "entity_id": 18409
+      },
+      {
+        "request_id": "b4-5-35",
+        "entity_id": 18410
+      },
+      {
+        "request_id": "b4-5-36",
+        "entity_id": 18411
+      },
+      {
+        "request_id": "b4-5-37",
+        "entity_id": 18412
+      },
+      {
+        "request_id": "b4-5-38",
+        "entity_id": 18413
+      },
+      {
+        "request_id": "b4-5-39",
+        "entity_id": 18414
+      },
+      {
+        "request_id": "b4-5-40",
+        "entity_id": 18415
+      },
+      {
+        "request_id": "b4-5-41",
+        "entity_id": 18416
+      },
+      {
+        "request_id": "b4-5-42",
+        "entity_id": 18417
+      },
+      {
+        "request_id": "b4-5-43",
+        "entity_id": 18418
+      },
+      {
+        "request_id": "b4-5-44",
+        "entity_id": 18419
+      },
+      {
+        "request_id": "b4-5-45",
+        "entity_id": 18420
+      },
+      {
+        "request_id": "b4-5-46",
+        "entity_id": 18421
+      },
+      {
+        "request_id": "b4-5-47",
+        "entity_id": 18422
+      },
+      {
+        "request_id": "b4-5-48",
+        "entity_id": 18423
+      },
+      {
+        "request_id": "b4-5-49",
+        "entity_id": 18424
+      },
+      {
+        "request_id": "b4-5-50",
+        "entity_id": 18425
+      },
+      {
+        "request_id": "b4-5-51",
+        "entity_id": 18426
+      },
+      {
+        "request_id": "b4-5-52",
+        "entity_id": 18427
+      },
+      {
+        "request_id": "b4-5-53",
+        "entity_id": 18428
+      },
+      {
+        "request_id": "b4-5-54",
+        "entity_id": 18429
+      },
+      {
+        "request_id": "b4-5-55",
+        "entity_id": 18430
+      },
+      {
+        "request_id": "b4-5-56",
+        "entity_id": 18431
+      },
+      {
+        "request_id": "b4-5-57",
+        "entity_id": 18432
+      },
+      {
+        "request_id": "b4-5-58",
+        "entity_id": 18433
+      },
+      {
+        "request_id": "b4-5-59",
+        "entity_id": 18434
+      },
+      {
+        "request_id": "b4-5-60",
+        "entity_id": 18435
+      },
+      {
+        "request_id": "b4-5-61",
+        "entity_id": 18436
+      },
+      {
+        "request_id": "b4-5-62",
+        "entity_id": 18437
+      },
+      {
+        "request_id": "b4-5-63",
+        "entity_id": 18438
+      },
+      {
+        "request_id": "b4-5-64",
+        "entity_id": 18439
+      },
+      {
+        "request_id": "b4-5-65",
+        "entity_id": 18440
+      },
+      {
+        "request_id": "b4-5-66",
+        "entity_id": 18441
+      },
+      {
+        "request_id": "b4-5-67",
+        "entity_id": 18442
+      },
+      {
+        "request_id": "b4-5-68",
+        "entity_id": 18443
+      },
+      {
+        "request_id": "b4-5-69",
+        "entity_id": 18444
+      },
+      {
+        "request_id": "b4-5-70",
+        "entity_id": 18445
+      },
+      {
+        "request_id": "b4-5-71",
+        "entity_id": 18446
+      },
+      {
+        "request_id": "b4-5-72",
+        "entity_id": 18447
+      },
+      {
+        "request_id": "b4-5-73",
+        "entity_id": 18448
+      },
+      {
+        "request_id": "b4-5-74",
+        "entity_id": 18449
+      },
+      {
+        "request_id": "b4-5-75",
+        "entity_id": 18450
+      },
+      {
+        "request_id": "b4-5-76",
+        "entity_id": 18451
+      },
+      {
+        "request_id": "b4-5-77",
+        "entity_id": 18452
+      },
+      {
+        "request_id": "b4-5-78",
+        "entity_id": 18453
+      },
+      {
+        "request_id": "b4-5-79",
+        "entity_id": 18454
+      },
+      {
+        "request_id": "b4-5-80",
+        "entity_id": 18455
+      },
+      {
+        "request_id": "b4-5-81",
+        "entity_id": 18456
+      },
+      {
+        "request_id": "b4-5-82",
+        "entity_id": 18457
+      },
+      {
+        "request_id": "b4-5-83",
+        "entity_id": 18458
+      },
+      {
+        "request_id": "b4-5-84",
+        "entity_id": 18459
+      },
+      {
+        "request_id": "b4-5-85",
+        "entity_id": 18460
+      },
+      {
+        "request_id": "b4-5-86",
+        "entity_id": 18461
+      },
+      {
+        "request_id": "b4-5-87",
+        "entity_id": 18462
+      },
+      {
+        "request_id": "b4-5-88",
+        "entity_id": 18463
+      },
+      {
+        "request_id": "b4-5-89",
+        "entity_id": 18464
+      },
+      {
+        "request_id": "b4-5-90",
+        "entity_id": 18465
+      },
+      {
+        "request_id": "b4-5-91",
+        "entity_id": 18466
+      },
+      {
+        "request_id": "b4-5-92",
+        "entity_id": 18467
+      },
+      {
+        "request_id": "b4-5-93",
+        "entity_id": 18468
+      },
+      {
+        "request_id": "b4-5-94",
+        "entity_id": 18469
+      },
+      {
+        "request_id": "b4-5-95",
+        "entity_id": 18470
+      },
+      {
+        "request_id": "b4-5-96",
+        "entity_id": 18471
+      },
+      {
+        "request_id": "b4-5-97",
+        "entity_id": 18472
+      },
+      {
+        "request_id": "b4-5-98",
+        "entity_id": 18473
+      },
+      {
+        "request_id": "b4-5-99",
+        "entity_id": 18474
+      }
+    ]
+  },
+  {
+    "history_size": 50000,
+    "repeat": 3,
+    "samples": 100,
+    "successes": 100,
+    "outcomes": {
+      "201": 100
+    },
+    "p50_ms": 268.2292069998766,
+    "p50_success_ms": 268.2292069998766,
+    "p95_ms": 341.97165299997323,
+    "p95_success_ms": 341.97165299997323,
+    "p99_ms": 390.7258649999221,
+    "p99_success_ms": 390.7258649999221,
+    "mysql_rows_sent": 5005050,
+    "mysql_rows_examined": 5005050,
+    "mysql_transactions": 100,
+    "mysql_transaction_total_ms": 26845.403113,
+    "mysql_transaction_mean_ms": 268.45403113,
+    "rss_before_kib": 566084,
+    "rss_after_kib": 617088,
+    "rss_before_epoch_ms": 1797311531326.0776,
+    "rss_after_epoch_ms": 1797311558999.5166,
+    "elapsed_seconds": 27.661992673999976,
+    "valid_for_comparison": true,
+    "committed_per_second": 3.61506855917838,
+    "audit_valid": true,
+    "errors": [],
+    "initial": {
+      "stock_quantity": 11,
+      "n": 50000,
+      "last_id": 68474
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 50100,
+      "last_id": 84110
+    },
+    "committed_sales": 0,
+    "committed_adjustments": 100,
+    "reconciled": [
+      {
+        "request_id": "b4-6-0",
+        "entity_id": 84011
+      },
+      {
+        "request_id": "b4-6-1",
+        "entity_id": 84012
+      },
+      {
+        "request_id": "b4-6-2",
+        "entity_id": 84013
+      },
+      {
+        "request_id": "b4-6-3",
+        "entity_id": 84014
+      },
+      {
+        "request_id": "b4-6-4",
+        "entity_id": 84015
+      },
+      {
+        "request_id": "b4-6-5",
+        "entity_id": 84016
+      },
+      {
+        "request_id": "b4-6-6",
+        "entity_id": 84017
+      },
+      {
+        "request_id": "b4-6-7",
+        "entity_id": 84018
+      },
+      {
+        "request_id": "b4-6-8",
+        "entity_id": 84019
+      },
+      {
+        "request_id": "b4-6-9",
+        "entity_id": 84020
+      },
+      {
+        "request_id": "b4-6-10",
+        "entity_id": 84021
+      },
+      {
+        "request_id": "b4-6-11",
+        "entity_id": 84022
+      },
+      {
+        "request_id": "b4-6-12",
+        "entity_id": 84023
+      },
+      {
+        "request_id": "b4-6-13",
+        "entity_id": 84024
+      },
+      {
+        "request_id": "b4-6-14",
+        "entity_id": 84025
+      },
+      {
+        "request_id": "b4-6-15",
+        "entity_id": 84026
+      },
+      {
+        "request_id": "b4-6-16",
+        "entity_id": 84027
+      },
+      {
+        "request_id": "b4-6-17",
+        "entity_id": 84028
+      },
+      {
+        "request_id": "b4-6-18",
+        "entity_id": 84029
+      },
+      {
+        "request_id": "b4-6-19",
+        "entity_id": 84030
+      },
+      {
+        "request_id": "b4-6-20",
+        "entity_id": 84031
+      },
+      {
+        "request_id": "b4-6-21",
+        "entity_id": 84032
+      },
+      {
+        "request_id": "b4-6-22",
+        "entity_id": 84033
+      },
+      {
+        "request_id": "b4-6-23",
+        "entity_id": 84034
+      },
+      {
+        "request_id": "b4-6-24",
+        "entity_id": 84035
+      },
+      {
+        "request_id": "b4-6-25",
+        "entity_id": 84036
+      },
+      {
+        "request_id": "b4-6-26",
+        "entity_id": 84037
+      },
+      {
+        "request_id": "b4-6-27",
+        "entity_id": 84038
+      },
+      {
+        "request_id": "b4-6-28",
+        "entity_id": 84039
+      },
+      {
+        "request_id": "b4-6-29",
+        "entity_id": 84040
+      },
+      {
+        "request_id": "b4-6-30",
+        "entity_id": 84041
+      },
+      {
+        "request_id": "b4-6-31",
+        "entity_id": 84042
+      },
+      {
+        "request_id": "b4-6-32",
+        "entity_id": 84043
+      },
+      {
+        "request_id": "b4-6-33",
+        "entity_id": 84044
+      },
+      {
+        "request_id": "b4-6-34",
+        "entity_id": 84045
+      },
+      {
+        "request_id": "b4-6-35",
+        "entity_id": 84046
+      },
+      {
+        "request_id": "b4-6-36",
+        "entity_id": 84047
+      },
+      {
+        "request_id": "b4-6-37",
+        "entity_id": 84048
+      },
+      {
+        "request_id": "b4-6-38",
+        "entity_id": 84049
+      },
+      {
+        "request_id": "b4-6-39",
+        "entity_id": 84050
+      },
+      {
+        "request_id": "b4-6-40",
+        "entity_id": 84051
+      },
+      {
+        "request_id": "b4-6-41",
+        "entity_id": 84052
+      },
+      {
+        "request_id": "b4-6-42",
+        "entity_id": 84053
+      },
+      {
+        "request_id": "b4-6-43",
+        "entity_id": 84054
+      },
+      {
+        "request_id": "b4-6-44",
+        "entity_id": 84055
+      },
+      {
+        "request_id": "b4-6-45",
+        "entity_id": 84056
+      },
+      {
+        "request_id": "b4-6-46",
+        "entity_id": 84057
+      },
+      {
+        "request_id": "b4-6-47",
+        "entity_id": 84058
+      },
+      {
+        "request_id": "b4-6-48",
+        "entity_id": 84059
+      },
+      {
+        "request_id": "b4-6-49",
+        "entity_id": 84060
+      },
+      {
+        "request_id": "b4-6-50",
+        "entity_id": 84061
+      },
+      {
+        "request_id": "b4-6-51",
+        "entity_id": 84062
+      },
+      {
+        "request_id": "b4-6-52",
+        "entity_id": 84063
+      },
+      {
+        "request_id": "b4-6-53",
+        "entity_id": 84064
+      },
+      {
+        "request_id": "b4-6-54",
+        "entity_id": 84065
+      },
+      {
+        "request_id": "b4-6-55",
+        "entity_id": 84066
+      },
+      {
+        "request_id": "b4-6-56",
+        "entity_id": 84067
+      },
+      {
+        "request_id": "b4-6-57",
+        "entity_id": 84068
+      },
+      {
+        "request_id": "b4-6-58",
+        "entity_id": 84069
+      },
+      {
+        "request_id": "b4-6-59",
+        "entity_id": 84070
+      },
+      {
+        "request_id": "b4-6-60",
+        "entity_id": 84071
+      },
+      {
+        "request_id": "b4-6-61",
+        "entity_id": 84072
+      },
+      {
+        "request_id": "b4-6-62",
+        "entity_id": 84073
+      },
+      {
+        "request_id": "b4-6-63",
+        "entity_id": 84074
+      },
+      {
+        "request_id": "b4-6-64",
+        "entity_id": 84075
+      },
+      {
+        "request_id": "b4-6-65",
+        "entity_id": 84076
+      },
+      {
+        "request_id": "b4-6-66",
+        "entity_id": 84077
+      },
+      {
+        "request_id": "b4-6-67",
+        "entity_id": 84078
+      },
+      {
+        "request_id": "b4-6-68",
+        "entity_id": 84079
+      },
+      {
+        "request_id": "b4-6-69",
+        "entity_id": 84080
+      },
+      {
+        "request_id": "b4-6-70",
+        "entity_id": 84081
+      },
+      {
+        "request_id": "b4-6-71",
+        "entity_id": 84082
+      },
+      {
+        "request_id": "b4-6-72",
+        "entity_id": 84083
+      },
+      {
+        "request_id": "b4-6-73",
+        "entity_id": 84084
+      },
+      {
+        "request_id": "b4-6-74",
+        "entity_id": 84085
+      },
+      {
+        "request_id": "b4-6-75",
+        "entity_id": 84086
+      },
+      {
+        "request_id": "b4-6-76",
+        "entity_id": 84087
+      },
+      {
+        "request_id": "b4-6-77",
+        "entity_id": 84088
+      },
+      {
+        "request_id": "b4-6-78",
+        "entity_id": 84089
+      },
+      {
+        "request_id": "b4-6-79",
+        "entity_id": 84090
+      },
+      {
+        "request_id": "b4-6-80",
+        "entity_id": 84091
+      },
+      {
+        "request_id": "b4-6-81",
+        "entity_id": 84092
+      },
+      {
+        "request_id": "b4-6-82",
+        "entity_id": 84093
+      },
+      {
+        "request_id": "b4-6-83",
+        "entity_id": 84094
+      },
+      {
+        "request_id": "b4-6-84",
+        "entity_id": 84095
+      },
+      {
+        "request_id": "b4-6-85",
+        "entity_id": 84096
+      },
+      {
+        "request_id": "b4-6-86",
+        "entity_id": 84097
+      },
+      {
+        "request_id": "b4-6-87",
+        "entity_id": 84098
+      },
+      {
+        "request_id": "b4-6-88",
+        "entity_id": 84099
+      },
+      {
+        "request_id": "b4-6-89",
+        "entity_id": 84100
+      },
+      {
+        "request_id": "b4-6-90",
+        "entity_id": 84101
+      },
+      {
+        "request_id": "b4-6-91",
+        "entity_id": 84102
+      },
+      {
+        "request_id": "b4-6-92",
+        "entity_id": 84103
+      },
+      {
+        "request_id": "b4-6-93",
+        "entity_id": 84104
+      },
+      {
+        "request_id": "b4-6-94",
+        "entity_id": 84105
+      },
+      {
+        "request_id": "b4-6-95",
+        "entity_id": 84106
+      },
+      {
+        "request_id": "b4-6-96",
+        "entity_id": 84107
+      },
+      {
+        "request_id": "b4-6-97",
+        "entity_id": 84108
+      },
+      {
+        "request_id": "b4-6-98",
+        "entity_id": 84109
+      },
+      {
+        "request_id": "b4-6-99",
+        "entity_id": 84110
+      }
+    ]
+  },
+  {
+    "history_size": 100000,
+    "repeat": 3,
+    "samples": 100,
+    "successes": 100,
+    "outcomes": {
+      "201": 100
+    },
+    "p50_ms": 552.759382999966,
+    "p50_success_ms": 552.759382999966,
+    "p95_ms": 634.3239949999315,
+    "p95_success_ms": 634.3239949999315,
+    "p99_ms": 649.7844230000283,
+    "p99_success_ms": 649.7844230000283,
+    "mysql_rows_sent": 10005050,
+    "mysql_rows_examined": 10005050,
+    "mysql_transactions": 100,
+    "mysql_transaction_total_ms": 54845.18069,
+    "mysql_transaction_mean_ms": 548.4518069000001,
+    "rss_before_kib": 617172,
+    "rss_after_kib": 781584,
+    "rss_before_epoch_ms": 1797311563378.8115,
+    "rss_after_epoch_ms": 1797311619509.459,
+    "elapsed_seconds": 56.11746170099991,
+    "valid_for_comparison": true,
+    "committed_per_second": 1.7819765358029047,
+    "audit_valid": true,
+    "errors": [],
+    "initial": {
+      "stock_quantity": 11,
+      "n": 100000,
+      "last_id": 184110
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 100100,
+      "last_id": 215281
+    },
+    "committed_sales": 0,
+    "committed_adjustments": 100,
+    "reconciled": [
+      {
+        "request_id": "b4-7-0",
+        "entity_id": 215182
+      },
+      {
+        "request_id": "b4-7-1",
+        "entity_id": 215183
+      },
+      {
+        "request_id": "b4-7-2",
+        "entity_id": 215184
+      },
+      {
+        "request_id": "b4-7-3",
+        "entity_id": 215185
+      },
+      {
+        "request_id": "b4-7-4",
+        "entity_id": 215186
+      },
+      {
+        "request_id": "b4-7-5",
+        "entity_id": 215187
+      },
+      {
+        "request_id": "b4-7-6",
+        "entity_id": 215188
+      },
+      {
+        "request_id": "b4-7-7",
+        "entity_id": 215189
+      },
+      {
+        "request_id": "b4-7-8",
+        "entity_id": 215190
+      },
+      {
+        "request_id": "b4-7-9",
+        "entity_id": 215191
+      },
+      {
+        "request_id": "b4-7-10",
+        "entity_id": 215192
+      },
+      {
+        "request_id": "b4-7-11",
+        "entity_id": 215193
+      },
+      {
+        "request_id": "b4-7-12",
+        "entity_id": 215194
+      },
+      {
+        "request_id": "b4-7-13",
+        "entity_id": 215195
+      },
+      {
+        "request_id": "b4-7-14",
+        "entity_id": 215196
+      },
+      {
+        "request_id": "b4-7-15",
+        "entity_id": 215197
+      },
+      {
+        "request_id": "b4-7-16",
+        "entity_id": 215198
+      },
+      {
+        "request_id": "b4-7-17",
+        "entity_id": 215199
+      },
+      {
+        "request_id": "b4-7-18",
+        "entity_id": 215200
+      },
+      {
+        "request_id": "b4-7-19",
+        "entity_id": 215201
+      },
+      {
+        "request_id": "b4-7-20",
+        "entity_id": 215202
+      },
+      {
+        "request_id": "b4-7-21",
+        "entity_id": 215203
+      },
+      {
+        "request_id": "b4-7-22",
+        "entity_id": 215204
+      },
+      {
+        "request_id": "b4-7-23",
+        "entity_id": 215205
+      },
+      {
+        "request_id": "b4-7-24",
+        "entity_id": 215206
+      },
+      {
+        "request_id": "b4-7-25",
+        "entity_id": 215207
+      },
+      {
+        "request_id": "b4-7-26",
+        "entity_id": 215208
+      },
+      {
+        "request_id": "b4-7-27",
+        "entity_id": 215209
+      },
+      {
+        "request_id": "b4-7-28",
+        "entity_id": 215210
+      },
+      {
+        "request_id": "b4-7-29",
+        "entity_id": 215211
+      },
+      {
+        "request_id": "b4-7-30",
+        "entity_id": 215212
+      },
+      {
+        "request_id": "b4-7-31",
+        "entity_id": 215213
+      },
+      {
+        "request_id": "b4-7-32",
+        "entity_id": 215214
+      },
+      {
+        "request_id": "b4-7-33",
+        "entity_id": 215215
+      },
+      {
+        "request_id": "b4-7-34",
+        "entity_id": 215216
+      },
+      {
+        "request_id": "b4-7-35",
+        "entity_id": 215217
+      },
+      {
+        "request_id": "b4-7-36",
+        "entity_id": 215218
+      },
+      {
+        "request_id": "b4-7-37",
+        "entity_id": 215219
+      },
+      {
+        "request_id": "b4-7-38",
+        "entity_id": 215220
+      },
+      {
+        "request_id": "b4-7-39",
+        "entity_id": 215221
+      },
+      {
+        "request_id": "b4-7-40",
+        "entity_id": 215222
+      },
+      {
+        "request_id": "b4-7-41",
+        "entity_id": 215223
+      },
+      {
+        "request_id": "b4-7-42",
+        "entity_id": 215224
+      },
+      {
+        "request_id": "b4-7-43",
+        "entity_id": 215225
+      },
+      {
+        "request_id": "b4-7-44",
+        "entity_id": 215226
+      },
+      {
+        "request_id": "b4-7-45",
+        "entity_id": 215227
+      },
+      {
+        "request_id": "b4-7-46",
+        "entity_id": 215228
+      },
+      {
+        "request_id": "b4-7-47",
+        "entity_id": 215229
+      },
+      {
+        "request_id": "b4-7-48",
+        "entity_id": 215230
+      },
+      {
+        "request_id": "b4-7-49",
+        "entity_id": 215231
+      },
+      {
+        "request_id": "b4-7-50",
+        "entity_id": 215232
+      },
+      {
+        "request_id": "b4-7-51",
+        "entity_id": 215233
+      },
+      {
+        "request_id": "b4-7-52",
+        "entity_id": 215234
+      },
+      {
+        "request_id": "b4-7-53",
+        "entity_id": 215235
+      },
+      {
+        "request_id": "b4-7-54",
+        "entity_id": 215236
+      },
+      {
+        "request_id": "b4-7-55",
+        "entity_id": 215237
+      },
+      {
+        "request_id": "b4-7-56",
+        "entity_id": 215238
+      },
+      {
+        "request_id": "b4-7-57",
+        "entity_id": 215239
+      },
+      {
+        "request_id": "b4-7-58",
+        "entity_id": 215240
+      },
+      {
+        "request_id": "b4-7-59",
+        "entity_id": 215241
+      },
+      {
+        "request_id": "b4-7-60",
+        "entity_id": 215242
+      },
+      {
+        "request_id": "b4-7-61",
+        "entity_id": 215243
+      },
+      {
+        "request_id": "b4-7-62",
+        "entity_id": 215244
+      },
+      {
+        "request_id": "b4-7-63",
+        "entity_id": 215245
+      },
+      {
+        "request_id": "b4-7-64",
+        "entity_id": 215246
+      },
+      {
+        "request_id": "b4-7-65",
+        "entity_id": 215247
+      },
+      {
+        "request_id": "b4-7-66",
+        "entity_id": 215248
+      },
+      {
+        "request_id": "b4-7-67",
+        "entity_id": 215249
+      },
+      {
+        "request_id": "b4-7-68",
+        "entity_id": 215250
+      },
+      {
+        "request_id": "b4-7-69",
+        "entity_id": 215251
+      },
+      {
+        "request_id": "b4-7-70",
+        "entity_id": 215252
+      },
+      {
+        "request_id": "b4-7-71",
+        "entity_id": 215253
+      },
+      {
+        "request_id": "b4-7-72",
+        "entity_id": 215254
+      },
+      {
+        "request_id": "b4-7-73",
+        "entity_id": 215255
+      },
+      {
+        "request_id": "b4-7-74",
+        "entity_id": 215256
+      },
+      {
+        "request_id": "b4-7-75",
+        "entity_id": 215257
+      },
+      {
+        "request_id": "b4-7-76",
+        "entity_id": 215258
+      },
+      {
+        "request_id": "b4-7-77",
+        "entity_id": 215259
+      },
+      {
+        "request_id": "b4-7-78",
+        "entity_id": 215260
+      },
+      {
+        "request_id": "b4-7-79",
+        "entity_id": 215261
+      },
+      {
+        "request_id": "b4-7-80",
+        "entity_id": 215262
+      },
+      {
+        "request_id": "b4-7-81",
+        "entity_id": 215263
+      },
+      {
+        "request_id": "b4-7-82",
+        "entity_id": 215264
+      },
+      {
+        "request_id": "b4-7-83",
+        "entity_id": 215265
+      },
+      {
+        "request_id": "b4-7-84",
+        "entity_id": 215266
+      },
+      {
+        "request_id": "b4-7-85",
+        "entity_id": 215267
+      },
+      {
+        "request_id": "b4-7-86",
+        "entity_id": 215268
+      },
+      {
+        "request_id": "b4-7-87",
+        "entity_id": 215269
+      },
+      {
+        "request_id": "b4-7-88",
+        "entity_id": 215270
+      },
+      {
+        "request_id": "b4-7-89",
+        "entity_id": 215271
+      },
+      {
+        "request_id": "b4-7-90",
+        "entity_id": 215272
+      },
+      {
+        "request_id": "b4-7-91",
+        "entity_id": 215273
+      },
+      {
+        "request_id": "b4-7-92",
+        "entity_id": 215274
+      },
+      {
+        "request_id": "b4-7-93",
+        "entity_id": 215275
+      },
+      {
+        "request_id": "b4-7-94",
+        "entity_id": 215276
+      },
+      {
+        "request_id": "b4-7-95",
+        "entity_id": 215277
+      },
+      {
+        "request_id": "b4-7-96",
+        "entity_id": 215278
+      },
+      {
+        "request_id": "b4-7-97",
+        "entity_id": 215279
+      },
+      {
+        "request_id": "b4-7-98",
+        "entity_id": 215280
+      },
+      {
+        "request_id": "b4-7-99",
+        "entity_id": 215281
+      }
+    ]
+  }
+]

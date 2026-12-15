@@ -1,0 +1,7 @@
+﻿version,repeat,all_confirmed,audit_valid,adjustments,orders,stock_start,stock_end,lock_wait_ms
+A,1,True,True,8,8,11,11,32749
+B4,1,True,True,8,8,11,11,2815
+B4,2,True,True,8,8,11,11,2879
+A,2,True,True,8,8,11,11,36489
+A,3,True,True,8,8,11,11,29827
+B4,3,True,True,8,8,11,11,2503

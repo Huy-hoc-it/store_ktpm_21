@@ -4,7 +4,7 @@ Xem đặc tả I-01 đến I-08 và tiêu chí đánh giá. [Đặc tả B4](..
 
 ## Chạy kiểm thử trên MySQL
 
-Dùng hai lần khởi động riêng với cùng phiên bản Java và MySQL. Bản A dùng commit `c5009257fb3488cf63ded9209795cb85cb839354`. Bản B4 dùng SHA trên nhánh `phase2/inventory`. Chạy cùng thư mục script B4 cho hai bản, kể cả khi JAR đang chạy được build từ A. Chọn MySQL riêng cho bài thử, vì script tạo tài khoản, sản phẩm, phiếu thử và thêm tạm một ràng buộc để thử rollback.
+Dùng hai lần khởi động riêng với cùng phiên bản Java và MySQL. Bản A dùng commit `c5009257fb3488cf63ded9209795cb85cb839354`. Bản B4 dùng commit `f8cb70de552541b07046f146c610cb67650e4187` trên nhánh `phase2/inventory`. Chạy cùng thư mục script B4 cho hai bản, kể cả khi JAR đang chạy được build từ A. Chọn MySQL riêng cho bài thử, vì script tạo tài khoản, sản phẩm, phiếu thử và thêm tạm một ràng buộc để thử rollback.
 
 Các lệnh từ thư mục gốc repo. Thiết lập thông tin Compose của môi trường thử theo README dự án trước khi chạy. Cấp tài khoản đo quyền đọc Performance Schema và bật bộ đếm ở phần dưới.
 
@@ -31,20 +31,12 @@ python -B -m unittest discover -s performance/phase2/inventory -p "test_*.py" -v
 
 ## Chạy trên Kaggle CPU
 
-Tạo notebook CPU với Accelerator None và bật Internet. Trên môi trường Ubuntu của notebook, chạy lệnh dưới đây trong một cell `%%bash` từ thư mục chứa bản clone B4. Giá trị `B4_SHA` là commit ứng dụng đã chốt, dài 40 ký tự.
+1. Tải [Kaggle-B4.ipynb](Kaggle-B4.ipynb) và nhập vào một notebook Kaggle mới. Chọn **Accelerator → None** và bật **Settings → Turn on internet**. Nếu gặp `Could not resolve host: github.com`, kiểm tra Internet trước khi chạy lại.
+2. Chọn **Run All**. Notebook tự cài JDK 21, MySQL 8 và thư viện Python, clone repo, kiểm tra SHA rồi chạy thử năm yêu cầu đồng thời. Máy chủ MySQL chỉ nghe trên localhost. Dùng phiên trống để hai cổng 3306 và 18082 không bị chiếm.
+3. Giữ nguyên phiên cho cả sáu lượt. Bản A là `c5009257fb3488cf63ded9209795cb85cb839354`. Bản B4 và bộ đo cùng dùng `f8cb70de552541b07046f146c610cb67650e4187`. Notebook lấy mã nguồn từ nhánh `phase2/inventory` và checkout đúng SHA. Không dùng HEAD của nhánh tích hợp để tái tạo kết quả này.
+4. Tải `B4-Kaggle-<UTC>.zip` từ Output. Kiểm tra `verdict.json`, `paired.csv`, `stock-audit.csv` và `p95.png`. Giữ cả các lượt lỗi. Không đưa log máy chủ, mật khẩu hay tệp cấu hình tạm lên Git.
 
-```bash
-set -e
-apt-get update -qq
-DEBIAN_FRONTEND=noninteractive apt-get install -y mysql-server openjdk-21-jdk-headless
-export JAVA_HOME="$(dirname "$(dirname "$(update-alternatives --list java | grep 'java-21' | head -n1)")")"
-export PATH="$JAVA_HOME/bin:$PATH"
-service mysql start
-python -m pip install -r performance/phase2/inventory/requirements.txt
-B4_SHA="$(git rev-parse HEAD)"
-python -B performance/phase2/inventory/kaggle_compare.py \
-  --b4 "$B4_SHA" --output /kaggle/working/inventory-comparison
-```
+[Bộ kết quả ngày 15/12/2026](../results/kaggle-i-20261215T050220Z/) giữ nguyên nội dung các tệp của ZIP. Theo [quy ước bàn giao](../../../docs/phase2/05-evaluation.md), thư mục `NN-<bản>-repeat-<lượt>` trong ZIP được đặt tại `<bản>/I/<lượt>/` trong Git. Ví dụ `03-B4-repeat-2` tương ứng với [B4/I/2](../results/kaggle-i-20261215T050220Z/B4/I/2/). Xem thứ tự đầy đủ trong `environment.json`. Mỗi thư mục có một lượt của một phiên bản.
 
 Runner ghim SHA của A và B4, build mỗi bản một lần, luân phiên A–B4, B4–A, A–B4. Mỗi lượt có JVM và schema thử mới, 30 giây làm nóng, 100 lần điều chỉnh cho từng kích cỡ và tải 8 client. Runner ghi cấu hình chung vào `environment.json`. Chỉ đưa `valid_for_comparison=true` vào phép tính, đồng thời công bố các lượt lỗi và chạy lại cả cặp khi thiếu lượt hợp lệ.
 
@@ -78,7 +70,7 @@ python -B performance/phase2/inventory/benchmark.py \
 | File | Nội dung |
 | --- | --- |
 | `requests.csv` | Từng POST sau làm nóng, gồm cả tải đồng thời, trạng thái HTTP, mã lỗi, timeout và lỗi kết nối |
-| `adjustments.json` | Ba lượt trên mỗi kích cỡ, dòng MySQL gửi/xem xét, tồn kho trước/sau, RSS trước/sau và thời gian giao dịch MySQL |
+| `adjustments.json` | Kết quả từng lượt theo kích cỡ, dòng MySQL gửi/xem xét, tồn kho trước/sau, RSS trước/sau và thời gian giao dịch MySQL |
 | `history_reads.json` | Thời gian, kích thước và số dòng của GET cũ, trang đầu và trang sâu. Tách số dòng và thời gian SQL của COUNT và SELECT trang. Thử tải đủ qua các trang bằng `--traverse-limit` |
 | `contention.json` | Bốn khách mua và bốn admin cùng thao tác. Trường `repeat` trùng với các hàng tải đồng thời trong `requests.csv` và `contention_repeat` trong `metadata.json`. Có số đơn, phiếu, p95 và chờ khóa InnoDB trong cửa sổ đo |
 | `explain.json` | Kế hoạch truy vấn cả lịch sử và tra theo mã phiếu tại MySQL |

@@ -1,0 +1,34 @@
+{
+  "1000": {
+    "legacy": {
+      "elapsed_ms": 51.326101000086055,
+      "bytes": 241033,
+      "http_calls": 1,
+      "rows": 1100
+    }
+  },
+  "10000": {
+    "legacy": {
+      "elapsed_ms": 105.73976299997412,
+      "bytes": 2214256,
+      "http_calls": 1,
+      "rows": 10100
+    }
+  },
+  "50000": {
+    "legacy": {
+      "elapsed_ms": 393.73159199999463,
+      "bytes": 11062222,
+      "http_calls": 1,
+      "rows": 50100
+    }
+  },
+  "100000": {
+    "legacy": {
+      "elapsed_ms": 755.2043949999643,
+      "bytes": 22196471,
+      "http_calls": 1,
+      "rows": 100100
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "python": "3.13.18",
+  "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+  "client": "{'requests': '2.34.2', 'PyMySQL': '1.1.2'}",
+  "cpu_count": 4,
+  "available_threads": 4,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "accelerator_requested": "None",
+  "client_timeout_seconds": 6,
+  "warmup_seconds": 30,
+  "cpu.max": "400000 100000",
+  "memory.max": "32212254720"
+}

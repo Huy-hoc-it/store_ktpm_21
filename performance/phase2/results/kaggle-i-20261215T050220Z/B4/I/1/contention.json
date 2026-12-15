@@ -1,0 +1,115 @@
+{
+  "repeat": 1,
+  "buyers": 4,
+  "admins": 4,
+  "purchases": {
+    "samples": 8,
+    "successes": 8,
+    "outcomes": {
+      "201": 8
+    },
+    "p50_ms": 220.38688800012096,
+    "p50_success_ms": 220.38688800012096,
+    "p95_ms": 426.42861200010884,
+    "p95_success_ms": 426.42861200010884,
+    "p99_ms": 426.42861200010884,
+    "p99_success_ms": 426.42861200010884
+  },
+  "adjustments": {
+    "samples": 8,
+    "successes": 8,
+    "outcomes": {
+      "201": 8
+    },
+    "p50_ms": 128.62276999999267,
+    "p50_success_ms": 128.62276999999267,
+    "p95_ms": 366.3157940000019,
+    "p95_success_ms": 366.3157940000019,
+    "p99_ms": 366.3157940000019,
+    "p99_success_ms": 366.3157940000019
+  },
+  "elapsed_seconds": 0.6334181869999611,
+  "committed_per_second": 25.259773603565606,
+  "mysql_row_lock_waits": 15,
+  "mysql_row_lock_wait_total_ms": 2815,
+  "audit_valid": true,
+  "errors": [],
+  "initial": {
+    "stock_quantity": 11,
+    "n": 100000,
+    "last_id": 315321
+  },
+  "final": {
+    "stock_quantity": 11,
+    "n": 100016,
+    "last_id": 346408
+  },
+  "committed_sales": 8,
+  "committed_adjustments": 8,
+  "reconciled": [
+    {
+      "request_id": "b4-8-7-0",
+      "entity_id": 346393
+    },
+    {
+      "request_id": "b4-8-0-0",
+      "entity_id": 4
+    },
+    {
+      "request_id": "b4-8-6-0",
+      "entity_id": 3
+    },
+    {
+      "request_id": "b4-8-4-0",
+      "entity_id": 2
+    },
+    {
+      "request_id": "b4-8-5-0",
+      "entity_id": 346396
+    },
+    {
+      "request_id": "b4-8-2-0",
+      "entity_id": 1
+    },
+    {
+      "request_id": "b4-8-3-0",
+      "entity_id": 346394
+    },
+    {
+      "request_id": "b4-8-1-0",
+      "entity_id": 346395
+    },
+    {
+      "request_id": "b4-8-7-1",
+      "entity_id": 346397
+    },
+    {
+      "request_id": "b4-8-3-1",
+      "entity_id": 346402
+    },
+    {
+      "request_id": "b4-8-1-1",
+      "entity_id": 346403
+    },
+    {
+      "request_id": "b4-8-5-1",
+      "entity_id": 346404
+    },
+    {
+      "request_id": "b4-8-2-1",
+      "entity_id": 5
+    },
+    {
+      "request_id": "b4-8-4-1",
+      "entity_id": 6
+    },
+    {
+      "request_id": "b4-8-6-1",
+      "entity_id": 7
+    },
+    {
+      "request_id": "b4-8-0-1",
+      "entity_id": 8
+    }
+  ]
+}

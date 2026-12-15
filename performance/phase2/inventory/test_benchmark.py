@@ -18,6 +18,35 @@ from support import Store, seed_history, sql
 
 
 class BenchmarkCliTest(unittest.TestCase):
+    def test_history_summary_keeps_failed_get_and_separates_success_latency(self):
+        from benchmark import history_summary
+        rows = [{"operation": "traverse", "duration_ms": 12, "outcome": "success", "status": 200},
+                {"operation": "traverse", "duration_ms": 6000, "outcome": "read_timeout", "status": None}]
+        item, = history_summary(rows, 1000, 2)
+        self.assertEqual((2, 1, 6000, 12),
+                         (item["samples"], item["successes"], item["p95_ms"], item["p95_success_ms"]))
+
+    def test_get_timeout_is_recorded_without_exposing_authorization(self):
+        from benchmark import history_get
+        rows = []
+        store = Store("http://127.0.0.1")
+        self.addCleanup(store.session.close)
+        with patch.object(store.session, "get", side_effect=ReadTimeout()) as get:
+            with self.assertRaises(ReadTimeout):
+                history_get(store, "private-token", 12, "deep", 2, 1.5, rows)
+        self.assertEqual(1.5, get.call_args.kwargs["timeout"])
+        self.assertEqual(1, len(rows))
+        self.assertEqual(("read_timeout", 2, None), (rows[0]["outcome"], rows[0]["page"], rows[0]["status"]))
+        self.assertNotIn("private-token", str(rows))
+
+    def test_integrated_version_uses_the_same_validation_as_b4(self):
+        result = subprocess.run([
+            sys.executable, "-B", str(Path(__file__).with_name("benchmark.py")),
+            "--version", "C", "--sha", "test", "--environment", "CLI validation",
+            "--repeat-offset", "-1", "--output", "unused",
+        ], capture_output=True, text=True)
+        self.assertIn("repeat-offset must be non-negative", result.stderr)
+
     def test_negative_repeat_offset_is_rejected_before_the_run(self):
         script = Path(__file__).with_name("benchmark.py")
         with tempfile.TemporaryDirectory() as folder:
@@ -87,8 +116,15 @@ class BenchmarkTest(unittest.TestCase):
 
     def test_history_reports_count_and_page_query_timings(self):
         seed_history(self.product, 1000)
-        args = SimpleNamespace(version="B4", traverse_limit=0)
-        result = measure_reads(args, self.store, self.admin, self.product)
+        args = SimpleNamespace(version="C", traverse_limit=1200, timeout=6)
+        samples = []
+        result = measure_reads(args, self.store, self.admin, self.product, samples)
+        self.assertEqual(["legacy", "first", "deep"] + ["traverse"] * 10,
+                         [s["operation"] for s in samples])
+        self.assertEqual(list(range(10)), [s["page"] for s in samples[3:]])
+        self.assertAlmostEqual(result["page_traversal"]["elapsed_ms"],
+                               sum(s["duration_ms"] for s in samples[3:]))
+        self.assertEqual(result["legacy"]["elapsed_ms"], samples[0]["duration_ms"])
         self.assertEqual(1000, result["legacy"]["rows"])
         for page in ("first", "deep"):
             with self.subTest(page=page):

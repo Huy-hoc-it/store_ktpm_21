@@ -1,0 +1,154 @@
+"""Offline only. Never combine pilot data, incomplete pairs or different workloads."""
+
+import csv
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from matrix import plan
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def rows(path):
+    with path.open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write(path, fields, data):
+    with path.open("w", encoding="utf8", newline="") as f:
+        w = csv.DictWriter(f, fields)
+        w.writeheader()
+        w.writerows(data)
+
+
+def measures(root, task):
+    folder = root / task["path"]
+    kind = task["kind"]
+    if kind == "I":
+        for r in read(folder / "adjustments.json"):
+            size = r["history_size"]
+            yield f"{size}/p95_post_ms", r["p95_success_ms"]
+            yield f"{size}/rows_per_post", r["mysql_rows_sent"] / r["successes"]
+        for size, entry in read(folder / "history_reads.json").items():
+            yield f"{size}/get_valid", int(entry["valid"])
+            if entry["valid"]:
+                for what in ("legacy", "first", "deep", "page_traversal"):
+                    if what in entry:
+                        yield f"{size}/{what}_ms", entry[what]["elapsed_ms"]
+    elif kind == "Q":
+        q = read(folder / "done.json")
+        for key in ("n", "p95_ms", "success_rps", "error_count", "timeouts"):
+            yield key, q[key]
+        for x in rows(folder / "probes.csv"):
+            if x["actor"] == task["actor"] and x["kind"] == "first" and x["returned"] == "100":
+                yield "order_selects_100", int(x["order_selects"])
+    elif kind == "R":
+        r = read(folder / "recovery.json")
+        yield "stable_s", (r["stable_ms"] - r["db_up_ms"]) / 1000
+        if r["ready_down_ms"] is not None:
+            yield "detect_s", (r["ready_down_ms"] - r["db_down_ms"]) / 1000
+        yield "adapter_total", r["adapter_total"]
+        other = root / ("C" if task["label"] == "A" else "A") / "R" / str(task["repeat"])
+        if (other / "completed.json").exists():
+            b = read(other / "recovery.json")
+            duration = min(x["db_up_ms"] - x["db_down_ms"] for x in (r, b))
+            events = rows(folder / "events.csv")
+            yield (
+                "common_adapter_calls",
+                sum(
+                    e["event"] == "adapter" and 0 <= float(e["t_ms"]) - r["db_down_ms"] < duration
+                    for e in events
+                ),
+            )
+    elif kind == "L":
+        a = read(folder / "audit.json")
+        post = a["post_outcomes"]
+        total = sum(post.values())
+        yield "commit_s", a["commit_per_second"]
+        yield "get_pct", 100 * a["get_valid"] / a["get_probes"]
+        yield "post_timeout_pct", 100 * post.get("TIMEOUT", 0) / total
+        yield "recovery_s", a["get_recovery_seconds"]
+        yield "missed", a["missed_probe_intervals"]
+        yield "rate_429", post.get("ORDER_RATE_EXCEEDED", 0)
+        yield "capacity_503", post.get("ORDER_CAPACITY_EXCEEDED", 0)
+        if (folder / "jvm.csv").exists():
+            jvm = rows(folder / "jvm.csv")
+            yield "peak_hikari_wait", max(int(r["hikari_waiting"]) for r in jvm)
+            if jvm[0]["slots_used"]:
+                yield "peak_slots", max(int(r["slots_used"]) for r in jvm)
+        if (folder / "samples.csv").exists():
+            waits = [
+                int(x["mysql_row_lock_waits"])
+                for x in rows(folder / "samples.csv")
+                if x["mysql_row_lock_waits"] != ""
+            ]
+            if waits:
+                yield "peak_lock_wait", max(waits)
+        for x in rows(folder / "summary.csv"):
+            if (x["kind"], x["outcome"]) in (("probe", "200"), ("write", "201")):
+                yield x["kind"] + "_p95_ms", float(x["p95_ms"])
+    elif kind == "MIX":
+        audit = read(folder / "mix-audit.json")
+        data = rows(folder / "mix-requests.csv")
+        yield "throughput_rps", len(data) / audit["seconds"]
+        yield "error_pct", 100 * audit["errors"] / len(data)
+        for name in sorted({r["name"] for r in data}):
+            durations = sorted(float(r["duration_ms"]) for r in data if r["name"] == name)
+            yield name + "/p95_ms", durations[math.ceil(0.95 * len(durations)) - 1]
+            yield name + "/n", len(durations)
+
+
+def summarize(root):
+    root = Path(root)
+    meta = read(root / "manifest.json")
+    tasks = list(plan(meta["config"], meta["kinds"], meta["pilot"]))
+    missing = []
+    table = []
+    grouped = defaultdict(lambda: {"A": [], "C": []})
+    for t in tasks:
+        done = root / t["path"] / "completed.json"
+        if not done.exists():
+            missing.append(t["path"])
+            continue
+        stamp = read(done)
+        label = t["label"]
+        if (
+            stamp["pilot"] != meta["pilot"]
+            or stamp["runner_sha"] != meta["runner_sha"]
+            or stamp["app_sha"] != meta["commits"][label]
+            or stamp["version"] != label
+            or stamp["scenario"] != t["case"]
+            or stamp["repeat"] != t["repeat"]
+        ):
+            raise ValueError("Inconsistent evidence: " + t["path"])
+        for metric, value in measures(root, t):
+            table.append(
+                dict(case=t["case"], version=label, repeat=t["repeat"], metric=metric, value=value)
+            )
+            if value is not None:
+                grouped[(t["case"], metric)][label].append(value)
+    write(root / "runs.csv", ["case", "version", "repeat", "metric", "value"], table)
+    summary = []
+    n = 1 if meta["pilot"] else 3
+    for (case, key), values in grouped.items():
+        row = {"case": case, "metric": key}
+        for label, items in values.items():
+            row[label + "_n"] = len(items)
+            if len(items) == n:
+                row[label + "_median"] = median(items)
+        if "A_median" in row and "C_median" in row:
+            row["C_minus_A"] = row["C_median"] - row["A_median"]
+        summary.append(row)
+    write(
+        root / "comparison.csv",
+        ["case", "metric", "A_n", "C_n", "A_median", "C_median", "C_minus_A"],
+        summary,
+    )
+    report = dict(pilot=meta["pilot"], complete=not missing, expected=len(tasks), missing=missing)
+    (root / "progress.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    return report

@@ -1,0 +1,114 @@
+{
+  "X-02": {
+    "one_slot": 503,
+    "rate_limit": [
+      429,
+      429
+    ],
+    "catalog_and_ready": 200,
+    "circuit_opened": false,
+    "retry_after_valid": true
+  },
+  "X-04": {
+    "concurrent": {
+      "orders": {
+        "201": 1,
+        "503": 1,
+        "429": 2
+      },
+      "adjustments": {
+        "201": 4
+      }
+    },
+    "separate_insufficient_stock": 409,
+    "orders_committed": 1,
+    "sale_movements": 1,
+    "initial": 10,
+    "final": 13
+  },
+  "config_limits": {
+    "SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT": "2000",
+    "ORDER_THROTTLE_ENABLED": "true",
+    "ORDER_BULKHEAD_ENABLED": "true",
+    "ORDER_RATE_PER_SECOND": "0.25",
+    "ORDER_BURST": "2",
+    "ORDER_WRITE_SLOTS": "1",
+    "CATALOG_WINDOW": "4",
+    "CATALOG_MIN_CALLS": "2",
+    "CATALOG_FAILURE_PERCENT": "50",
+    "CATALOG_OPEN_SECONDS": "3",
+    "CATALOG_HALF_OPEN_CALLS": "1"
+  },
+  "main_sha": "bef5759a3585f6f2721135ed5d81fff29ef882f6",
+  "jar_sha256": "2a3212b8752c443e136c9225341eea1398327aa18a1b81dc4d38e9cd49a47da1",
+  "X-03": {
+    "down": {
+      "live": 200,
+      "ready": 503,
+      "inventory": "500 DATABASE_ERROR"
+    },
+    "recovered": {
+      "ready": 200,
+      "same_receipts": true,
+      "stock": 17,
+      "purchase": 201,
+      "after_sale": 16
+    }
+  },
+  "X-05": "Docker, migration, checkout 201/409, post-recovery sale passed. OpenAPI 429/503 and Retry-After checked.",
+  "OpenAPI": {
+    "method_path_matches": 30,
+    "missing_from_file": {
+      "/api/orders": [],
+      "/api/cart/checkout": []
+    },
+    "missing_from_runtime": {
+      "/api/orders": [],
+      "/api/cart/checkout": []
+    }
+  },
+  "Smoke": "MySQL ready, orders, cart, competing checkouts passed",
+  "config_regression": {
+    "SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT": "2000",
+    "ORDER_THROTTLE_ENABLED": "true",
+    "ORDER_BULKHEAD_ENABLED": "true",
+    "ORDER_RATE_PER_SECOND": "500",
+    "ORDER_BURST": "100",
+    "ORDER_WRITE_SLOTS": "6",
+    "CATALOG_WINDOW": "4",
+    "CATALOG_MIN_CALLS": "2",
+    "CATALOG_FAILURE_PERCENT": "50",
+    "CATALOG_OPEN_SECONDS": "3",
+    "CATALOG_HALF_OPEN_CALLS": "1"
+  },
+  "X-01": {
+    "customers": 200,
+    "posts": {
+      "201": 6,
+      "429 ORDER_RATE_EXCEEDED": 177,
+      "503 ORDER_CAPACITY_EXCEEDED": 17
+    },
+    "overlap_history": 301,
+    "overlap_catalog": 16,
+    "final_reads": 200,
+    "initial": 50,
+    "remaining": 44,
+    "orders": 6,
+    "lines": 6,
+    "sales": 6
+  },
+  "config_race": {
+    "SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT": "2000",
+    "ORDER_THROTTLE_ENABLED": "true",
+    "ORDER_BULKHEAD_ENABLED": "true",
+    "ORDER_RATE_PER_SECOND": "50",
+    "ORDER_BURST": "10",
+    "ORDER_WRITE_SLOTS": "6",
+    "CATALOG_WINDOW": "4",
+    "CATALOG_MIN_CALLS": "2",
+    "CATALOG_FAILURE_PERCENT": "50",
+    "CATALOG_OPEN_SECONDS": "3",
+    "CATALOG_HALF_OPEN_CALLS": "1"
+  },
+  "scope": "Separate disposable MySQL projects per rerun, local integration tests only"
+}

@@ -6,6 +6,8 @@
 
 ## A, từng nhánh B và bản tích hợp C
 
+**Kiểm tra sau PR #6 trên `bef5759`.** [Kết quả cục bộ và đối soát X-01 đến X-05](../../performance/phase2/results/local-c-bef5759/README.md) xác nhận hai API ghi đơn đã mô tả 429, 503 và Retry-After. [Notebook A/C và quy trình đóng gói](../../performance/phase2/integration/README.md) dùng mã băm riêng cho bộ đo. Cột C trong bảng dưới đây dành cho kết quả chính thức trên Kaggle sau khi chốt B3.
+
 [A](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354) là mốc Pha 1 chạy lại cho từng bài. Chỉ so sánh hai cột A và B trong cùng một hàng. Mốc thời gian trong dữ liệu là lúc thử thực tế, độc lập với ngày ghi trên commit.
 
 | Ca và chỉ số | A chạy lại | B tương ứng | C | Đánh giá |
@@ -63,7 +65,7 @@ Mốc rà mã [`f8cb70d`][b4] so với `0979671`. Phạm vi [I3, I-06 và I5](04
 **Standards**
 
 - [InventoryService][is] bao kiểm tra sản phẩm và lấy trang trong một giao dịch. [JdbcInventoryStore][ij] dùng `product_id` cho cả đếm và lấy trang, sắp theo `created_at, id`. Nhật ký xác nhận thứ tự bắt đầu giao dịch → COUNT → lấy trang → COMMIT trên cùng kết nối. Nên dùng chung phần sắp xếp giữa hai API để tránh lệch về sau.
-- [Bộ đo GET của B4][bench] dùng timeout 45 giây, trong khi cấu hình chung ghi 6 giây. Báo cáo B4 đã tách hai mức timeout. Từng GET chưa có dòng tương ứng trong `requests.csv` và `summary.csv`. Nên lưu cả trạng thái và thời gian của từng trang, kể cả khi lỗi theo [quy ước mục 6](05-evaluation.md).
+- [Bộ đo GET của B4][bench] ở đợt gốc dùng timeout 45 giây, trong khi cấu hình chung ghi 6 giây. Báo cáo B4 đã tách hai mức timeout. Từng GET cũ chưa có dòng tương ứng trong `requests.csv` và `summary.csv`. [Bộ đo A/C](../../performance/phase2/inventory/README.md) dùng chung timeout 6 giây, ghi từng GET và tổng hợp theo loại, kể cả khi lỗi.
 
 **Spec**
 

@@ -94,15 +94,23 @@ def measure_request(store, token, product, operation, request_id, delta, timeout
     return sample
 
 
-def summarize_samples(samples):
+def summarize_samples(samples, success_status=201):
     times = [row["duration_ms"] for row in samples]
-    success = [row["duration_ms"] for row in samples if row["status"] == 201]
+    success = [row["duration_ms"] for row in samples
+               if row["status"] == success_status and row["outcome"] == "success"]
     summary = {"samples": len(times), "successes": len(success),
                "outcomes": dict(Counter(str(row["status"]) if row["status"] else row["outcome"] for row in samples))}
     for p in (50, 95, 99):
         summary[f"p{p}_ms"] = quantile(times, p / 100)
         summary[f"p{p}_success_ms"] = quantile(success, p / 100)
     return summary
+
+
+def history_summary(samples, size, repeat):
+    for operation in dict.fromkeys(row["operation"] for row in samples):
+        group = [row for row in samples if row["operation"] == operation]
+        yield {"scenario": "history", "operation": operation, "history_size": size, "repeat": repeat,
+               **summarize_samples(group, 200)}
 
 
 def reconcile(product, initial, samples):
@@ -187,25 +195,56 @@ def measure_adjustments(args, store, admin, size, repeat, raw):
     return summary, product, reference
 
 
-def measure_reads(args, store, admin, product):
-    path = inventory_path(product)
+def history_get(store, admin, product, operation, page, timeout, samples):
+    suffix = "" if page is None else f"/page?page={page}&size=100"
+    path = inventory_path(product) + suffix
+    row = dict(request_id=f"history-{product}-{operation}-{page}", t_start_ms=time()*1000,
+               operation=operation, route="/api/admin/products/{productId}/inventory" + ("/page" if suffix else ""),
+               page=page, timeout_seconds=timeout, status=None, error_code=None, bytes=0, outcome="transport_error")
+    start = perf_counter()
+    try:
+        response = store.session.get(store.base_url + path, headers={"Authorization": f"Bearer {admin}"},
+                                     timeout=timeout)
+        row.update(status=response.status_code, bytes=len(response.content), outcome="http_error")
+        if response.status_code != 200:
+            try:
+                body = response.json()
+                if isinstance(body, dict):
+                    row["error_code"] = body.get("code")
+            except ValueError:
+                pass
+            raise requests.HTTPError(f"History HTTP {response.status_code}", response=response)
+        row["outcome"] = "invalid_json"
+        data = response.json()
+        row["outcome"] = "success"
+    except requests.ConnectTimeout:
+        row["outcome"] = "connect_timeout"
+        raise
+    except requests.Timeout:
+        row["outcome"] = "read_timeout"
+        raise
+    finally:
+        row["duration_ms"] = (perf_counter() - start) * 1000
+        samples.append(row)
+    return data, {"elapsed_ms": row["duration_ms"], "bytes": row["bytes"], "http_calls": 1}
+
+
+def measure_reads(args, store, admin, product, samples=None):
     total = state(product)["n"]
+    if samples is None:
+        samples = []
 
-    def read(suffix):
-        start = perf_counter()
-        response = store.session.get(store.base_url + path + suffix,
-                                     headers={"Authorization": f"Bearer {admin}"}, timeout=45)
-        duration_ms = (perf_counter() - start) * 1000
-        response.raise_for_status()
-        return response.json(), {"elapsed_ms": duration_ms, "bytes": len(response.content), "http_calls": 1}
+    def read(operation, page=None):
+        return history_get(store, admin, product, operation, page, getattr(args, "timeout", 6), samples)
 
-    legacy, measured = read("")
+    legacy, measured = read("legacy")
+    assert isinstance(legacy, list)
     assert len(legacy) == total
     summary = {"legacy": {**measured, "rows": total}}
-    if args.version == "B4":
+    if args.version in ("B4", "C"):
         for name, index in (("first", 0), ("deep", max(0, total // 100 - 1))):
             before = page_statements()
-            page, measured = read(f"/page?page={index}&size=100")
+            page, measured = read(name, index)
             statements = read_delta(before, page_statements())
             assert statements.keys() == {"count", "page"} and all(value[0] == 1 for value in statements.values())
             assert page["totalElements"] == total and page["items"] == legacy[index * 100:(index + 1) * 100]
@@ -214,15 +253,16 @@ def measure_reads(args, store, admin, product):
                 for key, (calls, sent, examined, timer) in statements.items()
             }}
         if total <= args.traverse_limit:
-            start = perf_counter()
+            elapsed_ms = 0
             byte_count = 0
             combined = []
             for index in range(math.ceil(total / 100)):
-                page, measured = read(f"/page?page={index}&size=100")
+                page, measured = read("traverse", index)
+                elapsed_ms += measured["elapsed_ms"]
                 combined.extend(page["items"])
                 byte_count += measured["bytes"]
             assert combined == legacy
-            summary["page_traversal"] = {"elapsed_ms": (perf_counter() - start) * 1000,
+            summary["page_traversal"] = {"elapsed_ms": elapsed_ms,
                                          "bytes": byte_count, "http_calls": math.ceil(total / 100), "rows": total}
     return summary
 
@@ -269,8 +309,9 @@ def measure_contention(args, store, admin, raw, *, repeat):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", choices=("A", "B4"), required=True)
+    parser.add_argument("--version", choices=("A", "B4", "C"), required=True)
     parser.add_argument("--sha", required=True)
+    parser.add_argument("--runner-sha", help="SHA-256 of the packaged runner when used outside Git")
     parser.add_argument("--environment", required=True)
     parser.add_argument("--sizes", type=int, nargs="+", default=[1000, 10000, 50000, 100000])
     parser.add_argument("--requests", type=int, default=100)
@@ -294,7 +335,8 @@ def main():
     with store.session, (args.output / "requests.csv").open("w", newline="", encoding="utf-8", buffering=1) as output:
         raw = csv.DictWriter(output, ["scenario", "history_size", "repeat", "sequence", "request_id",
                                       "t_start_ms", "operation", "route", "status", "error_code", "outcome",
-                                      "duration_ms", "entity_id", "delta", "reference_code", "total", "bytes"])
+                                      "duration_ms", "entity_id", "delta", "reference_code", "total", "bytes",
+                                      "page", "timeout_seconds"])
         raw.writeheader()
         admin = store.admin()
         warm = store.product(admin)
@@ -302,7 +344,7 @@ def main():
         while perf_counter() < warm_until:
             for delta in (1, -1):
                 store.adjust(admin, warm, delta, "Warm-up")
-        runner_sha = subprocess.run(
+        runner_sha = args.runner_sha or subprocess.run(
             ["git", "-C", str(Path(__file__).resolve().parents[3]), "rev-parse", "HEAD"],
             text=True, capture_output=True, check=True,
         ).stdout.strip()
@@ -316,10 +358,12 @@ def main():
                 "contention_clients": 8 if args.concurrent_requests else 0,
                 "contention_repeat": first_repeat if args.concurrent_requests else None,
                 "fixture": "stock 10 with alternating +1/-1 movements", "warmup_seconds": 30,
-                "http_timeout_seconds": args.timeout, "base_url": args.base_url}
+                "http_timeout_seconds": args.timeout, "base_url": args.base_url,
+                "history_timing": "HTTP through JSON decode, traversal sums individual GET timings"}
         (args.output / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         all_runs = []
         read_runs = {}
+        read_summaries = []
         for size in args.sizes:
             results = []
             for repeat in range(first_repeat, first_repeat + args.repeats):
@@ -332,22 +376,30 @@ def main():
             if valid:
                 print(f"History {size}: median valid run p95={median(valid):.2f} ms ({len(valid)}/{len(results)} runs)",
                       flush=True)
+            reads = []
             try:
-                read_runs[str(size)] = measure_reads(args, store, admin, product)
-            except (requests.RequestException, AssertionError) as exc:
+                read_runs[str(size)] = measure_reads(args, store, admin, product, reads)
+                read_runs[str(size)]["valid"] = True
+            except (requests.RequestException, AssertionError, KeyError, ValueError, TypeError) as exc:
                 read_runs[str(size)] = {"valid": False, "error": type(exc).__name__}
+            finally:
+                for index, sample in enumerate(reads):
+                    raw.writerow(dict(scenario="history", history_size=size, repeat=repeat, sequence=index, **sample))
+                read_summaries.extend(history_summary(reads, size, repeat))
         (args.output / "history_reads.json").write_text(json.dumps(read_runs, indent=2), encoding="utf-8")
         (args.output / "explain.json").write_text(json.dumps(plans(product, reference), indent=2), encoding="utf-8")
         if args.concurrent_requests:
             contention = measure_contention(args, store, admin, raw, repeat=first_repeat)
             (args.output / "contention.json").write_text(json.dumps(contention, indent=2), encoding="utf-8")
         with (args.output / "summary.csv").open("w", newline="", encoding="utf-8") as stream:
-            fields = ["history_size", "repeat", "samples", "successes", "p50_ms", "p95_ms", "p99_ms",
+            fields = ["scenario", "operation", "history_size", "repeat", "samples", "successes", "p50_ms", "p95_ms", "p99_ms",
                       "p50_success_ms", "p95_success_ms", "p99_success_ms", "elapsed_seconds",
                       "committed_per_second", "mysql_rows_sent", "valid_for_comparison"]
             writer = csv.DictWriter(stream, fields, extrasaction="ignore")
             writer.writeheader()
-            writer.writerows(all_runs)
+            writer.writerows(dict(run, scenario="adjustments", operation="adjustment") for run in all_runs)
+            writer.writerows(dict(row, valid_for_comparison=read_runs[str(row["history_size"])]["valid"])
+                             for row in read_summaries)
         (args.output / "audit.json").write_text(json.dumps([
             {key: run[key] for key in ("history_size", "repeat", "audit_valid", "errors", "initial", "final",
                                        "committed_adjustments", "committed_sales", "reconciled")}

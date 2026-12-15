@@ -1,5 +1,9 @@
 # Kiểm thử và đo cải tiến tồn kho B4
 
+**Đo bản tích hợp C**. Đọc [quy trình A/C](../integration/README.md). Dùng `--version C` để chạy cùng ca điều chỉnh và phân trang như B4. Mỗi lần gọi CLI trong notebook tương ứng một lượt. `--timeout` áp dụng cho cả GET và POST, mặc định 6 giây. GET cũ và từng trang dừng đồng hồ sau giải mã JSON. Tổng thời gian đọc hết các trang là tổng các GET, loại thời gian nối danh sách và so sánh. Các thao tác `first` và `deep` được đo riêng, không cộng vào `traverse`.
+
+Khi đọc lại kết quả Kaggle cũ, giữ nguyên quy tắc của bộ đo tại SHA cũ. Các GET lịch sử cũ dùng timeout 45 giây và ranh giới đo khác nhau. Không ghép những mẫu đó vào bảng A/C mới.
+
 Xem đặc tả I-01 đến I-08 và tiêu chí đánh giá. [Đặc tả B4](../../../docs/phase2/04-inventory.md) · [Quy trình Kaggle](../../../docs/phase2/05-evaluation.md) · [Kết quả kiểm thử và biểu đồ](RESULTS.md)
 
 ## Chạy kiểm thử trên MySQL
@@ -69,13 +73,13 @@ python -B performance/phase2/inventory/benchmark.py \
 
 | File | Nội dung |
 | --- | --- |
-| `requests.csv` | Từng POST sau làm nóng, gồm cả tải đồng thời, trạng thái HTTP, mã lỗi, timeout và lỗi kết nối |
+| `requests.csv` | Từng POST và GET sau làm nóng. Lọc theo `scenario` và `operation`. GET có số trang, timeout, trạng thái HTTP, lỗi và thời lượng bao gồm giải mã JSON |
 | `adjustments.json` | Kết quả từng lượt theo kích cỡ, dòng MySQL gửi/xem xét, tồn kho trước/sau, RSS trước/sau và thời gian giao dịch MySQL |
 | `history_reads.json` | Thời gian, kích thước và số dòng của GET cũ, trang đầu và trang sâu. Tách số dòng và thời gian SQL của COUNT và SELECT trang. Thử tải đủ qua các trang bằng `--traverse-limit` |
 | `contention.json` | Bốn khách mua và bốn admin cùng thao tác. Trường `repeat` trùng với các hàng tải đồng thời trong `requests.csv` và `contention_repeat` trong `metadata.json`. Có số đơn, phiếu, p95 và chờ khóa InnoDB trong cửa sổ đo |
 | `explain.json` | Kế hoạch truy vấn cả lịch sử và tra theo mã phiếu tại MySQL |
 | `metadata.json` | SHA ứng dụng, thông số phía client và phiên bản môi trường |
-| `summary.csv`, `audit.json` | Tổng hợp từng lượt, p50/p95/p99, tính hợp lệ và đối soát từng lượt gửi theo ID đã commit |
+| `summary.csv`, `audit.json` | Tách POST điều chỉnh và GET theo loại. Báo p50/p95/p99 cho mọi mẫu và mẫu thành công. Đối soát giao dịch ghi theo ID đã commit |
 | `samples.csv` | Hai ảnh chụp RSS của JVM mỗi lượt khi truyền PID hoặc container |
 
 RSS là hai ảnh chụp của tiến trình JVM. Thời gian từ bộ đếm `events_transactions` là thời gian giao dịch phía MySQL. Chờ khóa InnoDB là tổng theo server thử trong cửa sổ cạnh tranh. Ba chỉ số này đo ba việc khác nhau. Chạy benchmark một mình trên DB thử để các bộ đếm MySQL có thể quy về workload. Mẫu local được mô tả riêng trong báo cáo nghiệm thu.

@@ -1,0 +1,24 @@
+{
+  "db_down_ms": 3848.875,
+  "db_up_ms": 15304.563,
+  "mysql_start_ms": 5303.368,
+  "ready_down_ms": 4025.315,
+  "ready_up_ms": 19279.3,
+  "open_ms": 5617.7,
+  "closed_ms": 26820.7,
+  "first_ok_ms": 26754.287,
+  "stable_ms": 26823.397,
+  "catalog": {
+    "ok": 73,
+    "CATALOG_UNAVAILABLE": 20,
+    "CATALOG_CIRCUIT_OPEN": 207
+  },
+  "sent": 300,
+  "adapter_total": 93,
+  "adapter_down": 17,
+  "guarded": 93,
+  "trials": 6,
+  "open_admissions": 0,
+  "live_ok": 30,
+  "ready_probes": 30
+}

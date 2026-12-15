@@ -107,6 +107,30 @@ class OpenApiContractTest(unittest.TestCase):
         error = SPEC["components"]["responses"]["CatalogUnavailable"]
         self.assertEqual(error["headers"]["Retry-After"]["schema"]["minimum"], 1)
 
+    def test_order_admission_errors_only_apply_to_order_writes(self):
+        writes = {("/api/orders", "post"), ("/api/cart/checkout", "post")}
+        for status, name, code in (
+            ("429", "OrderRateExceeded", "ORDER_RATE_EXCEEDED"),
+            ("503", "OrderCapacityExceeded", "ORDER_CAPACITY_EXCEEDED"),
+        ):
+            ref = "#/components/responses/" + name
+            used_by = {(path, method) for path, method, op in operations()
+                       if op["responses"].get(status, {}).get("$ref") == ref}
+            self.assertEqual(used_by, writes, code)
+            response = SPEC["components"]["responses"][name]
+            retry = response["headers"]["Retry-After"]
+            self.assertTrue(retry["required"])
+            self.assertEqual(retry["schema"]["type"], "integer")
+            self.assertEqual(retry["schema"]["minimum"], 1)
+            self.assertEqual(retry["schema"].get("maximum"), 1 if status == "503" else None)
+            media = response["content"]["application/json"]
+            self.assertEqual(media["schema"]["$ref"], "#/components/schemas/ApiError")
+            examples = [item["value"] for item in media["examples"].values()]
+            self.assertEqual({(e["path"], "post") for e in examples}, writes)
+            for example in examples:
+                self.assertEqual(example["status"], int(status))
+                self.assertEqual(example["code"], code)
+
     def test_enums_match_source(self):
         for name in ("Role", "ProductStatus", "OrderStatus"):
             path = JAVA / "vn/edu/sales/domain/model" / (name + ".java")

@@ -29,6 +29,7 @@ public class OrderController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @OrderWriteResponses
     public OrderResponse create(Authentication authentication, @Valid @RequestBody CreateOrderRequest request) {
         List<OrderService.CreateLine> lines = request.items().stream()
                 .map(item -> new OrderService.CreateLine(item.productId(), item.quantity())).toList();

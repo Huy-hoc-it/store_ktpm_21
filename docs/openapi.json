@@ -1099,8 +1099,14 @@
           "409": {
             "$ref": "#/components/responses/Conflict"
           },
+          "429": {
+            "$ref": "#/components/responses/OrderRateExceeded"
+          },
           "500": {
             "$ref": "#/components/responses/DatabaseError"
+          },
+          "503": {
+            "$ref": "#/components/responses/OrderCapacityExceeded"
           }
         },
         "requestBody": {
@@ -1162,8 +1168,14 @@
           "409": {
             "$ref": "#/components/responses/Conflict"
           },
+          "429": {
+            "$ref": "#/components/responses/OrderRateExceeded"
+          },
           "500": {
             "$ref": "#/components/responses/DatabaseError"
+          },
+          "503": {
+            "$ref": "#/components/responses/OrderCapacityExceeded"
           }
         },
         "requestBody": {
@@ -2732,6 +2744,97 @@
               "message": "Không thể truy cập database (500).",
               "path": "/api/orders",
               "fields": null
+            }
+          }
+        }
+      },
+      "OrderRateExceeded": {
+        "description": "ORDER_RATE_EXCEEDED khi hai API tạo đơn đã dùng hết hạn mức tốc độ chung. Yêu cầu bị từ chối trước khi bắt đầu giao dịch.",
+        "headers": {
+          "Retry-After": {
+            "description": "Số giây đến khi có thêm một lượt, làm tròn lên và tối thiểu 1 giây.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            },
+            "examples": {
+              "createOrder": {
+                "summary": "Đặt đơn trực tiếp",
+                "value": {
+                  "timestamp": "2026-10-27T03:30:00Z",
+                  "status": 429,
+                  "code": "ORDER_RATE_EXCEEDED",
+                  "message": "Quá giới hạn tốc độ đặt hàng. Vui lòng thử lại sau.",
+                  "path": "/api/orders",
+                  "fields": null
+                }
+              },
+              "checkout": {
+                "summary": "Đặt đơn từ giỏ hàng",
+                "value": {
+                  "timestamp": "2026-10-27T03:30:00Z",
+                  "status": 429,
+                  "code": "ORDER_RATE_EXCEEDED",
+                  "message": "Quá giới hạn tốc độ đặt hàng. Vui lòng thử lại sau.",
+                  "path": "/api/cart/checkout",
+                  "fields": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "OrderCapacityExceeded": {
+        "description": "ORDER_CAPACITY_EXCEEDED khi tất cả suất ghi đơn đều đang bận. Yêu cầu bị từ chối trước khi bắt đầu giao dịch.",
+        "headers": {
+          "Retry-After": {
+            "description": "Luôn chờ 1 giây trước khi thử lại.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            },
+            "examples": {
+              "createOrder": {
+                "summary": "Đặt đơn trực tiếp",
+                "value": {
+                  "timestamp": "2026-10-27T03:30:00Z",
+                  "status": 503,
+                  "code": "ORDER_CAPACITY_EXCEEDED",
+                  "message": "Hệ thống đang xử lý nhiều đơn. Vui lòng thử lại sau.",
+                  "path": "/api/orders",
+                  "fields": null
+                }
+              },
+              "checkout": {
+                "summary": "Đặt đơn từ giỏ hàng",
+                "value": {
+                  "timestamp": "2026-10-27T03:30:00Z",
+                  "status": 503,
+                  "code": "ORDER_CAPACITY_EXCEEDED",
+                  "message": "Hệ thống đang xử lý nhiều đơn. Vui lòng thử lại sau.",
+                  "path": "/api/cart/checkout",
+                  "fields": null
+                }
+              }
             }
           }
         }

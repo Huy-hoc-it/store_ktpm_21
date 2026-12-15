@@ -1,0 +1,8 @@
+kind,route,outcome,count,p50_ms,p95_ms,p99_ms
+probe,/api/products/{id},200,3,372.282,746.812,746.812
+probe,/api/products/{id},all,3,372.282,746.812,746.812
+recovery,/api/products/{id},200,3,9.589,25.681,25.681
+recovery,/api/products/{id},all,3,9.589,25.681,25.681
+write,/api/orders,201,50,458.06,817.898,848.388
+write,/api/orders,BUSINESS_CONFLICT,150,955.531,1094.458,1110.347
+write,/api/orders,all,200,920.717,1084.838,1107.452

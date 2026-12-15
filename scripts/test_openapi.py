@@ -82,7 +82,7 @@ class OpenApiContractTest(unittest.TestCase):
 
     def test_roles_match_security_config(self):
         for path, method, op in operations():
-            public = path.startswith("/api/auth/") or path == "/api/health" or (
+            public = path.startswith("/api/auth/") or path in {"/api/health", "/api/health/ready"} or (
                 method == "get" and path.startswith("/api/products"))
             if public:
                 self.assertEqual(op["security"], [])
@@ -95,6 +95,17 @@ class OpenApiContractTest(unittest.TestCase):
                 self.assertEqual(op["x-roles"], role, (method, path))
                 self.assertIn("401", op["responses"])
                 self.assertIn("403", op["responses"])
+
+    def test_readiness_and_catalog_have_distinct_failure_contracts(self):
+        ready = SPEC["paths"]["/api/health/ready"]["get"]["responses"]
+        self.assertEqual(set(ready), {"200", "503"})
+        for code, state in (("200", "UP"), ("503", "DOWN")):
+            self.assertEqual(ready[code]["content"]["application/json"]["example"], {"status": state})
+        for path in ("/api/products", "/api/products/search", "/api/products/{id}"):
+            response = SPEC["paths"][path]["get"]["responses"]["503"]
+            self.assertEqual(response["$ref"], "#/components/responses/CatalogUnavailable")
+        error = SPEC["components"]["responses"]["CatalogUnavailable"]
+        self.assertEqual(error["headers"]["Retry-After"]["schema"]["minimum"], 1)
 
     def test_enums_match_source(self):
         for name in ("Role", "ProductStatus", "OrderStatus"):

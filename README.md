@@ -68,6 +68,27 @@ Backend một cửa hàng: công bố sản phẩm, đặt đơn và quản lý 
 
 ## 6. API
 
+### Tình trạng dịch vụ và danh mục công khai
+
+| Phép kiểm tra | Kết quả |
+| --- | --- |
+| `GET /api/health` | Kiểm tra tiến trình, giữ nguyên healthcheck của Docker |
+| `GET /api/health/ready` | Thử `SELECT 1` trên pool ứng dụng. Trả 200 với `{"status":"UP"}` hoặc 503 với `{"status":"DOWN"}` |
+| Ba GET sản phẩm bên dưới | Lỗi kết nối trả 503 `CATALOG_UNAVAILABLE`. Mạch từ chối trả 503 `CATALOG_CIRCUIT_OPEN`. Cả hai có `Retry-After` theo giây |
+
+Truyền các biến sau cho JAR hoặc Compose. Đây là mặc định của nhánh B2. Giao dịch đơn hàng, checkout và điều chỉnh kho giữ đường truy cập cũ.
+
+| Biến | Mặc định | Tác dụng |
+| --- | ---: | --- |
+| `DB_PROBE_TIMEOUT_MS` | 1500 | Thời gian chờ tối đa của readiness tính bằng ms |
+| `CATALOG_WINDOW` | 20 | Số kết quả gần nhất được xét |
+| `CATALOG_MIN_CALLS` | 10 | Số mẫu tối thiểu trước khi đánh giá |
+| `CATALOG_FAILURE_PERCENT` | 50 | Tỷ lệ lỗi hạ tầng để mở mạch, tính bằng % |
+| `CATALOG_OPEN_SECONDS` | 10 | Thời gian chờ trước khi thử lại |
+| `CATALOG_HALF_OPEN_CALLS` | 3 | Số lượt thử tối đa, cần đủ số lượt thành công để đóng mạch |
+
+[Báo cáo B2 và biểu đồ phục hồi](docs/phase2/02-reliability-report.md) · [Cách chạy thử MySQL riêng](performance/phase2/reliability/README.md)
+
 ### 6.1. Tài khoản và sản phầm
 | Method | Đường dẫn | Quyền | Mục đích |
 | :--- | :--- | :--- | :--- |
@@ -169,9 +190,9 @@ cổng `3306`; mật khẩu database cũng không phải mật khẩu đăng nh�
 ## 8. Dùng thử tính năng và xem đặc tả API
 
 - File chuẩn OpenAPI: [docs/openapi.json](docs/openapi.json), có request/response,
-  tham số, validation, JWT, quyền và lỗi cho đủ 29 thao tác API.
+  tham số, validation, JWT, quyền và lỗi cho đủ 30 thao tác API.
 - Preview không gửi request: [docs/api-preview.html](docs/api-preview.html).
-  Mở file HTML rồi chọn `openapi.json.
+  Mở file HTML rồi chọn `openapi.json`.
   Hoặc mở [Swagger Editor](https://editor.swagger.io/) và import/dán JSON.
 - Swagger của ứng dụng dùng để gọi API thật. JSON sinh từ app đang chạy:
   [H2](http://localhost:18080/v3/api-docs) / [Docker](http://localhost:18081/v3/api-docs).
@@ -206,6 +227,7 @@ bằng IntelliJ HTTP Client; dùng môi trường `h2` hoặc khai báo môi tr�
 .\mvnw.cmd clean verify
 python -m unittest discover -s scripts -p "test_*.py"
 python -m unittest performance.test_report
+  python -m unittest discover -s performance/phase2/reliability
 python scripts/verify_mysql.py --base-url http://localhost:18081
 ```
 

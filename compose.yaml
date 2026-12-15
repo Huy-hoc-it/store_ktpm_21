@@ -23,6 +23,12 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: mysql
       SERVER_PORT: 8080
+      DB_PROBE_TIMEOUT_MS: ${DB_PROBE_TIMEOUT_MS:-1500}
+      CATALOG_WINDOW: ${CATALOG_WINDOW:-20}
+      CATALOG_MIN_CALLS: ${CATALOG_MIN_CALLS:-10}
+      CATALOG_FAILURE_PERCENT: ${CATALOG_FAILURE_PERCENT:-50}
+      CATALOG_OPEN_SECONDS: ${CATALOG_OPEN_SECONDS:-10}
+      CATALOG_HALF_OPEN_CALLS: ${CATALOG_HALF_OPEN_CALLS:-3}
       DB_URL: jdbc:mysql://mysql:3306/single_store_team?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Bangkok
       DB_USERNAME: ${MYSQL_USER:-single_store_team_user}
       DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}

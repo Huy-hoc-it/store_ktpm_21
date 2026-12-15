@@ -1,0 +1,9 @@
+kind,route,outcome,n,seconds,rps,share,p50_ms,p95_ms,p99_ms
+catalog,/api/products/{id},all,1200,120,10.0,1.0,6.639,806.633,807.566
+catalog,/api/products/{id},DATABASE_ERROR,344,120,2.8667,0.286667,805.861,807.472,809.242
+catalog,/api/products/{id},ok,856,120,7.1333,0.713333,6.185,7.794,21.834
+db,SELECT 1,all,600,120,5.0,1.0,2.222,3.201,4.526
+db,SELECT 1,DOWN,157,120,1.3083,0.261667,1.525,2.252,3.018
+db,SELECT 1,UP,443,120,3.6917,0.738333,2.336,3.466,5.128
+live,/api/health,all,120,120,1.0,1.0,3.103,3.821,4.342
+live,/api/health,ok,120,120,1.0,1.0,3.103,3.821,4.342

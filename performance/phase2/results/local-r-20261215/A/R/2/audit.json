@@ -1,0 +1,13 @@
+{
+  "audit_valid": true,
+  "status": 201,
+  "order_id": 1,
+  "orders": 1,
+  "items": 1,
+  "sales": 1,
+  "reversals": 0,
+  "stock_before": 20,
+  "stock_after": 19,
+  "other_stock": 35,
+  "reason": ""
+}

@@ -18,6 +18,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -29,9 +30,13 @@ class ProductServiceTest {
     }
 
     private ProductService service(InMemoryProductRepository repository, InventoryStore inventory) {
-        return new ProductService(repository, inventory, new TransactionRunner() {
-            @Override public <T> T execute(java.util.function.Supplier<T> work) { return work.get(); }
-        }, new InMemoryAdminRepository());
+        TransactionRunner transactions = new TransactionRunner() {
+            @Override
+            public <T> T execute(Supplier<T> work) {
+                return work.get();
+            }
+        };
+        return new ProductService(repository, inventory, transactions, new InMemoryAdminRepository(), Supplier::get);
     }
 
     @Test

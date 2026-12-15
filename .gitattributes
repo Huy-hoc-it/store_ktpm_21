@@ -3,3 +3,4 @@
 mvnw text eol=lf
 *.cmd text eol=crlf
 performance/results/** -text linguist-generated=true
+performance/phase2/results/** -text linguist-generated=true

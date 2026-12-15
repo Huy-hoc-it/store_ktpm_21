@@ -1,0 +1,195 @@
+{
+  "local_date": "2026-12-15",
+  "platform": "Windows, JDK 21.0.12.1, MySQL Docker 8.4.13, Python 3.12.14",
+  "scope": "Temporary combinations for local regression only. No C release or Kaggle C measurements.",
+  "base": "0979671e84d59000f4ff24f5444242757077321c",
+  "inputs": {
+    "B1": "e406dd90c79372e92cc5f647a1087eedc7ccca63",
+    "B4": "f8cb70de552541b07046f146c610cb67650e4187",
+    "B2": "eaafec0b0f85cd9d2bcdfe2e661559ddab03d1d7",
+    "B3": "6ddb7fc53f35e015deb919a3117fc4e428f9f778"
+  },
+  "resolutions": {
+    "README.md": "30 operations",
+    "scripts/test_openapi.py": "verify 30 operations and compare with controllers"
+  },
+  "stages": {
+    "B1": {
+      "src_tree": "40d2a8256880c86a33098521dda86e08b417fa7f",
+      "surefire": 139,
+      "failsafe": 2,
+      "python_scripts": 27,
+      "python_report": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "B1+B4": {
+      "src_tree": "f9b4db541400338cb20f9cbb2c8d40ea749e82b9",
+      "surefire": 139,
+      "failsafe": 2,
+      "python_scripts": 27,
+      "python_report": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "B1+B4+B2": {
+      "src_tree": "4a5cea40007c1c7340a018524733630d71b27b43",
+      "surefire": 164,
+      "failsafe": 2,
+      "python_scripts": 28,
+      "python_report": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "B1+B4+B2+B3": {
+      "src_tree": "94ab97d73fbb3970e4512290535201dcc0e750b1",
+      "surefire": 168,
+      "failsafe": 6,
+      "python_scripts": 28,
+      "python_report": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "jar_sha256": {
+    "A": "bcafae380bcc558702ac4d96e81df61d24d88e4fd66a8150ea7e2a85a7152835",
+    "B1": "a9e7b046de930e7bf4fddfa8dd8a9af5e6d48bbe6ceb7c3547f31b1fb530b673",
+    "B14": "3db7e46d87808c83255ffe48d9675572c25500a7650408df51d74e20603c2df6",
+    "B142": "c727a69a32bdf73abedebf79863c9d419c0ff6384d13a15b545ef101af3910a3",
+    "B1423": "3cc7e3652a06d0642ba92b2991ca9fdcbec27c53902d0846a64bd91f4dcd2a12"
+  },
+  "q": {
+    "compared": [
+      "A",
+      "B1",
+      "B1+B4+B2+B3"
+    ],
+    "http_cases": 8,
+    "responses_sha256": "1528002e343ea0cfb1faee7a639ff076ff8977ced3429d4a7f85c1013f0233bf",
+    "combined_sql_counts_match": "B1.csv",
+    "q06_commits": 37,
+    "q06_distinct_intermediate_pages": 36
+  },
+  "x01": [
+    {
+      "build": "B1",
+      "reader_threads": 1,
+      "reads_in_batch": 3,
+      "scenario": "X-01",
+      "environment": "local",
+      "limits": false,
+      "customers": 200,
+      "posts": {
+        "201": 50,
+        "409 BUSINESS_CONFLICT": 150
+      },
+      "reads_after": 200,
+      "initial": 50,
+      "remaining": 0,
+      "orders": 50,
+      "lines": 50,
+      "sales": 50
+    },
+    {
+      "build": "B1+B4+B2+B3",
+      "reader_threads": 1,
+      "reads_in_batch": 1,
+      "scenario": "X-01",
+      "environment": "local",
+      "limits": false,
+      "customers": 200,
+      "posts": {
+        "201": 50,
+        "409 BUSINESS_CONFLICT": 150
+      },
+      "reads_after": 200,
+      "initial": 50,
+      "remaining": 0,
+      "orders": 50,
+      "lines": 50,
+      "sales": 50
+    },
+    {
+      "build": "B1+B4+B2+B3",
+      "reader_threads": 1,
+      "reads_in_batch": 11,
+      "scenario": "X-01",
+      "environment": "local",
+      "limits": true,
+      "customers": 200,
+      "posts": {
+        "201": 6,
+        "429 ORDER_RATE_EXCEEDED": 186,
+        "503 ORDER_CAPACITY_EXCEEDED": 8
+      },
+      "reads_after": 200,
+      "initial": 50,
+      "remaining": 44,
+      "orders": 6,
+      "lines": 6,
+      "sales": 6
+    },
+    {
+      "build": "B1",
+      "reader_threads": 8,
+      "reads_overlapping_post": 16,
+      "scenario": "X-01",
+      "environment": "local",
+      "limits": false,
+      "customers": 200,
+      "posts": {
+        "201": 50,
+        "409 BUSINESS_CONFLICT": 150
+      },
+      "reads_after": 200,
+      "initial": 50,
+      "remaining": 0,
+      "orders": 50,
+      "lines": 50,
+      "sales": 50
+    },
+    {
+      "build": "B1+B4+B2+B3",
+      "reader_threads": 8,
+      "reads_overlapping_post": 16,
+      "scenario": "X-01",
+      "environment": "local",
+      "limits": false,
+      "customers": 200,
+      "posts": {
+        "201": 50,
+        "409 BUSINESS_CONFLICT": 150
+      },
+      "reads_after": 200,
+      "initial": 50,
+      "remaining": 0,
+      "orders": 50,
+      "lines": 50,
+      "sales": 50
+    },
+    {
+      "build": "B1+B4+B2+B3",
+      "reader_threads": 8,
+      "reads_overlapping_post": 171,
+      "scenario": "X-01",
+      "environment": "local",
+      "limits": true,
+      "customers": 200,
+      "posts": {
+        "201": 6,
+        "429 ORDER_RATE_EXCEEDED": 184,
+        "503 ORDER_CAPACITY_EXCEEDED": 10
+      },
+      "reads_after": 200,
+      "initial": 50,
+      "remaining": 44,
+      "orders": 6,
+      "lines": 6,
+      "sales": 6
+    }
+  ]
+}

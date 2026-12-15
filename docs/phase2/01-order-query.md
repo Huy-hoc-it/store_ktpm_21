@@ -1,12 +1,12 @@
 # Người 1 · Q · CQRS cho danh sách đơn hàng
 
-[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md) · [Mẫu báo cáo](06-defense.md)
+[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md) · [Mẫu báo cáo](06-defense.md) · [Kiểm thử và số SQL trên MySQL](../../performance/phase2/order-query/README.md)
 
 **Câu hỏi nghiên cứu.** Với cùng trang kết quả, tách truy vấn đọc khỏi cách nạp từng đơn có thể giữ số câu SQL cố định khi tăng số đơn trên trang hay không? Thuộc tính chính là hiệu năng. Căn cứ là CQRS trong bài DB, trang 3–7.
 
 ## Q1. Tái hiện trên A
 
-Đọc [OrderService.search](../../src/main/java/vn/edu/sales/application/services/OrderService.java#L98), [JdbcOrderSearchStore](../../src/main/java/vn/edu/sales/infrastructure/persistence/order/JdbcOrderSearchStore.java) và [OrderRepositoryAdapter](../../src/main/java/vn/edu/sales/infrastructure/persistence/order/OrderRepositoryAdapter.java). Bước đếm và lấy ID đã nằm trong JDBC. Service vẫn duyệt từng ID và gọi `findById`, mỗi lần yêu cầu chi tiết sản phẩm. Với k đơn thực có, dự đoán 2 + k truy vấn dữ liệu. Đếm thật ở MySQL trước khi kết luận. Tách phần tra cứu user, xác thực và lệnh điều khiển giao dịch.
+Đọc [OrderService.search](https://github.com/Huy-hoc-it/store_ktpm_21/blob/c5009257fb3488cf63ded9209795cb85cb839354/src/main/java/vn/edu/sales/application/services/OrderService.java#L98), [JdbcOrderSearchStore](https://github.com/Huy-hoc-it/store_ktpm_21/blob/c5009257fb3488cf63ded9209795cb85cb839354/src/main/java/vn/edu/sales/infrastructure/persistence/order/JdbcOrderSearchStore.java) và [OrderRepositoryAdapter](https://github.com/Huy-hoc-it/store_ktpm_21/blob/c5009257fb3488cf63ded9209795cb85cb839354/src/main/java/vn/edu/sales/infrastructure/persistence/order/OrderRepositoryAdapter.java). Bước đếm và lấy ID đã nằm trong JDBC. Service vẫn duyệt từng ID và gọi `findById`, mỗi lần yêu cầu chi tiết sản phẩm. Với k đơn thực có, dự đoán 2 + k truy vấn dữ liệu. Đếm thật ở MySQL trước khi kết luận. Tách phần tra cứu user, xác thực và lệnh điều khiển giao dịch.
 
 ```mermaid
 flowchart LR

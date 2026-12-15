@@ -1,0 +1,146 @@
+{
+  "samples": [
+    {
+      "actor": "alice",
+      "page": 0,
+      "size": 10,
+      "returned": 10,
+      "lines": 30,
+      "elapsed_ms": 25.706,
+      "order_selects": 2,
+      "user_selects": 1,
+      "total_sql": 9
+    },
+    {
+      "actor": "alice",
+      "page": 0,
+      "size": 20,
+      "returned": 20,
+      "lines": 60,
+      "elapsed_ms": 34.717,
+      "order_selects": 2,
+      "user_selects": 1,
+      "total_sql": 9
+    },
+    {
+      "actor": "alice",
+      "page": 0,
+      "size": 50,
+      "returned": 50,
+      "lines": 150,
+      "elapsed_ms": 37.682,
+      "order_selects": 2,
+      "user_selects": 1,
+      "total_sql": 9
+    },
+    {
+      "actor": "alice",
+      "page": 0,
+      "size": 100,
+      "returned": 100,
+      "lines": 300,
+      "elapsed_ms": 47.631,
+      "order_selects": 2,
+      "user_selects": 1,
+      "total_sql": 9
+    },
+    {
+      "actor": "alice",
+      "page": 20,
+      "size": 10,
+      "returned": 0,
+      "lines": 0,
+      "elapsed_ms": 24.785,
+      "order_selects": 1,
+      "user_selects": 1,
+      "total_sql": 8
+    },
+    {
+      "actor": "admin",
+      "page": 0,
+      "size": 10,
+      "returned": 10,
+      "lines": 30,
+      "elapsed_ms": 22.924,
+      "order_selects": 2,
+      "user_selects": 0,
+      "total_sql": 8
+    },
+    {
+      "actor": "admin",
+      "page": 0,
+      "size": 20,
+      "returned": 20,
+      "lines": 60,
+      "elapsed_ms": 24.387,
+      "order_selects": 2,
+      "user_selects": 0,
+      "total_sql": 8
+    },
+    {
+      "actor": "admin",
+      "page": 0,
+      "size": 50,
+      "returned": 50,
+      "lines": 150,
+      "elapsed_ms": 24.236,
+      "order_selects": 2,
+      "user_selects": 0,
+      "total_sql": 8
+    },
+    {
+      "actor": "admin",
+      "page": 0,
+      "size": 100,
+      "returned": 100,
+      "lines": 300,
+      "elapsed_ms": 24.719,
+      "order_selects": 2,
+      "user_selects": 0,
+      "total_sql": 8
+    },
+    {
+      "actor": "admin",
+      "page": 20,
+      "size": 10,
+      "returned": 0,
+      "lines": 0,
+      "elapsed_ms": 23.86,
+      "order_selects": 1,
+      "user_selects": 0,
+      "total_sql": 7
+    }
+  ],
+  "snapshot": {
+    "order_id": 125,
+    "lines": 5,
+    "product_id": 105,
+    "purchase_name": "Món Q5",
+    "purchase_price": 105.25,
+    "current_name": "New price",
+    "current_price": 199,
+    "quantity": 5,
+    "line_total": 526.25,
+    "order_total": 1558.75,
+    "filtered_ids": {
+      "alice": [
+        116,
+        104,
+        124,
+        112,
+        100,
+        120,
+        108
+      ],
+      "bob": [
+        140,
+        128,
+        148,
+        136,
+        144,
+        132
+      ]
+    }
+  },
+  "responses_sha256": "1528002e343ea0cfb1faee7a639ff076ff8977ced3429d4a7f85c1013f0233bf"
+}

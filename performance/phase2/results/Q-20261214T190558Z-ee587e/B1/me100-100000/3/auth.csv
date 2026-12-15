@@ -1,0 +1,7 @@
+probe,attempt,duration_ms
+login,1,103.255
+login,2,98.897
+login,3,101.826
+profile,1,17.024
+profile,2,9.589
+profile,3,9.417

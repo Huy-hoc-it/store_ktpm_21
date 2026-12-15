@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Một trang đơn hàng đi qua hệ thống thế nào?</title><desc id="desc">Cùng MySQL và cùng hợp đồng HTTP. Luồng ghi tiếp tục dùng OrderService.</desc>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1200.00" height="680" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1200.00" height="7" rx="0" fill="#027a72"/>
+<text x="52.00" y="51" font-size="18" fill="#027a72" font-weight="700" text-anchor="start">01   /   THIẾT KẾ</text>
+<text x="52.00" y="105" font-size="36" fill="#102e43" font-weight="700" text-anchor="start">Một trang đơn hàng đi qua hệ thống thế nào?</text>
+<text x="52.00" y="143" font-size="21" fill="#456177" font-weight="400" text-anchor="start">Cùng MySQL và cùng hợp đồng HTTP. Luồng ghi tiếp tục dùng OrderService.</text>
+<text x="52.00" y="194" font-size="22" fill="#425875" font-weight="700" text-anchor="start">A   /   OrderService.search</text>
+<rect x="52" y="212" width="248.00" height="73" rx="8" fill="#eff3f8"/>
+<text x="176.00" y="256" font-size="21" fill="#425875" font-weight="700" text-anchor="middle">Đếm đơn</text>
+<text x="319.00" y="256" font-size="24" fill="#456177" font-weight="700" text-anchor="middle">→</text>
+<rect x="338" y="212" width="248.00" height="73" rx="8" fill="#eff3f8"/>
+<text x="462.00" y="256" font-size="21" fill="#425875" font-weight="700" text-anchor="middle">Lấy ID theo trang</text>
+<text x="605.00" y="256" font-size="24" fill="#456177" font-weight="700" text-anchor="middle">→</text>
+<rect x="624" y="212" width="248.00" height="73" rx="8" fill="#eff3f8"/>
+<text x="748.00" y="256" font-size="21" fill="#425875" font-weight="700" text-anchor="middle">Nạp từng đơn</text>
+<text x="891.00" y="256" font-size="24" fill="#456177" font-weight="700" text-anchor="middle">→</text>
+<rect x="910" y="212" width="238.00" height="73" rx="8" fill="#425875"/>
+<text x="1029.00" y="257" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">2 + k SELECT</text>
+<text x="52.00" y="370" font-size="22" fill="#027a72" font-weight="700" text-anchor="start">B1   /   OrderQueryService → JdbcOrderPageReader</text>
+<rect x="52" y="388" width="248.00" height="73" rx="8" fill="#ddf4ef"/>
+<text x="176.00" y="432" font-size="21" fill="#027a72" font-weight="700" text-anchor="middle">Đếm đơn</text>
+<text x="319.00" y="432" font-size="24" fill="#456177" font-weight="700" text-anchor="middle">→</text>
+<rect x="338" y="388" width="248.00" height="73" rx="8" fill="#ddf4ef"/>
+<text x="462.00" y="432" font-size="21" fill="#027a72" font-weight="700" text-anchor="middle">Phân trang ID</text>
+<text x="605.00" y="432" font-size="24" fill="#456177" font-weight="700" text-anchor="middle">→</text>
+<rect x="624" y="388" width="248.00" height="73" rx="8" fill="#ddf4ef"/>
+<text x="748.00" y="432" font-size="21" fill="#027a72" font-weight="700" text-anchor="middle">JOIN dòng hàng</text>
+<text x="891.00" y="432" font-size="24" fill="#456177" font-weight="700" text-anchor="middle">→</text>
+<rect x="910" y="388" width="238.00" height="73" rx="8" fill="#027a72"/>
+<text x="1029.00" y="433" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">2 SELECT</text>
+<text x="52.00" y="316" font-size="20" fill="#456177" font-weight="400" text-anchor="start">k là số đơn trả về. Với 100 đơn, A nạp từng đơn qua 100 lần gọi findById.</text>
+<text x="52.00" y="492" font-size="20" fill="#456177" font-weight="400" text-anchor="start">B1 chọn ID và JOIN trong cùng câu SQL thứ hai. Trang rỗng dừng sau câu đếm.</text>
+<rect x="52" y="514" width="1096.00" height="56" rx="6" fill="#f1f6f6"/>
+<text x="72.00" y="550" font-size="22" fill="#102e43" font-weight="700" text-anchor="start">Giới hạn số đơn trước khi JOIN giữ đủ mọi dòng hàng, kể cả đơn cuối trang.</text>
+<rect x="52" y="592" width="1096.00" height="2" rx="0" fill="#d9e3e9"/>
+<text x="52.00" y="627" font-size="18" fill="#102e43" font-weight="700" text-anchor="start">MySQL 8.4.13  ·  A c5009257  /  B1 e406dd90</text>
+<text x="52.00" y="656" font-size="17" fill="#456177" font-weight="400" text-anchor="start">Nguồn  ·  OrderService.java (A), JdbcOrderPageReader.java (B1), results/A.csv và B1.csv</text>
+</g></svg>

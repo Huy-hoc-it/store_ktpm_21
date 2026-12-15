@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Trang admin giảm 54,48% p95 ở quy mô 100.000 đơn</title><desc id="desc">Trung vị 3 lượt trên mỗi bản  ·  100 đơn/trang  ·  20 client  ·  30 giây làm nóng và 60 giây đo.</desc>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1200.00" height="680" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1200.00" height="7" rx="0" fill="#027a72"/>
+<text x="52.00" y="51" font-size="18" fill="#027a72" font-weight="700" text-anchor="start">03   /   ĐỘ TRỄ HTTP</text>
+<text x="52.00" y="105" font-size="36" fill="#102e43" font-weight="700" text-anchor="start">Trang admin giảm 54,48% p95 ở quy mô 100.000 đơn</text>
+<text x="52.00" y="143" font-size="21" fill="#456177" font-weight="400" text-anchor="start">Trung vị 3 lượt trên mỗi bản  ·  100 đơn/trang  ·  20 client  ·  30 giây làm nóng và 60 giây đo.</text>
+<text x="53.00" y="190" font-size="18" fill="#456177" font-weight="700" text-anchor="start">p95 thành công (ms)</text>
+<rect x="870" y="174" width="19.00" height="19" rx="3" fill="#425875"/>
+<text x="898.00" y="190" font-size="18" fill="#102e43" font-weight="700" text-anchor="start">A · Pha 1</text>
+<rect x="1012" y="174" width="19.00" height="19" rx="3" fill="#027a72"/>
+<text x="1040.00" y="190" font-size="18" fill="#102e43" font-weight="700" text-anchor="start">B1 · CQRS</text>
+<rect x="123" y="492.0" width="1024.00" height="2" rx="0" fill="#d9e3e9"/>
+<text x="105.00" y="498.0" font-size="18" fill="#456177" font-weight="400" text-anchor="end">0</text>
+<rect x="123" y="438.8" width="1024.00" height="1" rx="0" fill="#d9e3e9"/>
+<text x="105.00" y="444.8" font-size="18" fill="#456177" font-weight="400" text-anchor="end">500</text>
+<rect x="123" y="385.6" width="1024.00" height="1" rx="0" fill="#d9e3e9"/>
+<text x="105.00" y="391.6" font-size="18" fill="#456177" font-weight="400" text-anchor="end">1.000</text>
+<rect x="123" y="332.4" width="1024.00" height="1" rx="0" fill="#d9e3e9"/>
+<text x="105.00" y="338.4" font-size="18" fill="#456177" font-weight="400" text-anchor="end">1.500</text>
+<rect x="123" y="279.2" width="1024.00" height="1" rx="0" fill="#d9e3e9"/>
+<text x="105.00" y="285.2" font-size="18" fill="#456177" font-weight="400" text-anchor="end">2.000</text>
+<rect x="123" y="226.0" width="1024.00" height="1" rx="0" fill="#d9e3e9"/>
+<text x="105.00" y="232.0" font-size="18" fill="#456177" font-weight="400" text-anchor="end">2.500</text>
+<text x="293.67" y="527" font-size="21" fill="#102e43" font-weight="700" text-anchor="middle">1.000</text>
+<rect x="197.66666666666663" y="386.823068" width="84.00" height="105.17693200000001" rx="0" fill="#425875"/>
+<text x="239.67" y="376.823068" font-size="20" fill="#425875" font-weight="700" text-anchor="middle">988,5</text>
+<rect x="305.66666666666663" y="456.7000976" width="84.00" height="35.2999024" rx="0" fill="#027a72"/>
+<text x="347.67" y="446.7000976" font-size="20" fill="#027a72" font-weight="700" text-anchor="middle">331,8</text>
+<text x="635.00" y="527" font-size="21" fill="#102e43" font-weight="700" text-anchor="middle">10.000</text>
+<rect x="539.0" y="374.64133200000003" width="84.00" height="117.358668" rx="0" fill="#425875"/>
+<text x="581.00" y="364.64133200000003" font-size="20" fill="#425875" font-weight="700" text-anchor="middle">1.103,0</text>
+<rect x="647.0" y="431.1803768" width="84.00" height="60.81962320000001" rx="0" fill="#027a72"/>
+<text x="689.00" y="421.1803768" font-size="20" fill="#027a72" font-weight="700" text-anchor="middle">571,6</text>
+<text x="976.33" y="527" font-size="21" fill="#102e43" font-weight="700" text-anchor="middle">100.000</text>
+<rect x="880.3333333333334" y="264.8321696" width="84.00" height="227.1678304" rx="0" fill="#425875"/>
+<text x="922.33" y="254.8321696" font-size="20" fill="#425875" font-weight="700" text-anchor="middle">2.135,0</text>
+<rect x="988.3333333333335" y="388.5846264" width="84.00" height="103.4153736" rx="0" fill="#027a72"/>
+<text x="1030.33" y="378.5846264" font-size="20" fill="#027a72" font-weight="700" text-anchor="middle">971,9</text>
+<text x="635.00" y="570" font-size="20" fill="#456177" font-weight="700" text-anchor="middle">Số đơn trong cơ sở dữ liệu</text>
+<rect x="52" y="592" width="1096.00" height="2" rx="0" fill="#d9e3e9"/>
+<text x="52.00" y="627" font-size="18" fill="#102e43" font-weight="700" text-anchor="start">Kaggle CPU  ·  A c5009257  /  B1 35c8191e</text>
+<text x="52.00" y="656" font-size="17" fill="#456177" font-weight="400" text-anchor="start">Nguồn  ·  Q-20261214T190558Z-ee587e/comparison.csv   /   admin100, runner 417d06cd</text>
+</g></svg>

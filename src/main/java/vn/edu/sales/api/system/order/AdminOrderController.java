@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
+import vn.edu.sales.application.services.OrderQueryService;
 import vn.edu.sales.application.services.OrderService;
 import vn.edu.sales.domain.model.OrderStatus;
 
@@ -11,16 +12,18 @@ import vn.edu.sales.domain.model.OrderStatus;
 @RequestMapping("/api/admin/orders")
 public class AdminOrderController {
     private final OrderService orderService;
+    private final OrderQueryService queries;
 
-    public AdminOrderController(OrderService orderService) {
+    public AdminOrderController(OrderService orderService, OrderQueryService queries) {
         this.orderService = orderService;
+        this.queries = queries;
     }
 
     @GetMapping
     public OrderController.PagedOrders getAll(@RequestParam(required = false) OrderStatus status,
                                               @RequestParam(defaultValue = "0") int page,
                                               @RequestParam(defaultValue = "20") int size) {
-        return OrderController.PagedOrders.from(orderService.searchAll(status, "", page, size));
+        return OrderController.PagedOrders.from(queries.searchAll(status, "", page, size));
     }
 
     @GetMapping("/{id}")
@@ -33,7 +36,7 @@ public class AdminOrderController {
                                               @RequestParam(defaultValue = "") String code,
                                               @RequestParam(defaultValue = "0") int page,
                                               @RequestParam(defaultValue = "20") int size) {
-        return OrderController.PagedOrders.from(orderService.searchAll(status, code, page, size));
+        return OrderController.PagedOrders.from(queries.searchAll(status, code, page, size));
     }
 
     @PatchMapping("/{id}/status")

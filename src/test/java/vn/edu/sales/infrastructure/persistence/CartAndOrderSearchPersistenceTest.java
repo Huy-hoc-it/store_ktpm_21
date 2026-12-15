@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestExecutionListeners;
 import org.springframework.test.context.support.DependencyInjectionTestExecutionListener;
@@ -13,7 +12,6 @@ import vn.edu.sales.application.port.out.*;
 import vn.edu.sales.domain.model.*;
 import vn.edu.sales.application.services.OrderService;
 import vn.edu.sales.domain.exception.BusinessConflictException;
-import vn.edu.sales.infrastructure.persistence.order.JdbcOrderSearchStore;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -28,7 +26,7 @@ import static org.assertj.core.api.Assertions.*;
 @TestExecutionListeners(DependencyInjectionTestExecutionListener.class)
 class CartAndOrderSearchPersistenceTest {
     @Autowired CartStore carts;
-    @Autowired OrderSearchStore search;
+    @Autowired OrderPageReader pages;
     @Autowired TransactionRunner transactions;
     @Autowired UserRepository users;
     @Autowired ProductRepository products;
@@ -130,45 +128,48 @@ class CartAndOrderSearchPersistenceTest {
         assertThat(carts.findByUser(alice)).isEmpty();
     }
 
+    private OrderPage search(Long owner, OrderStatus status, String code, int page, int size) {
+        return pages.read(new OrderPageReader.Query(owner, status, code, page, size));
+    }
+
     @Test
     void searchCombinesOwnerStatusAndCodeAndNeverReturnsAnotherOwnersIds() {
-        assertThat(search.search(alice, null, "ALPHA", 0, 20).orderIds()).containsExactly(newer, older);
-        var filtered = search.search(alice, OrderStatus.PENDING, "ALPHA", 0, 20);
-        assertThat(filtered.orderIds()).containsExactly(older);
+        assertThat(search(alice, null, "ALPHA", 0, 20).items())
+                .extracting(OrderPage.Entry::id).containsExactly(newer, older);
+        var filtered = search(alice, OrderStatus.PENDING, " alpha ", 0, 20);
+        assertThat(filtered.items()).extracting(OrderPage.Entry::id).containsExactly(older);
         assertThat(filtered.totalElements()).isEqualTo(1);
-        assertThat(search.search(alice, null, "BETA", 0, 20).orderIds()).isEmpty();
-        assertThat(search.search(bob, null, null, 0, 20).orderIds()).containsExactly(other);
+        assertThat(search(alice, null, "BETA", 0, 20).items()).isEmpty();
+        assertThat(search(bob, null, null, 0, 20).items()).extracting(OrderPage.Entry::id).containsExactly(other);
     }
 
     @Test
     void adminSearchHasStablePagesAndCountAcrossPages() {
-        var first = search.search(null, null, "", 0, 2);
-        var second = search.search(null, null, "", 1, 2);
-        assertThat(first.orderIds()).containsExactly(other, newer);
-        assertThat(second.orderIds()).containsExactly(older);
+        var first = search(null, null, "", 0, 2);
+        var second = search(null, null, "", 1, 2);
+        assertThat(first.items()).extracting(OrderPage.Entry::id).containsExactly(other, newer);
+        assertThat(second.items()).extracting(OrderPage.Entry::id).containsExactly(older);
         assertThat(first.totalElements()).isEqualTo(3);
         assertThat(second.totalElements()).isEqualTo(3);
-        assertThat(search.search(null, null, "", 20, 2).orderIds()).isEmpty();
+        assertThat(search(null, null, "", 20, 2).items()).isEmpty();
+        var farPage = search(null, null, "", Integer.MAX_VALUE, 100);
+        assertThat(farPage.items()).isEmpty();
+        assertThat(farPage.totalElements()).isEqualTo(3);
+        assertThat(farPage.totalPages()).isOne();
     }
 
     @Test
     void codeIsBoundAsDataAndNoMatchesHaveZeroCount() {
-        var result = search.search(alice, null, "' OR 1=1 --", 0, 20);
-        assertThat(result.orderIds()).isEmpty();
+        var result = search(alice, null, "' OR 1=1 --", 0, 20);
+        assertThat(result.items()).isEmpty();
         assertThat(result.totalElements()).isZero();
     }
 
     @Test
     void invalidPaginationIsRejectedBeforeQuerying() {
-        // No JdbcTemplate: invalid input must fail before any database access.
-        var directStore = new JdbcOrderSearchStore(null);
         for (int[] pagination : new int[][] {{-1, 20}, {0, 0}, {0, 101}}) {
-            assertThatThrownBy(() -> directStore.search(null, null, "", pagination[0], pagination[1]))
+            assertThatThrownBy(() -> new OrderPageReader.Query(null, null, "", pagination[0], pagination[1]))
                     .isInstanceOf(IllegalArgumentException.class);
-            // The injected @Repository bean translates the original exception via Spring's proxy.
-            assertThatThrownBy(() -> search.search(null, null, "", pagination[0], pagination[1]))
-                    .isInstanceOf(InvalidDataAccessApiUsageException.class)
-                    .hasCauseInstanceOf(IllegalArgumentException.class);
         }
     }
 
@@ -181,8 +182,11 @@ class CartAndOrderSearchPersistenceTest {
         assertThat(created.items()).hasSize(1);
         assertThat(created.status()).isEqualTo(OrderStatus.PENDING);
         assertThat(products.findById(keyboard.id()).orElseThrow().stockQuantity()).isEqualTo(8);
-        assertThat(search.search(alice, OrderStatus.PENDING, created.orderCode(), 0, 20).orderIds())
-                .containsExactly(created.id());
+        var result = search(alice, OrderStatus.PENDING, created.orderCode(), 0, 20);
+        assertThat(result.items()).extracting(OrderPage.Entry::id).containsExactly(created.id());
+        var line = result.items().getFirst().items().getFirst();
+        assertThat(line.productName()).isEqualTo("Keyboard");
+        assertThat(line.lineTotal()).isEqualByComparingTo("240000");
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_movements WHERE order_id=? AND quantity_change=-2",
                 Integer.class, created.id())).isEqualTo(1);
     }
@@ -193,7 +197,7 @@ class CartAndOrderSearchPersistenceTest {
                 List.of(new OrderService.CreateLine(keyboard.id(), 11))))
                 .isInstanceOf(BusinessConflictException.class);
         assertThat(products.findById(keyboard.id()).orElseThrow().stockQuantity()).isEqualTo(10);
-        assertThat(search.search(null, null, "", 0, 20).totalElements()).isEqualTo(3);
+        assertThat(search(null, null, "", 0, 20).totalElements()).isEqualTo(3);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_movements", Integer.class)).isZero();
     }
 }

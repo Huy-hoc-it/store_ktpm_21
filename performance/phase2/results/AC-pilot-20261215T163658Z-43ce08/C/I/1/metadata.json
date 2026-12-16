@@ -1,0 +1,27 @@
+{
+  "run_id": "1",
+  "environment": "Kaggle CPU",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "cpu_model": "x86_64",
+  "python": "3.13.18",
+  "mysql": "8.0.46-0ubuntu0.24.04.6",
+  "version": "C",
+  "sha": "bef5759a3585f6f2721135ed5d81fff29ef882f6",
+  "runner_sha": "9e5299924741ba3f28f65ecbd0a6179754f6059ab893b6222cbefc45f1331332",
+  "timestamp_utc": "2026-12-15T16:39:02.418166+00:00",
+  "sizes": [
+    1000
+  ],
+  "requests": 4,
+  "repeats": 1,
+  "repeat_offset": 0,
+  "sequential_clients": 1,
+  "contention_clients": 8,
+  "contention_repeat": 1,
+  "fixture": "stock 10 with alternating +1/-1 movements",
+  "warmup_seconds": 30,
+  "http_timeout_seconds": 6,
+  "base_url": "http://127.0.0.1:52401",
+  "history_timing": "HTTP through JSON decode, traversal sums individual GET timings"
+}

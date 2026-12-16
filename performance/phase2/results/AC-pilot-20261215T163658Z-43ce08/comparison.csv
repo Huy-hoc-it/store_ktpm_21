@@ -1,0 +1,48 @@
+case,metric,A_n,C_n,A_median,C_median,C_minus_A
+I,1000/p95_post_ms,1,1,27.808989999982714,24.87287799999649,-2.936111999986224
+I,1000/rows_per_post,1,1,1002.5,1.0,-1001.5
+I,1000/get_valid,1,1,1,1,0
+I,1000/legacy_ms,1,1,49.69816999999921,42.815194000013435,-6.882975999985774
+I,1000/first_ms,0,1,,23.654628000031153,
+I,1000/deep_ms,0,1,,11.523517000000538,
+I,1000/page_traversal_ms,0,1,,162.1969820000686,
+Q-admin,n,1,1,80,713,633
+Q-admin,p95_ms,1,1,391.84,51.537,-340.303
+Q-admin,success_rps,1,1,16.0,142.6,126.6
+Q-admin,error_count,1,1,0,0,0
+Q-admin,timeouts,1,1,0,0,0
+Q-admin,order_selects_100,1,1,102,2,-100
+Q-alice,n,1,1,83,655,572
+Q-alice,p95_ms,1,1,384.887,56.412,-328.475
+Q-alice,success_rps,1,1,16.6,131.0,114.4
+Q-alice,error_count,1,1,0,0,0
+Q-alice,timeouts,1,1,0,0,0
+Q-alice,order_selects_100,1,1,102,2,-100
+L-4x1,commit_s,1,1,42.53265414985789,42.85631437662247,0.3236602267645807
+L-4x1,get_pct,1,1,100.0,100.0,0.0
+L-4x1,post_timeout_pct,1,1,0.0,0.0,0.0
+L-4x1,recovery_s,1,1,0.527,0.52,-0.007000000000000006
+L-4x1,missed,1,1,0,0,0
+L-4x1,rate_429,1,1,0,0,0
+L-4x1,capacity_503,1,1,0,0,0
+L-4x1,peak_hikari_wait,1,1,0,0,0
+L-4x1,peak_lock_wait,1,1,6,6,0
+L-4x1,probe_p95_ms,1,1,13.172,18.789,5.617000000000001
+L-4x1,write_p95_ms,1,1,118.549,120.969,2.4199999999999875
+L-4x1,peak_slots,0,1,,4,
+MIX,throughput_rps,1,1,2.5,2.6666666666666665,0.16666666666666652
+MIX,error_pct,1,1,0.0,0.0,0.0
+MIX,GET /api/orders/me/p95_ms,1,1,33.85229800005618,17.89431899999272,-15.95797900006346
+MIX,GET /api/orders/me/n,1,1,4,4,0
+MIX,GET /api/products/p95_ms,1,1,19.950622999999723,19.242475000055492,-0.7081479999442308
+MIX,GET /api/products/n,1,1,18,20,2
+MIX,GET /api/products/{id}/p95_ms,1,1,28.022782999983065,12.815148999948178,-15.207634000034886
+MIX,GET /api/products/{id}/n,1,1,4,3,-1
+MIX,POST /api/auth/login/p95_ms,1,1,117.21493400000327,115.3096479999931,-1.9052860000101646
+MIX,POST /api/auth/login/n,1,1,3,4,1
+MIX,POST /api/orders/p95_ms,1,1,44.570441000018945,145.17326899999716,100.60282799997822
+MIX,POST /api/orders/n,1,1,1,1,0
+R,stable_s,1,1,1.8623190000000014,2.8911129999999994,1.028793999999998
+R,adapter_total,1,1,300,200,-100
+R,common_adapter_calls,1,1,83,9,-74
+R,detect_s,0,1,,1.6086659999999997,

@@ -1,0 +1,61 @@
+[
+  {
+    "history_size": 1000,
+    "repeat": 1,
+    "samples": 4,
+    "successes": 4,
+    "outcomes": {
+      "201": 4
+    },
+    "p50_ms": 25.61774600002309,
+    "p50_success_ms": 25.61774600002309,
+    "p95_ms": 27.808989999982714,
+    "p95_success_ms": 27.808989999982714,
+    "p99_ms": 27.808989999982714,
+    "p99_success_ms": 27.808989999982714,
+    "mysql_rows_sent": 4010,
+    "mysql_rows_examined": 4010,
+    "mysql_transactions": 4,
+    "mysql_transaction_total_ms": 78.797762,
+    "mysql_transaction_mean_ms": 19.6994405,
+    "rss_before_kib": 699252,
+    "rss_after_kib": 704548,
+    "rss_before_epoch_ms": 1797352679152.9795,
+    "rss_after_epoch_ms": 1797352679270.601,
+    "elapsed_seconds": 0.10357081600000129,
+    "valid_for_comparison": true,
+    "committed_per_second": 38.62091807792603,
+    "audit_valid": true,
+    "errors": [],
+    "initial": {
+      "stock_quantity": 11,
+      "n": 1000,
+      "last_id": 2100
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 1004,
+      "last_id": 2128
+    },
+    "committed_sales": 0,
+    "committed_adjustments": 4,
+    "reconciled": [
+      {
+        "request_id": "b4-4-0",
+        "entity_id": 2125
+      },
+      {
+        "request_id": "b4-4-1",
+        "entity_id": 2126
+      },
+      {
+        "request_id": "b4-4-2",
+        "entity_id": 2127
+      },
+      {
+        "request_id": "b4-4-3",
+        "entity_id": 2128
+      }
+    ]
+  }
+]

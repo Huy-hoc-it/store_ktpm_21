@@ -1,0 +1,38 @@
+[
+  {
+    "history_size": 1000,
+    "repeat": 1,
+    "audit_valid": true,
+    "errors": [],
+    "initial": {
+      "stock_quantity": 11,
+      "n": 1000,
+      "last_id": 2202
+    },
+    "final": {
+      "stock_quantity": 11,
+      "n": 1004,
+      "last_id": 2230
+    },
+    "committed_adjustments": 4,
+    "committed_sales": 0,
+    "reconciled": [
+      {
+        "request_id": "b4-4-0",
+        "entity_id": 2227
+      },
+      {
+        "request_id": "b4-4-1",
+        "entity_id": 2228
+      },
+      {
+        "request_id": "b4-4-2",
+        "entity_id": 2229
+      },
+      {
+        "request_id": "b4-4-3",
+        "entity_id": 2230
+      }
+    ]
+  }
+]

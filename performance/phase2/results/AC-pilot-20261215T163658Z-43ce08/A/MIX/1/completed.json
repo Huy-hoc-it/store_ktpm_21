@@ -1,0 +1,11 @@
+{
+  "version": "A",
+  "app_sha": "c5009257fb3488cf63ded9209795cb85cb839354",
+  "runner_sha": "9e5299924741ba3f28f65ecbd0a6179754f6059ab893b6222cbefc45f1331332",
+  "repeat": 1,
+  "scenario": "MIX",
+  "pilot": true,
+  "order_config": {},
+  "jar_sha256": "d7a841db2ff17f0b931d70f671f7e8e99552a300fcfb6fcfc007fafff6bc46b3",
+  "finished_utc": "2026-12-15T16:44:27.650551+00:00"
+}

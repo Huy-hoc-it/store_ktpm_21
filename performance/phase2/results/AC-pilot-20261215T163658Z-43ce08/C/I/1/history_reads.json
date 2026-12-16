@@ -1,0 +1,59 @@
+{
+  "1000": {
+    "legacy": {
+      "elapsed_ms": 42.815194000013435,
+      "bytes": 218862,
+      "http_calls": 1,
+      "rows": 1004
+    },
+    "first": {
+      "elapsed_ms": 23.654628000031153,
+      "bytes": 21806,
+      "http_calls": 1,
+      "page": 0,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 1004,
+          "duration_ms": 0.563716
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 100,
+          "duration_ms": 0.591497
+        }
+      }
+    },
+    "deep": {
+      "elapsed_ms": 11.523517000000538,
+      "bytes": 21868,
+      "http_calls": 1,
+      "page": 9,
+      "rows": 100,
+      "sql": {
+        "count": {
+          "calls": 1,
+          "rows_sent": 1,
+          "rows_examined": 1004,
+          "duration_ms": 0.656042
+        },
+        "page": {
+          "calls": 1,
+          "rows_sent": 100,
+          "rows_examined": 1000,
+          "duration_ms": 2.166152
+        }
+      }
+    },
+    "page_traversal": {
+      "elapsed_ms": 162.1969820000686,
+      "bytes": 219610,
+      "http_calls": 11,
+      "rows": 1004
+    },
+    "valid": true
+  }
+}

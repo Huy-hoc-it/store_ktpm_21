@@ -1,0 +1,11 @@
+{
+  "1000": {
+    "legacy": {
+      "elapsed_ms": 49.69816999999921,
+      "bytes": 218862,
+      "http_calls": 1,
+      "rows": 1004
+    },
+    "valid": true
+  }
+}

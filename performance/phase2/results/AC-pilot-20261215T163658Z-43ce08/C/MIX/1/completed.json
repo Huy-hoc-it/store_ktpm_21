@@ -1,0 +1,17 @@
+{
+  "version": "C",
+  "app_sha": "bef5759a3585f6f2721135ed5d81fff29ef882f6",
+  "runner_sha": "9e5299924741ba3f28f65ecbd0a6179754f6059ab893b6222cbefc45f1331332",
+  "repeat": 1,
+  "scenario": "MIX",
+  "pilot": true,
+  "order_config": {
+    "ORDER_THROTTLE_ENABLED": "true",
+    "ORDER_BULKHEAD_ENABLED": "true",
+    "ORDER_WRITE_SLOTS": "6",
+    "ORDER_BURST": "10",
+    "ORDER_RATE_PER_SECOND": "50"
+  },
+  "jar_sha256": "5407eacdfe983b4999073e60f6e269427688fb61a499e31a9342734da5b33a46",
+  "finished_utc": "2026-12-15T16:45:19.574264+00:00"
+}

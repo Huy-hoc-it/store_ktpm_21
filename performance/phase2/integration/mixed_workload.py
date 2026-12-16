@@ -2,20 +2,34 @@
 
 import csv
 import os
+import random
 from time import time
 
 from locust import events
 from locustfile import StoreCustomer
 
+random.seed(int(os.environ["MIX_SEED"]))
 _stream = open(os.environ["MIX_SAMPLES"], "x", encoding="utf8", newline="", buffering=1)
 _rows = csv.writer(_stream)
-_rows.writerow(["start_ms", "method", "name", "duration_ms", "status", "failed", "code"])
+_rows.writerow(
+    ["start_ms", "method", "name", "duration_ms", "status", "failed", "code", "order_id"]
+)
 
 
 @events.request.add_listener
-def record(request_type, name, response_time, response=None, exception=None, start_time=None, **kwargs):
+def record(
+    request_type, name, response_time, response=None, exception=None, start_time=None, **kwargs
+):
     status = getattr(response, "status_code", 0) or 0
     code = ""
+    order_id = ""
+    if name == "POST /api/orders" and status == 201:
+        try:
+            value = response.json()["id"]
+            if type(value) is int and value > 0:
+                order_id = value
+        except (ValueError, KeyError, TypeError):
+            pass
     if status >= 400:
         try:
             body = response.json()
@@ -34,6 +48,7 @@ def record(request_type, name, response_time, response=None, exception=None, sta
             status,
             int(exception is not None),
             code,
+            order_id,
         ]
     )
 

@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from matrix import BASE, KINDS, plan, settings, validate_meter
+from matrix import BASE, KINDS, order_mode, plan, settings, validate_meter
 
 HERE = Path(__file__).resolve().parent
 PHASE = HERE.parent
@@ -163,8 +163,8 @@ def load(ctx):
         "--sample-row-locks",
     ]
     if ctx.label == "C":
-        mode = ("T" if cfg["throttle"] else "") + ("B" if cfg["bulkhead"] else "")
-        cmd.extend(["--mode", mode or "L0"])
+        mode = order_mode(cfg)
+        cmd.extend(["--mode", mode])
     warm = ctx.dest.parent / (ctx.dest.name + "-warm")
     command(
         *cmd,
@@ -234,7 +234,11 @@ def query(ctx):
             for actor in ("alice", "bob", "warm"):
                 r = client.post(
                     "/api/auth/register",
-                    json={"email": actor + "@example.test", "password": ctx.password, "fullName": actor},
+                    json={
+                        "email": actor + "@example.test",
+                        "password": ctx.password,
+                        "fullName": actor,
+                    },
                 )
                 check(r.status_code == 201, "Cannot create Q fixture")
                 tokens[actor] = r.json()["accessToken"]
@@ -257,16 +261,22 @@ def query(ctx):
         with (ctx.dest / "probes.csv").open(encoding="utf8") as f:
             for r in csv.DictReader(f):
                 check(
-                    int(r["order_selects"]) <= (3 if int(r["returned"]) else 2), "Q SQL limit exceeded"
+                    int(r["order_selects"]) <= (3 if int(r["returned"]) else 2),
+                    "Q SQL limit exceeded",
                 )
-    other = ctx.output / ("A" if ctx.label == "C" else "C") / ctx.case / str(ctx.repeat) / "done.json"
+    other = (
+        ctx.output / ("A" if ctx.label == "C" else "C") / ctx.case / str(ctx.repeat) / "done.json"
+    )
     if other.exists():
         prev, current = read(other), read(ctx.dest / "done.json")
-        check(all(prev[k] == current[k] for k in ("probes", "checksum")), "A/C Q data or JSON differs")
+        check(
+            all(prev[k] == current[k] for k in ("probes", "checksum")), "A/C Q data or JSON differs"
+        )
 
 
 def mixed(ctx):
     import kaggle_run as old
+    from mixed_audit import audit_mix, snapshot
 
     old.HOST = ctx.url
     public_ids = [1, 2]
@@ -276,7 +286,8 @@ def mixed(ctx):
         ("mix", 5 if ctx.pilot else 60, 12 if ctx.pilot else 300),
     ]:
         users = old.prepare_fixtures(n, ctx.token, public_ids)
-        before = ctx.db.sql("SELECT COUNT(*) FROM orders")[0][0]
+        before = snapshot(ctx.db, [user["product_id"] for user in users])
+        seed = 2100 + ctx.repeat + (1000 if phase == "warm" else 0)
         with tempfile.TemporaryDirectory(dir=ctx.tmp) as folder:
             path = Path(folder) / "users.json"
             save(path, users)
@@ -284,6 +295,7 @@ def mixed(ctx):
                 os.environ,
                 LOAD_FIXTURES_PATH=str(path),
                 PYTHONPATH=str(PERF) + os.pathsep + os.environ.get("PYTHONPATH", ""),
+                MIX_SEED=str(seed),
                 MIX_SAMPLES=str(ctx.dest / (phase + "-requests.csv")),
             )
             result = subprocess.run(
@@ -314,36 +326,23 @@ def mixed(ctx):
                 timeout=seconds + 120,
             )
             # Only export aggregate stats and explicitly whitelisted HTTP fields.
-            shutil.copyfile(Path(folder) / (phase + "_stats.csv"), ctx.dest / (phase + "-stats.csv"))
+            stats = Path(folder) / (phase + "_stats.csv")
+            check(stats.is_file(), f"MIX {phase}: missing Locust stats (exit {result.returncode})")
+            shutil.copyfile(stats, ctx.dest / (phase + "-stats.csv"))
         with (ctx.dest / (phase + "-requests.csv")).open(encoding="utf8") as f:
             rows = list(csv.DictReader(f))
-        committed = ctx.db.sql("SELECT COUNT(*) FROM orders")[0][0] - before
-        sales = ctx.db.sql("SELECT COUNT(*) FROM inventory_movements WHERE movement_type='SALE'")[0][0]
-        bad = ctx.db.sql("""SELECT COUNT(*) FROM products p WHERE p.sku LIKE 'LOAD-%'
-            AND p.stock_quantity <> 100000-(SELECT COUNT(*) FROM order_items i WHERE i.product_id=p.id)""")[
-            0
-        ][0]
-        created = sum(r["status"] == "201" and r["name"] == "POST /api/orders" for r in rows)
-        valid = (
-            bool(rows)
-            and result.returncode in (0, 1)
-            and committed == created
-            and sales == before + created
-            and not bad
+        audit = audit_mix(ctx.db, before, rows)
+        audit.update(
+            seed=seed,
+            requests=len(rows),
+            seconds=seconds,
+            users=n,
+            errors=sum(r["failed"] == "1" for r in rows),
+            exit_code=result.returncode,
         )
-        save(
-            ctx.dest / (phase + "-audit.json"),
-            dict(
-                audit_valid=valid,
-                confirmed=created,
-                orders=committed,
-                errors=sum(r["failed"] == "1" for r in rows),
-                requests=len(rows),
-                seconds=seconds,
-                users=n,
-            ),
-        )
-        check(valid, "MIX: missing rows or unmatched orders/stock")
+        audit["audit_valid"] &= result.returncode in (0, 1)
+        save(ctx.dest / (phase + "-audit.json"), audit)
+        check(audit["audit_valid"], "MIX: missing rows or unmatched orders/stock")
 
 
 def compile_meter(repo, jar):
@@ -378,11 +377,9 @@ def run_case(ctx):
         if ctx.kind == "L":
             meter = compile_meter(ctx.repo, ctx.jar)
             cfg = ctx.config
-            mode = ("T" if cfg["throttle"] else "") + ("B" if cfg["bulkhead"] else "")
+            mode = order_mode(cfg)
             recording = ctx.tmp / ("meter-" + secrets.token_hex(8) + ".csv")
-            app_settings.update(
-                B3_MODE="A" if ctx.label == "A" else mode or "L0", B3_METER=str(recording)
-            )
+            app_settings.update(B3_MODE="A" if ctx.label == "A" else mode, B3_METER=str(recording))
         with lab(
             ctx.jar, app_settings, bootstrap=(ctx.email, ctx.password), heap="1024m", meter=meter
         ) as (
@@ -400,7 +397,8 @@ def run_case(ctx):
                 time.sleep(0.5)
         if meter:
             start = (
-                datetime.fromisoformat(read(ctx.dest / "metadata.json")["utc_start"]).timestamp() * 1000
+                datetime.fromisoformat(read(ctx.dest / "metadata.json")["utc_start"]).timestamp()
+                * 1000
             )
             with recording.open(encoding="utf8") as f:
                 rows = [row for row in csv.DictReader(f) if int(row["unix_ms"]) >= start]
@@ -430,7 +428,7 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--kinds", nargs="+", choices=KINDS, default=list(KINDS))
+    parser.add_argument("--kinds", nargs="+", choices=KINDS, default=None)
     args = parser.parse_args()
     manifest = read(args.plan)
     pilot = manifest["pilot"]
@@ -438,7 +436,9 @@ def main():
     check(isinstance(pilot, bool) and manifest["commits"]["A"] == BASE, "Wrong baseline or mode")
     if not pilot:
         check(Path("/kaggle/working").is_dir(), "Official runs require Kaggle CPU")
-    schedule = list(plan(cfg, args.kinds, pilot))
+    if args.kinds is not None:
+        check(args.kinds == manifest["kinds"], "Scenario list differs from frozen plan")
+    schedule = list(plan(cfg, manifest["kinds"], pilot))
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     frozen = output / "manifest.json"
@@ -451,7 +451,9 @@ def main():
         repo = args.workspace.resolve() / label
         app_sha = manifest["commits"][label]
         jar = repo / "target/single-store-service-0.0.1-SNAPSHOT.jar"
-        head = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+        head = subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+        ).strip()
         check(head == app_sha and digest(jar) == manifest["jars"][label], "Commit or JAR mismatch")
         dest = output / item["path"]
         print(item["path"], flush=True)

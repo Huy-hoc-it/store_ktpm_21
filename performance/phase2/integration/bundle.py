@@ -28,6 +28,7 @@ SOURCES = [
     "phase2/integration/run.py",
     "phase2/integration/summarize.py",
     "phase2/integration/mixed_workload.py",
+    "phase2/integration/mixed_audit.py",
 ]
 
 

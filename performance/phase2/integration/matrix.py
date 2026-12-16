@@ -7,12 +7,20 @@ BASE = "c5009257fb3488cf63ded9209795cb85cb839354"
 KINDS = ("Q", "R", "L", "I", "MIX")
 
 
+def order_mode(cfg):
+    return (("T" if cfg["throttle"] else "") + ("B" if cfg["bulkhead"] else "")) or "L0"
+
+
 def validate(cfg, pilot):
+    if type(pilot) is not bool:
+        raise ValueError("Expected a boolean pilot flag")
     if not pilot and cfg.get("confirmed") is not True:
         raise ValueError("Chưa chốt cấu hình B3. Chỉ được chạy pilot.")
     if not all(type(cfg.get(k)) is bool for k in ("throttle", "bulkhead")):
         raise ValueError("Use booleans for throttle and bulkhead")
-    if not all(type(cfg.get(k)) is int and cfg[k] > 0 for k in ("normal", "high", "slots", "burst")):
+    if not all(
+        type(cfg.get(k)) is int and cfg[k] > 0 for k in ("normal", "high", "slots", "burst")
+    ):
         raise ValueError("Client counts, slots and burst must be positive integers")
     if not (
         math.isfinite(cfg["rate"])
@@ -30,7 +38,9 @@ def plan(cfg, kinds, pilot):
     for kind in kinds:
         cases = [(kind, {})]
         if kind == "L":
-            levels = [(4, 1)] if pilot else itertools.product([cfg["normal"], cfg["high"]], [1, 100])
+            levels = (
+                [(4, 1)] if pilot else itertools.product([cfg["normal"], cfg["high"]], [1, 100])
+            )
             cases = [(f"L-{n}x{sku}", dict(clients=n, skus=sku)) for n, sku in levels]
         if kind == "Q":
             n = 1000 if pilot else 100000

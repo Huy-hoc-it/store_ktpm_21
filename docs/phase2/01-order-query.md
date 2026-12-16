@@ -1,6 +1,6 @@
-# Người 1 · Q · CQRS cho danh sách đơn hàng
+# Thái · B1 · CQRS cho danh sách đơn hàng
 
-[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md) · [Mẫu báo cáo](06-defense.md) · [Kiểm thử và số SQL trên MySQL](../../performance/phase2/order-query/README.md)
+[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md) · [Kiểm thử và số SQL trên MySQL](../../performance/phase2/order-query/README.md)
 
 **Câu hỏi nghiên cứu.** Với cùng trang kết quả, tách truy vấn đọc khỏi cách nạp từng đơn có thể giữ số câu SQL cố định khi tăng số đơn trên trang hay không? Thuộc tính chính là hiệu năng. Căn cứ là CQRS trong bài DB, trang 3–7.
 
@@ -51,9 +51,9 @@ Mọi lệnh ghi tiếp tục dùng OrderService, OrderRepository và Transactio
 | Q-06 | Ghi thêm đơn khi đang đọc hoặc thay trạng thái | Một phản hồi nhất quán trong phạm vi giao dịch. Không yêu cầu hai trang đọc ở hai thời điểm khác nhau dùng chung ảnh chụp |
 | Q-07 | Đo trang đầy 10/20/50/100 và trang rỗng | Tối đa 3 SELECT dữ liệu đơn cho trang đầy, tối đa 2 cho trang rỗng. Báo cáo thêm tổng query toàn request |
 
-## Q5. Đánh giá và bàn giao
+## Q5. Tiêu chí đánh giá
 
 - Dữ liệu đề xuất 1.000, 10.000 và 100.000 đơn, 1–5 dòng/đơn, cùng seed, phân bố trạng thái và khách. Đảm bảo người dùng đo có đủ đơn cho trang lớn. Dùng trang đầu, trang sâu hợp lệ, bộ lọc chọn ít kết quả và lọc rỗng.
 - Ca chính đo `GET /api/admin/orders?page=0&size=100` với 100.000 đơn và 20 client. Ca đối chứng đo `/api/orders/me` với size 20 và 100. Dùng quy trình lặp trong [05](05-evaluation.md). Kiểm tra hoàn toàn riêng chi phí xác thực.
 - Cổng nghiệm thu là không sai dữ liệu hay phân quyền, đạt giới hạn SQL ở Q-07. Mục tiêu p95 ca chính giảm ít nhất 30% so với A. Báo cả số mẫu, p99, RPS thành công và CPU. Nếu p95 giảm ít dù SQL giảm nhiều, kiểm tra chi phí JOIN, ánh xạ và kích thước JSON.
-- Bàn giao bài test so khớp A/B1, số truy vấn đã đếm, sơ đồ trên, biểu đồ số SQL theo kích thước trang và p95 theo số đơn. Đường dẫn gợi ý `performance/phase2/order-query/`. Người 4 rà dữ liệu nhiều dòng, số lượng và tổng tiền.
+- [Báo cáo B1](../../performance/phase2/order-query/HANDOFF.md) đối chiếu dữ liệu, số truy vấn theo kích thước trang và p95 theo quy mô đơn.

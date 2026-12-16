@@ -39,13 +39,19 @@ class BenchmarkCliTest(unittest.TestCase):
         self.assertEqual(("read_timeout", 2, None), (rows[0]["outcome"], rows[0]["page"], rows[0]["status"]))
         self.assertNotIn("private-token", str(rows))
 
-    def test_integrated_version_uses_the_same_validation_as_b4(self):
-        result = subprocess.run([
-            sys.executable, "-B", str(Path(__file__).with_name("benchmark.py")),
-            "--version", "C", "--sha", "test", "--environment", "CLI validation",
-            "--repeat-offset", "-1", "--output", "unused",
-        ], capture_output=True, text=True)
-        self.assertIn("repeat-offset must be non-negative", result.stderr)
+    def test_zero_timeout_is_rejected_before_the_run(self):
+        script = Path(__file__).with_name("benchmark.py")
+        for version in ("A", "B4"):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as folder:
+                output = Path(folder) / "results"
+                result = subprocess.run([
+                    sys.executable, "-B", str(script), "--version", version,
+                    "--sha", "test", "--environment", "CLI validation",
+                    "--timeout", "0", "--output", str(output),
+                ], capture_output=True, text=True)
+                self.assertEqual(2, result.returncode)
+                self.assertIn("positive request, repeat and timeout values", result.stderr)
+                self.assertFalse(output.exists())
 
     def test_negative_repeat_offset_is_rejected_before_the_run(self):
         script = Path(__file__).with_name("benchmark.py")
@@ -116,7 +122,7 @@ class BenchmarkTest(unittest.TestCase):
 
     def test_history_reports_count_and_page_query_timings(self):
         seed_history(self.product, 1000)
-        args = SimpleNamespace(version="C", traverse_limit=1200, timeout=6)
+        args = SimpleNamespace(version="B4", traverse_limit=1200, timeout=6)
         samples = []
         result = measure_reads(args, self.store, self.admin, self.product, samples)
         self.assertEqual(["legacy", "first", "deep"] + ["traverse"] * 10,

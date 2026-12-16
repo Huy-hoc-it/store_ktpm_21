@@ -75,8 +75,7 @@ def warm(port, seconds):
 
 def run(repo, label, repeat, args):
     jar = repo / "target/single-store-service-0.0.1-SNAPSHOT.jar"
-    app = sha(repo, args.pilot)
-    runner = getattr(args, "runner_sha", None) or sha(HERE, args.pilot)
+    app, runner = sha(repo, args.pilot), sha(HERE, args.pilot)
     if label == "A" and app != BASE:
         raise ValueError("Wrong baseline commit")
     if label == "B2" and app != runner:

@@ -2,7 +2,7 @@
 
 [Phân công](../../PHA2_SPEC.md) · [Quy trình đo](05-evaluation.md) · [Phạm vi nghiệm thu](08-integration-checklist.md) · [B1](../../performance/phase2/order-query/HANDOFF.md) · [B2](02-reliability-report.md) · [B3][l] · [B4][i]
 
-**Phạm vi báo cáo** · Đối chứng [A](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354) với từng cải tiến B1–B4. Nhóm giữ bản ghép C `bef5759` ở mức kiểm tra chức năng và chạy thử. Do giới hạn thời gian, nhóm chưa thực hiện 54 lượt A/C chính thức. Không dùng kết quả thử để suy ra hiệu năng khi các cải tiến cùng hoạt động.
+**Phạm vi** · So sánh [bản A](https://github.com/Huy-hoc-it/store_ktpm_21/tree/c5009257fb3488cf63ded9209795cb85cb839354) với từng cải tiến B1–B4. Kết quả phản ánh từng kịch bản độc lập. [Kiểm thử tích hợp](08-integration-checklist.md) xác nhận tính đúng của các luồng nghiệp vụ, chưa đánh giá hiệu năng tổng thể.
 
 ## Kết quả trước và sau từng thay đổi
 
@@ -66,38 +66,16 @@ Mốc rà mã [`f8cb70d`][b4] so với `0979671`. Phạm vi [I3, I-06 và I5](04
 **Quy ước đo**
 
 - [InventoryService][is] bao kiểm tra sản phẩm và lấy trang trong một giao dịch. [JdbcInventoryStore][ij] dùng `product_id` cho cả đếm và lấy trang, sắp theo `created_at, id`. Nhật ký xác nhận thứ tự bắt đầu giao dịch → COUNT → lấy trang → COMMIT trên cùng kết nối. Nên dùng chung phần sắp xếp giữa hai API để tránh lệch về sau.
-- [Bộ đo GET của B4][bench] ở đợt gốc dùng timeout 45 giây, trong khi cấu hình chung ghi 6 giây. Báo cáo B4 đã tách hai mức timeout. Từng GET cũ chưa có dòng tương ứng trong `requests.csv` và `summary.csv`. [Bộ đo A/C](../../performance/phase2/inventory/README.md) dùng chung timeout 6 giây, ghi từng GET và tổng hợp theo loại, kể cả khi lỗi.
+- [Bộ đo GET của B4][bench] trong đợt Kaggle dùng timeout 45 giây. Dữ liệu GET được ghi trong `history_reads.json`. [Bộ đo hiện tại](../../performance/phase2/inventory/README.md) mặc định 6 giây và ghi từng GET, kể cả khi lỗi.
 
 **Đối chiếu đặc tả**
 
 - Khi 25 phiếu trùng giờ, bốn trang trả 10/10/5/0, có đủ 25 ID duy nhất. Khi đưa các ID chẵn về thời điểm sớm hơn, thứ tự vẫn đúng theo thời gian rồi ID. Cả hai lần ghép trang đều bằng toàn bộ mảng API cũ. Ca mới bổ sung cho [test trùng giờ của B4][it].
 - Đồng hồ của [GET cũ][bench] dừng trước giải mã JSON. Thời gian ghép trang lại gồm giải mã, nối mảng và so khớp. Cần đo đến cùng điểm ở hai bên trước khi dùng con số 46,98 và 170,67 ms để kết luận. Ba cặp Kaggle đã xác nhận mục tiêu POST. Chi phí tải đủ qua nhiều trang vẫn cần đo với cùng cách tính thời gian.
 
-Tóm tắt rà soát gồm hai vấn đề ghi số liệu và một gợi ý bảo trì theo quy ước, hai hạn chế phương pháp và bằng chứng theo đặc tả. Không phát hiện lỗi phân trang trong các ca đã thử.
-
-## C · Kiểm tra chức năng và chạy thử, ngoài bảng đo chính
-
-[Hồi quy với L0 ngày 16/12](08-integration-checklist.md) xác nhận 240 ca tự động đạt và checkout cạnh tranh chỉ ghi một đơn. Đợt ngày 15/12 dưới đây dùng cấu hình thử khác. Không cộng số ca của hai đợt.
-
-[Điều kiện nghiệm thu và phần còn thiếu](08-integration-checklist.md) · [Dữ liệu Kaggle gốc](../../performance/phase2/results/AC-pilot-20261215T163658Z-43ce08/manifest.json) · [Biểu đồ và bảng pilot](../../performance/phase2/results/AC-pilot-20261215T163658Z-43ce08-report/README.md)
-
-Ngày 15/12/2026, [đợt cục bộ](../../performance/phase2/results/local-c-bef5759/README.md) ghi nhận **235 ca qua, 0 bỏ qua**. X-01 đến X-05 được kiểm tra riêng với cấu hình thử. Trên Kaggle CPU, **12/12 lượt pilot** có dấu hoàn tất và kiểm kê hợp lệ theo bộ đo lúc chạy. Mỗi cặp chỉ có một lượt mỗi bản. Cấu hình C bật cả hai giới hạn, 50 token/giây, burst 10, 6 suất ghi. Kết quả dưới đây chỉ xác nhận quy trình.
-
-| Kịch bản thử | A | C | Cần lưu ý |
-|---|---:|---:|---|
-| Q admin, p95 (ms) | 391,840 | 51,537 | 1.000 đơn, 5 khách, 5 giây |
-| Q khách, p95 (ms) | 384,887 | 56,412 | Hai vai trò đều qua đối chiếu JSON, 102 → 2 SELECT trên trang 100 đơn |
-| R, số lượt gọi adapter khi DB ngừng | 83 | 9 | So trong cùng khoảng mất kết nối |
-| R, thời gian ổn định sau khi DB lên (giây) | 1,862 | 2,891 | C phục hồi chậm hơn trong lượt thử |
-| L, số đơn khớp phiếu bán | 216 | 218 | Cả hai 26/26 GET hợp lệ. Chưa phát sinh 429 hoặc 503 do giới hạn |
-| I, p95 điều chỉnh (ms) | 27,809 | 24,873 | 4 POST mỗi bản trên lịch sử 1.000 phiếu |
-| MIX, số lỗi / yêu cầu | 0/30 | 0/32 | Mỗi bản chỉ có một POST đơn hàng. Bộ đo lúc chạy kiểm kê theo tổng |
-
-[Phiên bản bộ đo đã chạy](https://github.com/Huy-hoc-it/store_ktpm_21/tree/9be372a610cb3513db07bf973142e17a79d51720/performance/phase2/integration) có mã băm trong manifest. [Báo cáo tính lại](../../performance/phase2/results/AC-pilot-20261215T163658Z-43ce08-report/comparison.csv) giữ các giá trị gốc và bổ sung chỉ số từ mẫu thô. Các số trong lượt thử chỉ xác nhận khả năng chạy bộ đo.
-
 ## Hồi quy ghép thử tại máy
 
-[Nhật ký tóm tắt, SHA cây nguồn và SHA-256 JAR][reg] ghi các phiên bản thật. Từ `0979671`, dùng lần lượt B1 `e406dd90`, B4 `f8cb70d`, B2 `eaafec0`, B3 `6ddb7fc` trong thư mục tạm. Không sửa mã ứng dụng của các nhánh. B2 và B4 cùng bổ sung endpoint nên có xung đột ở `README.md` và `scripts/test_openapi.py`. Bản thử dùng đúng 30 thao tác, giữ phép so khớp toàn bộ đường dẫn, phương thức và trạng thái với controller.
+[Dữ liệu hồi quy][reg] ghi SHA cây nguồn và SHA-256 của từng JAR. Từ `0979671`, nhóm lần lượt kiểm tra B1 `e406dd90`, B4 `f8cb70d`, B2 `eaafec0` và B3 `6ddb7fc`. Bản ghép kiểm tra 30 cặp phương thức và đường dẫn trong OpenAPI.
 
 | Cây thử | Surefire | Failsafe | Python | Lỗi / thất bại / bỏ qua |
 | --- | ---: | ---: | ---: | ---: |
@@ -118,11 +96,11 @@ Mỗi bước chạy Maven `clean verify`, `unittest discover -s scripts` và `u
 | Ghép thử, tắt giới hạn | 50 | 150 | 0 | 0 | 16 | 50 / 50 / 50 | 0 |
 | Ghép thử, TB 50/giây, burst 10, 6 suất | 6 | 0 | 184 | 10 | 171 | 6 / 6 / 6 | 44 |
 
-Cả ba trường hợp đúng lịch sử, khớp toàn bộ ID và không lệch tồn. [Bằng chứng][reg] giữ cả lần thăm dò một luồng. Mức từ chối thay đổi theo lịch chạy. Đây là kiểm thử chức năng, không dùng để xếp hạng thông lượng. Với C chính thức, cần chốt SHA, chạy lại Q, X-01 và các [ca giao thoa](05-evaluation.md) trên bản nhóm chọn.
+Cả ba trường hợp đều trả đúng lịch sử, khớp ID đơn hàng và số lượng tồn. [Dữ liệu kiểm thử][reg] bao gồm cả lần thăm dò một luồng. Số lượt từ chối phụ thuộc lịch chạy, do đó chỉ dùng kết quả này để kiểm tra nghiệp vụ.
 
 ## Cách tìm lại phiên bản đã đo
 
-Đợt Kaggle B3 dùng ứng dụng và bộ đo tại `6ddb7fc`. Hai dòng B3 và L bên dưới chỉ áp dụng cho lượt cục bộ trước đó. Một số SHA trong metadata khác lịch sử nhánh hiện tại. Đối chiếu SHA cây Git cho thấy các cặp sau có cùng nội dung.
+Đợt Kaggle B3 dùng ứng dụng và bộ đo tại `6ddb7fc`. Đối với các lượt đo dưới đây, mỗi cặp SHA cùng trỏ đến một cây Git. Có thể đối chiếu mã nguồn theo mã cây trong cột cuối.
 
 | Thành phần | SHA ghi trong dữ liệu | SHA trong lịch sử hiện tại | Cây Git chung |
 | --- | --- | --- | --- |

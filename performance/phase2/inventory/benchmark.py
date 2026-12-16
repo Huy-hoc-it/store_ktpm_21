@@ -241,7 +241,7 @@ def measure_reads(args, store, admin, product, samples=None):
     assert isinstance(legacy, list)
     assert len(legacy) == total
     summary = {"legacy": {**measured, "rows": total}}
-    if args.version in ("B4", "C"):
+    if args.version == "B4":
         for name, index in (("first", 0), ("deep", max(0, total // 100 - 1))):
             before = page_statements()
             page, measured = read(name, index)
@@ -309,7 +309,7 @@ def measure_contention(args, store, admin, raw, *, repeat):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", choices=("A", "B4", "C"), required=True)
+    parser.add_argument("--version", choices=("A", "B4"), required=True)
     parser.add_argument("--sha", required=True)
     parser.add_argument("--runner-sha", help="SHA-256 of the packaged runner when used outside Git")
     parser.add_argument("--environment", required=True)

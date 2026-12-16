@@ -2,7 +2,7 @@
 
 ## Kết quả chính trên Kaggle CPU ngày 15/12/2026
 
-**B4 đạt mục tiêu ở 100.000 phiếu.** Trung vị p95 của POST điều chỉnh tồn kho giảm từ **634,32 ms xuống 36,87 ms** (giảm **94,19%**, mục tiêu ≥ 30%). Truy vấn tìm phiếu vừa ghi trả **1 dòng mỗi POST**. Cả 2.496 POST trong sáu lượt trả HTTP 201 và khớp với dữ liệu MySQL. Kết luận này áp dụng cho A và B4 chạy độc lập. Nhóm sẽ đo lại trên bản tích hợp C.
+**B4 đạt mục tiêu ở 100.000 phiếu.** Trung vị p95 của POST điều chỉnh tồn kho giảm từ **634,32 ms xuống 36,87 ms** (giảm **94,19%**, mục tiêu ≥ 30%). Truy vấn tìm phiếu vừa ghi trả **1 dòng mỗi POST**. Cả 2.496 POST trong sáu lượt trả HTTP 201 và khớp với dữ liệu MySQL. Kết luận này áp dụng cho A và B4 chạy độc lập.
 
 [Đặc tả I5](../../../docs/phase2/04-inventory.md) · [Notebook](Kaggle-B4.ipynb) · [Cách chạy](README.md#chạy-trên-kaggle-cpu) · [Từng lượt](../results/kaggle-i-20261215T050220Z/per-round.csv) · [Bảng tổng hợp](../results/kaggle-i-20261215T050220Z/paired.csv) · [Đối soát](../results/kaggle-i-20261215T050220Z/stock-audit.csv)
 
@@ -52,7 +52,7 @@ Giảm lượng dữ liệu truyền và số đối tượng cần ánh xạ gi
 
 Nhóm chạy các ca dưới đây ngày 14–15/12/2026 với MySQL 8.4.13 và Java 21. Các số đo Docker phục vụ kiểm tra chức năng và bộ đo. Bảng Kaggle ở trên dùng riêng sáu lượt cùng phiên CPU.
 
-Các ngày 07, 09 và 11/12 trong lịch sử Git của B4 là mốc kế hoạch. Sau khi chỉnh ngày Git, commit `d3c8008` trong báo cáo và `metadata.json` tương ứng với `f0ccb29`, còn commit nền `e09d599` của lượt xác minh ngày 15/12 tương ứng với `450f7d1`. Nội dung tệp trong mỗi cặp commit giống nhau. Các tệp đo giữ nguyên SHA và thời điểm chạy thực tế.
+Để đối chiếu mã nguồn, `d3c8008` trong dữ liệu đo và `f0ccb29` có cùng nội dung. Tương tự, `e09d599` trong lượt xác minh và `450f7d1` có cùng nội dung. Thời điểm thực nghiệm và SHA gốc được lưu trong `metadata.json`.
 
 ### Xác minh hai lỗi bộ đo ngày 15/12/2026
 

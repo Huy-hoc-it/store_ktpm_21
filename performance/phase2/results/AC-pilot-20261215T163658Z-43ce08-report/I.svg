@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="186" viewBox="0 0 960 186" font-family="Arial,sans-serif" fill="#172f48">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="22" y="33" font-size="21" font-weight="bold">I · PILOT · chỉ chạy thử</text>
-<text x="22" y="60" font-size="15">A · Pha 1      C · Tích hợp      Mỗi hàng có thang riêng, bắt đầu từ 0.</text>
-<text x="22" y="112" font-size="16">1.000 phiếu · p95 ghi (ms)</text>
-<text x="405" y="100">A</text><rect x="430" y="86" width="390.00" height="16" fill="#416391"/><text x="832.00" y="100">27,809</text>
-<text x="405" y="125">C</text><rect x="430" y="111" width="348.82" height="16" fill="#047664"/><text x="790.82" y="125">24,873</text>
-</svg>

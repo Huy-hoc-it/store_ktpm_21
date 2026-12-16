@@ -34,4 +34,4 @@ Tồn cuối của ca tranh kho là 0 ở A và 44 ở TB. Cả chín lượt đ
 - `mvn -B -ntp clean verify` qua 139 ca Surefire, gồm ArchUnit, và 6 ca Failsafe. Không có ca lỗi hoặc bị bỏ qua. Các test B3 kiểm tra hạn mức dùng chung, 401/403, hai chiều tranh một suất trong lúc có khóa dòng H2, GET khi suất đang bận và hoàn tác sau lỗi ghi audit. Bộ hồi quy mặc định xác nhận hành vi khi hai cơ chế tắt.
 - Hai bộ Python qua tổng cộng 29 ca. `docker compose config --quiet` thành công. Docker Engine chưa có sẵn, nên phép đo MySQL chạy bằng tiến trình thử Windows riêng.
 - A và L0 có chênh lệch đáng kể trong lượt 5 giây. Cần các lượt làm nóng và lặp lại mới tách được chi phí bộ lọc khỏi dao động môi trường. Client ghi theo vòng kín, vì vậy cấu hình từ chối nhanh có thể phát nhiều POST hơn trong cùng thời gian.
-- Chưa có lượt Kaggle CPU theo quy trình chính, số liệu mức dùng semaphore và hàng chờ Hikari, hay kết quả tích hợp C. Chưa chốt cấu hình bật mặc định. [Lệnh tái lập](../../README.md)
+- [Đợt đo Kaggle](../kaggle-l-20261216T034033Z/README.md) đánh giá các giới hạn trên hai mức tải và hai phân bố sản phẩm. [Cách tái lập](../../README.md)

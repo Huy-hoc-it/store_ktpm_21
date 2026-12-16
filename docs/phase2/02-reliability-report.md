@@ -4,7 +4,7 @@ Tú · Nhánh `phase2/reliability` · [Đặc tả](02-reliability.md) · [Tái 
 
 **Kaggle CPU · 15/12/2026.** Khi MySQL hoạt động lại, khách nhận được ba phản hồi đúng liên tiếp sau **12,375 giây trên B2** và **3,686 giây trên A** theo trung vị. Trong cùng thời lượng mất kết nối, B2 giảm **95,24%** lượt vào adapter danh mục và readiness báo lỗi sau **1,607 giây**. Cả ba cặp đều đạt ba mục tiêu của kịch bản R.
 
-Mạch bảo vệ được kết nối khi DB gặp sự cố. Đổi lại, trong 3.600 GET mỗi bản, B2 trả **ít hơn 287 phản hồi đúng**. Thời gian chờ trước lần thử kế tiếp làm khách phải đợi thêm ngay cả khi MySQL đã nhận truy vấn. Cả sáu đơn mua sau phục hồi đều khớp với kho. Kết quả này chỉ áp dụng cho cặp A và B2. Bản tích hợp C chưa được đo.
+Mạch bảo vệ được kết nối khi DB gặp sự cố. Đổi lại, trong 3.600 GET mỗi bản, B2 trả **ít hơn 287 phản hồi đúng**. Thời gian chờ trước lần thử kế tiếp làm khách phải đợi thêm ngay cả khi MySQL đã nhận truy vấn. Cả sáu đơn mua sau phục hồi đều khớp với kho. Kết quả này chỉ áp dụng cho cặp A và B2.
 
 Đợt 15/12/2026 đo lại sau khi tách phần xử lý trạng thái mạch và cập nhật kiểm thử. [Báo cáo lần trước](https://github.com/Huy-hoc-it/store_ktpm_21/blob/537abe922ebf92cce52f2d99714085e9b2086404/docs/phase2/02-reliability-report.md) và [dữ liệu B2 ea11f99](../../performance/phase2/results/local-r-20261214/) được lưu riêng.
 
@@ -174,10 +174,3 @@ Trong cả sáu lượt, mỗi lần mua sau phục hồi tạo một đơn 201,
 `clean verify` trên B2 có 160 Surefire và 2 Failsafe, bản A có 135 và 2, không lỗi và không bỏ qua. Python B2 có 28 kiểm thử trong scripts, 2 kiểm thử báo cáo Pha 1 và 3 kiểm thử bộ đo R.
 
 Trên Docker Compose với MySQL 8.4 và JRE 21, JAR B2 dùng cho đợt đo này đã qua bốn lệnh `verify_mysql.py`. Hai yêu cầu checkout đồng thời trên cùng giỏ trả 201 và 409, tạo một đơn, một SALE, tồn giảm từ 17 còn 15 và giỏ trống. Readiness trả UP. Kiểm tra Docker chạy riêng sau sáu lượt đo trên MySQL 8.0.46.
-
-## Demo 100 giây
-
-1. Trong 20 giây đầu, chỉ ra liveness vẫn xanh trên A khi GET thật gặp lỗi. Xác định vùng DB mất bằng kết nối giám sát độc lập.
-2. Trong 30 giây tiếp, chỉ ra thời điểm mạch mở, lỗi trả về trước và sau mốc đó. Phân biệt giao dịch đã vào trước lúc mở với lượt mới bị chặn.
-3. Dành 30 giây cho thời điểm DB lên, ready 200, nhóm Half-Open cuối với ba GET đúng liên tiếp. Nêu khoảng chờ thêm do mạch.
-4. Kết thúc bằng đơn sau phục hồi, tồn đầu và cuối cùng phiếu SALE. Khi ghép với B3, kiểm tra riêng lỗi hết suất ghi và lỗi kết nối DB rồi đo lại trên bản tích hợp C.

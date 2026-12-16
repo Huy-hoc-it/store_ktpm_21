@@ -1,16 +1,14 @@
 # Kaggle CPU — baseline của repository nhóm
 
 Đã có [báo cáo nghiệm thu](REPORT.md) và [minh chứng Kaggle 21/10/2026](results/20261021T023505Z)
-cho commit `941ec24`. Đã đối chiếu ZIP/metadata/CSV/HTML/log. Không copy CSV/report
-của sales-service hay single-store-service rồi đổi tên: kết quả phải đúng commit store_ktpm.
+cho commit `941ec24`. Nhóm đối chiếu tệp ZIP với metadata, CSV, HTML và nhật ký chạy.
 Bộ runner/workload/report được tái sử dụng và điều chỉnh từ performance của
 sales-service: database single_store_team, sáu bảng, Flyway V1/V2, JAR single-store,
 API sản phẩm/đơn và admin bootstrap của repository nhóm.
 
 ## Thực hiện
 
-1. Chạy Maven verify và CI trước. Commit/push hoặc merge phiên bản cần đo, kiểm
-   tra commit đó có performance/kaggle_run.py. Không benchmark code chưa commit.
+1. Chạy Maven verify và chọn SHA của phiên bản cần đo. Kiểm tra phiên bản đó có `performance/kaggle_run.py`.
 2. Tạo Kaggle Python Notebook, Accelerator=None (CPU), bật Internet. Import
    `kaggle_load_test.ipynb`. Nhập SHA commit của phiên bản cần đo ở cell đầu.
 3. Chạy clone/checkout, rồi runner. Để chạy đủ bốn pha, không đặt LOAD_SMOKE_ONLY.

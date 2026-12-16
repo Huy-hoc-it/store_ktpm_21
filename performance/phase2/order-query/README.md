@@ -1,8 +1,8 @@
 # Kiểm tra truy vấn danh sách đơn trên MySQL
 
-[Bàn giao B1 và biểu đồ](HANDOFF.md) · [Kịch bản 3 phút](DEFENSE.md) · [Bảng đối chứng của nhóm](../../../docs/phase2/07-results.md) · [Ảnh demo dự phòng](results/demo.svg)
+[Kết quả và biểu đồ B1](HANDOFF.md) · [Bảng đối chứng](../../../docs/phase2/07-results.md) · [Minh họa số truy vấn](results/demo.svg)
 
-## Kết quả cục bộ ngày 1–7
+## Kết quả cục bộ
 
 Đối chứng [A](results/A.csv) tại `c5009257fb3488cf63ded9209795cb85cb839354` với [B1](results/B1.csv) tại `70ece1a0ef46e0deab0e4a0145bf7c0bb546ca61`. Cả hai dùng cùng bộ kiểm tra B1, JDK 21, MySQL 8.4.13, Python 3.12 và dữ liệu cố định. Mỗi ô dưới đây là số câu lệnh trong một request. Hai cột SELECT chỉ đếm dữ liệu đơn, hai cột cuối tính cả tra cứu khách và điều khiển giao dịch.
 
@@ -27,7 +27,7 @@
 
 [Kiểm thử API](../../../src/test/java/vn/edu/sales/api/OrderQueryApiTest.java) và [kiểm thử lưu trữ](../../../src/test/java/vn/edu/sales/infrastructure/persistence/CartAndOrderSearchPersistenceTest.java) chạy cùng bộ hồi quy. Surefire đạt 139/139, Failsafe 2/2 và Python 29/29, không có ca bỏ qua. Cả bốn lượt [kiểm tra Docker Compose ở mục 2.2](../../../docs/phase2/05-evaluation.md) đều đạt. Hai checkout đồng thời trả 201 và 409, tạo một đơn, một SALE và dọn giỏ.
 
-## Ngày 8 · Kaggle CPU
+## Kết quả trên Kaggle CPU
 
 **Ca chính đạt mục tiêu.** Khi admin đọc 100 đơn đầu trên 100.000 đơn, trung vị p95 giảm **54,48%** so với A. Thông lượng thành công tăng từ 11,883 lên 24,200 yêu cầu/giây. Cả 6 lượt của ca này đều không có lỗi.
 
@@ -102,7 +102,7 @@ Mỗi thư mục đầu ra phải mới. `responses.json` lưu mã HTTP và JSON
 - `orders` và `users` lần lượt đếm SELECT dữ liệu đơn và SELECT tài khoản.
 - `control` đếm lệnh điều khiển phiên và giao dịch, gồm cả đọc biến `@@session`. `other` đếm lệnh chưa phân loại và yêu cầu rà lại bộ đếm nếu khác 0. `total` cộng cả bốn nhóm.
 
-## Ngày 9–10 · Tái lập bằng chứng bàn giao
+## Tái lập biểu đồ và kiểm tra nghiệp vụ
 
 `verify.py` cũng ghi `demo.json` sau khi đổi giá qua API admin và kiểm tra lại đơn cũ. [Dữ liệu demo A](results/demo-A.json) và [B1](results/demo-B1.json) lấy từ các JAR `c5009257` và `e406dd90`. Thời gian từng lần gọi bao gồm xử lý phản hồi ở client. Khi bật general log chỉ dùng chúng để minh họa, không so với p95 Kaggle.
 

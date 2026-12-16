@@ -1,6 +1,6 @@
-# Người 4 · I · Trả đúng phiếu điều chỉnh và đọc lịch sử kho theo trang
+# Huy · B4 · Trả đúng phiếu điều chỉnh và đọc lịch sử kho theo trang
 
-[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md) · [Mẫu bảo vệ](06-defense.md)
+[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md)
 
 **Câu hỏi nghiên cứu.** Khi một sản phẩm có 100.000 biến động kho, chi phí nhập thêm một món có phải tăng theo toàn bộ lịch sử hay không? Thuộc tính chính là hiệu năng và khả năng mở rộng theo dữ liệu. Áp dụng Repository và Data Mapper ở bài Persistence Layer tr. 2–7 cùng chiến thuật giảm chi phí đọc ghi trong bài thuộc tính chất lượng tr. 24.
 
@@ -17,7 +17,7 @@ flowchart LR
     B --> End
 ```
 
-[Flyway V1](../../src/main/resources/db/migration/V1__initial_schema.sql) đã khai báo `reference_code UNIQUE` và chỉ mục `(product_id, created_at)`. Tận dụng chúng trước khi đề nghị thay schema. Slide DB tr. 15–17 mô tả Index Table có bảng ánh xạ khóa phụ riêng. Trong bài này nhóm dùng chỉ mục có sẵn của MySQL. Việc tạo thêm một bảng tra cứu sẽ tăng công việc ghi và đồng bộ.
+[Flyway V1](../../src/main/resources/db/migration/V1__initial_schema.sql) đã khai báo `reference_code UNIQUE` và chỉ mục `(product_id, created_at)`. B4 dùng các chỉ mục có sẵn của MySQL. Việc tạo thêm một bảng tra cứu sẽ tăng công việc ghi và đồng bộ.
 
 ## I2. POST điều chỉnh kho
 
@@ -69,4 +69,4 @@ Giữ `GET /api/admin/products/{productId}/inventory` trả về mảng cũ. Th�
 - Thí nghiệm chính là POST điều chỉnh trên một SKU với 100.000 phiếu và một người ghi. Chạy tuần tự cùng số lần nhập/xuất cho A và B4. Đếm số dòng trả về của riêng truy vấn tìm phiếu, đo p50/p95, thời gian giao dịch và bộ nhớ. Mục tiêu đọc đúng 1 dòng và giảm ít nhất 30% p95 ca chính.
 - Thí nghiệm phụ là 8 người cùng điều chỉnh, xen kẽ người mua. Đo số giao dịch đã commit, độ trễ mua và thời gian chờ khóa. Lưu riêng lượt có 409 và đối soát mọi lần ghi.
 - Đọc trang đầu và trang sâu. So sánh một trang với lượng dữ liệu tương ứng trong mảng cũ. Báo riêng chi phí tải đủ toàn bộ lịch sử ở hai phiên bản, số byte và số lần gọi HTTP. Không dùng một trang 20 dòng để kết luận thao tác lấy toàn bộ 100.000 dòng nhanh hơn.
-- Nộp kế hoạch truy vấn của hai SQL, số dòng DB trả về, số dòng DB xem xét nếu đo được, biểu đồ p95 theo độ dài lịch sử và bảng đối soát. Người 1 kiểm tra phân trang, giao dịch đọc và trường hợp trùng thời điểm.
+- [Báo cáo B4](../../performance/phase2/inventory/RESULTS.md) gồm kế hoạch truy vấn, số dòng trả về, p95 theo độ dài lịch sử và đối soát biến động kho.

@@ -144,9 +144,9 @@ Cập nhật tồn, ghi phiếu và đọc lại phiếu vẫn nằm trong cùng
 
 ## 3. Kiểm thử bản tích hợp và phạm vi kết luận
 
-Bản tích hợp C tại `bef5759` đã qua [240 ca kiểm thử tự động](docs/phase2/08-integration-checklist.md) trong đợt hồi quy với cấu hình L0. Khi hai yêu cầu cùng thanh toán một giỏ trên MySQL 8.4, hệ thống chỉ tạo một đơn và một phiếu bán, tồn kho giảm đúng một lần.
+[Kiểm thử tích hợp](docs/phase2/08-integration-checklist.md) trên MySQL 8.4 xác nhận hai yêu cầu thanh toán cùng một giỏ chỉ tạo một đơn và một phiếu bán. Hệ thống trừ tồn đúng một lần.
 
-Các kết quả hiệu năng trên đánh giá riêng từng cải tiến. Nhóm đã [chạy thử 12 lượt A/C](performance/phase2/results/AC-pilot-20261215T163658Z-43ce08-report/README.md) với cấu hình cũ. Do giới hạn thời gian, nhóm chưa thực hiện 54 lượt chính thức để xác định hiệu năng khi cả bốn cải tiến cùng hoạt động.
+Các số liệu hiệu năng chỉ áp dụng cho từng cải tiến B1–B4 trong kịch bản tương ứng. Nhóm chưa đo hiệu năng tổng thể khi cả bốn thay đổi cùng hoạt động.
 
 ## 4. Chạy và kiểm tra Pha 2
 

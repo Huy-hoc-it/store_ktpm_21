@@ -1,6 +1,6 @@
-# Người 3 · L · Bảo vệ khả năng xem hàng khi nhiều khách cùng đặt
+# Mạnh · B3 · Bảo vệ khả năng xem hàng khi nhiều khách cùng đặt
 
-[Đặc tả chung](../../PHA2_SPEC.md) · [Đánh giá](05-evaluation.md) · [Mẫu bảo vệ](06-defense.md)
+[Đặc tả chung](../../PHA2_SPEC.md) · [Đánh giá](05-evaluation.md)
 
 **Câu hỏi nghiên cứu.** Khi một sản phẩm bị nhiều khách cùng mua, giới hạn tốc độ tiếp nhận và cô lập tài nguyên xử lý ghi có giữ được khả năng xem hàng với chi phí chấp nhận được về số đơn hoàn tất không? Tham khảo Throttling ở bài hiệu năng và chịu tải tr. 6–7, 11, 19, Bulkhead ở bài độ tin cậy tr. 9–10, 15, 17.
 
@@ -24,7 +24,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | Throttling ở phía server | Lượt tiếp nhận trong một giây, có dung lượng đột biến | 429 khi hết hạn mức tốc độ | Hạn chế đợt dồn vào từ bên ngoài |
 | Bulkhead cho nhóm ghi | Số nghiệp vụ đang xử lý tại một thời điểm | 503 khi không còn suất | Cô lập mức chiếm dụng tài nguyên của hai thao tác ghi |
-| Health và Circuit Breaker của người 2 | Phụ thuộc DB của danh mục | 503 với mã CATALOG riêng | Tách riêng số liệu, không tính vào từ chối của người 3 |
+| Health và Circuit Breaker của B2 | Phụ thuộc DB của danh mục | 503 với mã CATALOG riêng | Tách riêng số liệu, không tính là từ chối của bộ lọc nhận đơn |
 
 ## L2. Hợp đồng triển khai
 
@@ -49,7 +49,7 @@ flowchart LR
 }
 ```
 
-Với 429 dùng `ORDER_RATE_EXCEEDED`. Tên biến sau là hợp đồng đề xuất để người chạy benchmark chuyển cấu hình, chưa phải biến có sẵn ở A.
+Bộ lọc trả mã `ORDER_RATE_EXCEEDED` khi hết quyền nhận yêu cầu. Các biến cấu hình dưới đây áp dụng cho B3.
 
 | Biến môi trường | Giá trị khởi đầu để thử | Quy tắc |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Với 429 dùng `ORDER_RATE_EXCEEDED`. Tên biến sau là hợp đồng đề x
 | `ORDER_BULKHEAD_ENABLED` | false | Bật riêng được trong B và TB |
 | `ORDER_WRITE_SLOTS` | 6 nếu P = 10 | Số nguyên dương nhỏ hơn P. Đọc pool thực tế trước khi chốt |
 
-Khi bật một tính năng, kiểm tra cấu hình tương ứng ngay lúc khởi động. Biến chưa dùng ở A không được ghi như thông số có hiệu lực. Đưa biến vào Compose khi triển khai và truyền trực tiếp cho JAR khi chạy Kaggle. Lưu giá trị cuối cùng của C trong README và metadata.
+Đặt các biến qua Compose hoặc truyền cho JAR. Chỉ áp dụng tham số khi bật giới hạn tương ứng. [Cấu hình thí nghiệm](../../performance/phase2/results/kaggle-l-20261216T034033Z/frozen.json) dùng 47 quyền/giây, tối đa 10 quyền tích lũy và 6 suất ghi. Mặc định cả hai giới hạn đều tắt.
 
 ## L3. Tái hiện và kiểm thử
 
@@ -76,18 +76,18 @@ Khi bật một tính năng, kiểm tra cấu hình tương ứng ngay lúc kh�
 
 ## L4. Ma trận đo
 
-| Nhãn | Mã chạy | Throttling | Bulkhead | Câu hỏi |
+| Nhãn | Mã chạy | Throttling | Bulkhead | Mục đích so sánh |
 | --- | --- | --- | --- | --- |
 | A | Pha 1 | Không | Không | Điểm xuất phát |
 | L0 | B3 | Tắt | Tắt | Chi phí của đường xử lý bổ sung |
-| T | B3 | Bật | Tắt | Chỉ hạn tốc có đủ không? |
-| B | B3 | Tắt | Bật | Giới hạn thao tác đang chạy tác động thế nào? |
-| TB | B3 | Bật | Bật | Hai cơ chế có bổ trợ hay cản trở nhau? |
+| T | B3 | Bật | Tắt | Tác động của hạn tốc |
+| B | B3 | Tắt | Bật | Tác động của giới hạn đồng thời |
+| TB | B3 | Bật | Bật | Tác động khi kết hợp hai giới hạn |
 
-1. Thử nhanh A ở 10, 50, 100, 200 và 400 client với kho đủ. Dùng một SKU chung rồi phân tán trên 100 SKU. Bắt đầu thấp và ghi điều kiện dừng an toàn trong [05](05-evaluation.md). Gọi GET một sản phẩm khác theo lịch độc lập. Đếm số mẫu, không để việc gửi GET phải chờ batch POST kết thúc.
+1. Dò tải trên A với một mã hàng và với 100 mã. Khi bộ phát tải lỡ lịch thăm dò, dừng tăng tải và ghi nhận mức đã thử. Hai mức được chọn là 10 và 15 khách.
 2. Thử W gần 40%, 60%, 80% của P, làm tròn để còn ít nhất một kết nối ngoài nhóm ghi. Thử hạn tốc quanh số đơn/giây ổn định của A. Dùng lượt dò riêng, ghi rõ các cấu hình đã thử. Không chọn lại tham số sau khi xem lượt đánh giá chính.
-3. Đo chính cả năm cấu hình ở một mức tải bình thường và một mức cao đã cố định, trên hai phân bố SKU. Đối chiếu thêm A và cấu hình được chọn ở toàn dải trên nếu thời gian cho phép. Giữ nguyên CPU, số JVM, kích thước pool và timeout. Ghi khả năng tạo tải thực tế.
+3. Mỗi cấu hình có ba lượt cho từng tổ hợp mức tải và phân bố sản phẩm. Làm nóng 30 giây trước mỗi lượt, sau đó đo 60 giây. Đối chiếu cả 60 lượt theo [bảng dữ liệu](../../performance/phase2/results/kaggle-l-20261216T034033Z/runs.csv).
 4. Ghi số từ chối theo loại, suất sử dụng cao nhất, người chờ pool, số giao dịch chờ khóa, p95 GET, p95 POST 201, số đơn commit/giây. Báo riêng thời gian từ lúc ngừng gửi đến lúc GET phục vụ ổn định.
 5. Cổng nghiệm thu là đúng dữ liệu, không thất thoát suất và không áp hạn mức sai API. Mục tiêu tại tải cao gồm timeout POST ≤ 1%, GET thành công ≥ 99%, phục hồi GET trong 5 giây. Trong nhóm cấu hình đạt các mục tiêu này ưu tiên số đơn commit/giây lớn nhất, sau đó tỷ lệ từ chối thấp nhất. Nếu A tốt hơn, nêu rõ và cân nhắc giữ tính năng tắt mặc định. Không chọn cấu hình chỉ vì phần lớn request nhận lỗi nhanh.
 
-Bàn giao một biểu đồ phân bố kết quả, một biểu đồ số đơn/giây đi cùng p95 GET và bản cấu hình tái lập. Người 2 kiểm tra mã lỗi và việc thăm dò không bị chặn khi quá tải.
+[Báo cáo B3](../../performance/phase2/results/kaggle-l-20261216T034033Z/README.md) gồm biểu đồ phân bố phản hồi, số đơn mỗi giây, p95 xem hàng và kết quả đối soát.

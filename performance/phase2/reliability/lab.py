@@ -125,7 +125,7 @@ class Database:
 
 
 @contextmanager
-def lab(jar, settings=None, *, bootstrap=None, heap="512m", meter=None):
+def lab(jar, settings=None):
     with tempfile.TemporaryDirectory(prefix="store-r-") as directory:
         home = Path(directory).resolve()
         db = Database(home)
@@ -143,14 +143,8 @@ def lab(jar, settings=None, *, bootstrap=None, heap="512m", meter=None):
                            "register-mbeans": True, "maximum-pool-size": 10,
                            "connection-timeout": 800, "validation-timeout": 500}}), **settings)
             log = home / "api.log"
-            if bootstrap:
-                env.update(BOOTSTRAP_ADMIN_EMAIL=bootstrap[0], BOOTSTRAP_ADMIN_PASSWORD=bootstrap[1])
-            launch = ["-jar", str(Path(jar).resolve())]
-            if meter is not None:
-                launch = [f"-Dloader.path={meter}", "-Dloader.main=Meter", "-cp", str(Path(jar).resolve()),
-                          "org.springframework.boot.loader.launch.PropertiesLauncher"]
             with log.open("wb") as output:
-                api = subprocess.Popen(["java", "-Xms256m", "-Xmx" + heap, *launch],
+                api = subprocess.Popen(["java", "-Xms256m", "-Xmx512m", "-jar", str(Path(jar).resolve())],
                                        env=env, stdout=output, stderr=subprocess.STDOUT)
                 try:
                     def live():

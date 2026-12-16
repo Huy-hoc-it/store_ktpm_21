@@ -1,3 +1,0 @@
-group,route,n,seconds,p50_ms,p95_ms,p99_ms,success_rps,error_count,timeouts,http5xx,transport,bad_json,error_pct,timeout_pct,cpu_pct,jvm_cpu_pct
-all,/api/orders/me?page=0&size=100,655,5,37.174,56.412,69.758,131.0,0,0,0,0,0,0.0,0.0,97.55,250.22
-success,/api/orders/me?page=0&size=100,655,5,37.174,56.412,69.758,131.0,0,0,0,0,0,0.0,0.0,97.55,250.22

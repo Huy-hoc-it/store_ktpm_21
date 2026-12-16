@@ -1,8 +1,8 @@
-# B1 · Bàn giao luồng đọc đơn hàng
+# B1 · Kết quả truy vấn danh sách đơn
 
-[Đặc tả Q](../../../docs/phase2/01-order-query.md) · [Số đo và lệnh chạy](README.md) · [Bảng nhóm](../../../docs/phase2/07-results.md) · [Kịch bản 3 phút](DEFENSE.md)
+[Đặc tả Q](../../../docs/phase2/01-order-query.md) · [Số đo và lệnh chạy](README.md) · [Bảng nhóm](../../../docs/phase2/07-results.md)
 
-## What changed
+## Thay đổi
 
 Bốn GET danh sách đơn dùng cùng một cổng đọc. Trước đây, một trang có `k` đơn cần `2 + k` SELECT dữ liệu đơn. B1 đếm một lần và lấy cả trang bằng một phép JOIN khi còn đơn.
 
@@ -22,7 +22,7 @@ Nguồn [OrderService của A](https://github.com/Huy-hoc-it/store_ktpm_21/blob/
 - Trong một giao dịch `REPEATABLE_READ`, hai câu SQL cùng nhìn một ảnh chụp. Giới hạn số ID trước khi JOIN tránh cắt mất dòng hàng. Điều kiện chủ đơn áp dụng trong truy vấn con và cả ở truy vấn ngoài. Tên và giá lúc mua lấy từ `order_items`.
 - Giữ nguyên GET chi tiết, ghi đơn, giỏ, hủy, kho và Flyway V1/V2. Chi phí duy trì là hai cách ánh xạ đơn và dòng hàng. Khi đổi JSON phải chạy lại đối chiếu đủ bốn GET.
 
-## Checks
+## Kiểm thử
 
 | Kiểm tra | Kết quả |
 | --- | --- |
@@ -55,10 +55,6 @@ Nguồn [ba cặp gốc](../results/Q-20261214T190558Z-ee587e/comparison.csv) t�
 
 **Giữ cách đọc theo lô.** p95 giảm 54,48%, vượt mục tiêu 30% ở ca chính. CPU toàn máy vẫn gần bão hòa. Không suy rộng sang tất cả truy vấn khách. Ở trang khách 100 đơn, hai lượt B1 chậm và một timeout vẫn nằm trong [phụ lục từng lượt](results/runs.csv). [Hai cặp có JMX](../results/Q-20261214T203454Z-81f9d7/comparison.csv) được báo riêng. Thí nghiệm thống kê MySQL tái hiện được truy vấn chậm, nhưng không có kế hoạch SQL của hai lượt ban đầu.
 
-## Ownership
+## Kiểm tra tính đúng
 
-Người 1 phụ trách [B1](../../../PHA2_SPEC.md). Người 4 là người rà chéo theo phân công. Các điểm cần xem gồm số dòng của đơn cuối trang, thứ tự, `quantity × unitPrice = lineTotal` và tổng các dòng bằng `totalAmount`. [Ghi nhận kiểm tra B4](../../../docs/phase2/07-results.md#kiểm-tra-chéo-b4) nằm trong báo cáo nhóm.
-
-### Merge Danger
-
-Thay đổi có thể hoàn tác ở tầng đọc vì không có migration mới. Khi ghép cần giữ cả bean đọc đơn và cấu hình bảo vệ danh mục. Chạy lại kiểm thử quyền, đơn trùng giờ, giá chụp và X-01 nếu thay ánh xạ, phạm vi giao dịch hoặc cấu hình bảo mật.
+Khi ghép các mặt hàng, cần kiểm tra thứ tự, số dòng của đơn cuối trang, `quantity × unitPrice = lineTotal` và tổng các dòng bằng `totalAmount`. [Đối chiếu đơn và tồn kho](../../../docs/phase2/07-results.md#hồi-quy-ghép-thử-tại-máy).

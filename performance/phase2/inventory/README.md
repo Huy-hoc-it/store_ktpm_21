@@ -1,8 +1,8 @@
 # Kiểm thử và đo cải tiến tồn kho B4
 
-**Đo bản tích hợp C**. Đọc [quy trình A/C](../integration/README.md). Dùng `--version C` để chạy cùng ca điều chỉnh và phân trang như B4. Mỗi lần gọi CLI trong notebook tương ứng một lượt. `--timeout` áp dụng cho cả GET và POST, mặc định 6 giây. GET cũ và từng trang dừng đồng hồ sau giải mã JSON. Tổng thời gian đọc hết các trang là tổng các GET, loại thời gian nối danh sách và so sánh. Các thao tác `first` và `deep` được đo riêng, không cộng vào `traverse`.
+Bộ đo kho so sánh Pha 1 (A) và cải tiến B4. Tham số `--timeout` áp dụng cho cả GET và POST. Mỗi lần đo GET kết thúc sau khi giải mã JSON. Khi duyệt nhiều trang, bộ đo cộng thời gian của từng GET.
 
-Khi đọc lại kết quả Kaggle cũ, giữ nguyên quy tắc của bộ đo tại SHA cũ. Các GET lịch sử cũ dùng timeout 45 giây và ranh giới đo khác nhau. Không ghép những mẫu đó vào bảng A/C mới.
+Đợt Kaggle đã lưu dùng timeout GET 45 giây. Khi so sánh kết quả, giữ cùng cách tính thời gian và timeout ở hai phía.
 
 Xem đặc tả I-01 đến I-08 và tiêu chí đánh giá. [Đặc tả B4](../../../docs/phase2/04-inventory.md) · [Quy trình Kaggle](../../../docs/phase2/05-evaluation.md) · [Kết quả kiểm thử và biểu đồ](RESULTS.md)
 
@@ -40,7 +40,7 @@ python -B -m unittest discover -s performance/phase2/inventory -p "test_*.py" -v
 3. Giữ nguyên phiên cho cả sáu lượt. Bản A là `c5009257fb3488cf63ded9209795cb85cb839354`. Bản B4 và bộ đo cùng dùng `f8cb70de552541b07046f146c610cb67650e4187`. Notebook lấy mã nguồn từ nhánh `phase2/inventory` và checkout đúng SHA. Không dùng HEAD của nhánh tích hợp để tái tạo kết quả này.
 4. Tải `B4-Kaggle-<UTC>.zip` từ Output. Kiểm tra `verdict.json`, `paired.csv`, `stock-audit.csv` và `p95.png`. Giữ cả các lượt lỗi. Không đưa log máy chủ, mật khẩu hay tệp cấu hình tạm lên Git.
 
-[Bộ kết quả ngày 15/12/2026](../results/kaggle-i-20261215T050220Z/) giữ nguyên nội dung các tệp của ZIP. Theo [quy ước bàn giao](../../../docs/phase2/05-evaluation.md), thư mục `NN-<bản>-repeat-<lượt>` trong ZIP được đặt tại `<bản>/I/<lượt>/` trong Git. Ví dụ `03-B4-repeat-2` tương ứng với [B4/I/2](../results/kaggle-i-20261215T050220Z/B4/I/2/). Xem thứ tự đầy đủ trong `environment.json`. Mỗi thư mục có một lượt của một phiên bản.
+[Bộ kết quả ngày 15/12/2026](../results/kaggle-i-20261215T050220Z/) giữ nguyên nội dung các tệp của ZIP. Theo [quy ước ghi dữ liệu](../../../docs/phase2/05-evaluation.md), thư mục `NN-<bản>-repeat-<lượt>` trong ZIP được đặt tại `<bản>/I/<lượt>/` trong Git. Ví dụ `03-B4-repeat-2` tương ứng với [B4/I/2](../results/kaggle-i-20261215T050220Z/B4/I/2/). Xem thứ tự đầy đủ trong `environment.json`. Mỗi thư mục có một lượt của một phiên bản.
 
 Runner ghim SHA của A và B4, build mỗi bản một lần, luân phiên A–B4, B4–A, A–B4. Mỗi lượt có JVM và schema thử mới, 30 giây làm nóng, 100 lần điều chỉnh cho từng kích cỡ và tải 8 client. Runner ghi cấu hình chung vào `environment.json`. Chỉ đưa `valid_for_comparison=true` vào phép tính, đồng thời công bố các lượt lỗi và chạy lại cả cặp khi thiếu lượt hợp lệ.
 

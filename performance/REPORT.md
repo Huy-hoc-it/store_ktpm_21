@@ -11,8 +11,7 @@
 - Có đủ minh chứng kiểm thử tải cho baseline Pha 1. Kết hợp CI xanh của cùng
   commit, bản một cửa hàng đáp ứng các yêu cầu Pha 1 đã cung cấp.
 
-Kết luận không đồng nghĩa tối ưu hoặc sẵn sàng production. Phần nộp/bàn giao còn
-cần push minh chứng, review nhánh và merge theo quy trình nhóm; báo cáo không tự merge.
+Kết quả chỉ áp dụng cho tải và cấu hình đã đo.
 
 ## Môi trường và phương pháp
 
@@ -119,8 +118,7 @@ chứng nhân quả cho một bottleneck cụ thể.
 Giới hạn: một lượt đo, không có khoảng tin cậy; warm-up và dữ liệu tăng giữa các
 pha; cùng CPU/RAM cho load generator/API/DB; localhost không có WAN/TLS; phần lớn
 request là đọc và mỗi user ghi vào sản phẩm riêng. Chưa đo hotspot SKU, soak test,
-điểm bão hòa, memory/CPU per-process hoặc khả năng production. Các giới hạn này
-được bàn giao làm baseline cho Pha 2, không che đi hoặc tối ưu trước khi so sánh.
+điểm bão hòa, mức dùng bộ nhớ và CPU của từng tiến trình hay khả năng vận hành thực tế.
 
 ## Bằng chứng build/test cùng phiên bản
 

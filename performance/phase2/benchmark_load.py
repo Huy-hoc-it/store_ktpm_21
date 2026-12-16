@@ -130,8 +130,7 @@ def sample_mysql(stop, samples, lock_metrics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:18081")
-    parser.add_argument("--version", choices=[*CONFIGURATIONS, "C"], required=True)
-    parser.add_argument("--mode", choices=["L0", "T", "B", "TB"], help="Effective flags of integrated C")
+    parser.add_argument("--version", choices=CONFIGURATIONS, required=True)
     parser.add_argument("--app-sha", required=True)
     parser.add_argument("--runner-sha", required=True)
     parser.add_argument("--out", type=Path, required=True)
@@ -149,17 +148,13 @@ def main():
     parser.add_argument("--sample-mysql", action="store_true")
     parser.add_argument("--sample-row-locks", action="store_true", help="requires access to MySQL performance_schema")
     args = parser.parse_args()
-    if args.version == "C" and not args.mode:
-        parser.error("C requires --mode L0, T, B or TB")
-    if args.version != "C" and args.mode:
-        parser.error("--mode is only for C")
     if min(args.clients, args.stock, args.seconds, args.timeout, args.probe_interval) <= 0:
         parser.error("clients, stock and timings must be positive")
     if args.rate <= 0 or not math.isfinite(args.rate) or args.burst <= 0 or not 0 < args.slots < args.pool_size:
         parser.error("rate and burst must be positive, and slots must be smaller than the pool")
     args.out.mkdir(parents=True, exist_ok=False)
     key = "b3-" + uuid.uuid4().hex[:16]
-    throttle, bulkhead = CONFIGURATIONS[args.mode or args.version]
+    throttle, bulkhead = CONFIGURATIONS[args.version]
     db_version = mysql("SELECT VERSION()")[0][0]
     history = mysql("SELECT version,success FROM flyway_schema_history ORDER BY installed_rank")
     if history != [["1", "1"], ["2", "1"]]:

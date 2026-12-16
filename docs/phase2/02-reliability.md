@@ -1,6 +1,6 @@
-# Người 2 · R · Phát hiện lỗi MySQL và giới hạn các lần gọi thất bại
+# Tú · B2 · Phát hiện lỗi MySQL và giới hạn các lần gọi thất bại
 
-[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md) · [Mẫu báo cáo](06-defense.md)
+[Đặc tả chung](../../PHA2_SPEC.md) · [Cách đo](05-evaluation.md)
 
 **Câu hỏi nghiên cứu.** Khi MySQL ngừng nhận kết nối, hệ thống mất bao lâu để báo chưa sẵn sàng, còn gửi bao nhiêu truy vấn vô ích và cần bao lâu để phục vụ lại? Áp dụng Circuit Breaker và Health Endpoint Monitoring trong bài độ tin cậy, trang 6–8, 11–17. Giữ nguyên các thao tác ghi.
 
@@ -59,10 +59,10 @@ Nếu dùng thư viện có cách đánh giá theo nhóm, ghi đúng số lượ
 | R-07 | Mở mạch giả lập với DB khỏe | Probe độc lập vẫn 200. Các luồng đơn và kho còn truy cập được DB |
 | R-08 | 50 lượt GET đến khi mạch đang Open | Không tăng số truy vấn danh mục thực. Không lộ chi tiết nội bộ trong JSON |
 
-## R4. Đo và trình bày
+## R4. Phương pháp đo
 
 - Với A và B2, giữ tải 10 GET sản phẩm hợp lệ/giây theo lịch cố định, có giới hạn số cuộc gọi đang chờ. Ghi số request không phát được theo lịch. Từ giây 0–30 DB khỏe, giây 30 yêu cầu dừng DB, giây 60 yêu cầu khởi động lại, tiếp tục ít nhất đến giây 120. Đo cả thời điểm yêu cầu dừng và thời điểm MySQL thực sự không còn nhận truy vấn.
 - Đo trực tiếp khả năng MySQL nhận `SELECT 1` bằng kết nối giám sát tách khỏi ứng dụng. Giữ thời điểm DB mất và phục hồi theo phép đo này làm mốc. Trên A thăm dò health cũ và GET thật, để trống chỉ số ready chưa có.
 - Báo thời gian từ DB mất đến ready 503 đầu tiên, đến mạch Open, từ DB hoạt động lại đến ready 200, GET sản phẩm 200 đầu tiên và ba GET đúng liên tiếp. Báo riêng thời gian MySQL khởi động. Nếu hết cửa sổ mà chưa phục hồi, ghi thời gian quan sát tối thiểu và đánh dấu chưa phục hồi.
 - Cổng nghiệm thu gồm đúng trạng thái và không gọi DB từ mạch Open. Mục tiêu phát hiện trong 3 giây, GET hoạt động ổn định trong 15 giây sau khi DB sẵn sàng lại và giảm ít nhất 70% số lần vào adapter trong cùng cửa sổ DB thực sự mất. Với ít mẫu hoặc DB tắt quá ngắn, báo số tuyệt đối và lặp lại.
-- Nộp chuỗi thời gian có đánh dấu dừng, mở mạch, thử lại và phục hồi, cùng bảng số request, 503, timeout và lượt tới DB. Tách các lượt từ readiness. Chi phí phải nêu gồm truy vấn thăm dò, nguy cơ mở nhầm và khoảng chờ trước lần thử kế tiếp. Người 3 kiểm tra chéo, nhất là phân biệt lỗi DB với lỗi vượt giới hạn.
+- [Báo cáo B2](02-reliability-report.md) tách các lượt thăm dò khỏi yêu cầu xem sản phẩm. Theo dõi thêm số GET thành công, chi phí kiểm tra kết nối và thời gian chờ trước lần thử kế tiếp.

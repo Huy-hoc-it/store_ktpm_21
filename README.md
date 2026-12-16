@@ -4,7 +4,7 @@ Phần đặc tả chi tiết của project ở trong [Đặc tả](https://docs
 
 Backend một cửa hàng: công bố sản phẩm, đặt đơn và quản lý tồn kho.
 
-**Pha 2** · [Đặc tả và phân công cho 4 thành viên](PHA2_SPEC.md) · [Quy trình kiểm thử trên Kaggle CPU](docs/phase2/05-evaluation.md) · [Kịch bản trình bày với giảng viên](docs/phase2/06-defense.md)
+**Pha 2** · [Đặc tả và phân công cho 4 thành viên](PHA2_SPEC.md) · [Quy trình kiểm thử trên Kaggle CPU](docs/phase2/05-evaluation.md) · [Kịch bản trình bày với giảng viên](docs/phase2/06-defense.md) · [Kết quả](docs/phase2/07-results.md) · [Kiểm tra nghiệm thu](docs/phase2/08-integration-checklist.md)
 
 [Số đo Kaggle hiện có](performance/REPORT.md) thuộc Pha 1.
 

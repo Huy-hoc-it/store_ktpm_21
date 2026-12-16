@@ -2,7 +2,25 @@
 
 [Phân công](../../PHA2_SPEC.md) · [Quy trình đo](05-evaluation.md) · [Dàn ý bảo vệ](06-defense.md) · [B1 và biểu đồ](../../performance/phase2/order-query/HANDOFF.md) · [Ba phút mở đầu](../../performance/phase2/order-query/DEFENSE.md)
 
-**Kết luận theo môi trường.** B1 đạt mục tiêu p95 trang admin trên Kaggle. B2 đạt các ngưỡng phát hiện, giảm truy cập adapter và phục hồi, nhưng phục hồi chậm hơn A. B3 mới có kết quả cục bộ. [B4][i] giảm 94,19% p95 khi có 100.000 phiếu trên Kaggle, nhưng tăng 5,29% ở 1.000 phiếu. Chưa có SHA C do nhóm chốt. Các bản ghép tạm dưới đây chỉ dùng kiểm thử chức năng.
+**Kết luận theo môi trường.** B1 đạt mục tiêu p95 trang admin trên Kaggle. B2 đạt các ngưỡng phát hiện, giảm truy cập adapter và phục hồi, nhưng phục hồi chậm hơn A. B3 mới có kết quả cục bộ. [B4][i] giảm 94,19% p95 khi có 100.000 phiếu trên Kaggle, nhưng tăng 5,29% ở 1.000 phiếu. Bản C thử là `bef5759`. Nhóm còn chờ B3 để chốt cấu hình và SHA đo chính thức.
+
+## Kết quả kiểm tra bản ghép
+
+[Điều kiện nghiệm thu và phần còn thiếu](08-integration-checklist.md) · [Dữ liệu Kaggle gốc](../../performance/phase2/results/AC-pilot-20261215T163658Z-43ce08/manifest.json) · [Biểu đồ và bảng pilot](../../performance/phase2/results/AC-pilot-20261215T163658Z-43ce08-report/README.md)
+
+Ngày 15/12/2026, [đợt cục bộ](../../performance/phase2/results/local-c-bef5759/README.md) ghi nhận **235 ca qua, 0 bỏ qua**. X-01 đến X-05 được kiểm tra riêng với cấu hình thử. Trên Kaggle CPU, **12/12 lượt pilot** có dấu hoàn tất và kiểm kê hợp lệ theo bộ đo lúc chạy. Mỗi cặp chỉ có một lượt mỗi bản. Cấu hình C bật cả hai giới hạn, 50 token/giây, burst 10, 6 suất ghi. Kết quả dưới đây chỉ xác nhận quy trình.
+
+| Kịch bản thử | A | C | Cần lưu ý |
+|---|---:|---:|---|
+| Q admin, p95 (ms) | 391,840 | 51,537 | 1.000 đơn, 5 khách, 5 giây |
+| Q khách, p95 (ms) | 384,887 | 56,412 | Hai vai trò đều qua đối chiếu JSON, 102 → 2 SELECT trên trang 100 đơn |
+| R, số lượt gọi adapter khi DB ngừng | 83 | 9 | So trong cùng khoảng mất kết nối |
+| R, thời gian ổn định sau khi DB lên (giây) | 1,862 | 2,891 | C phục hồi chậm hơn trong lượt thử |
+| L, số đơn khớp phiếu bán | 216 | 218 | Cả hai 26/26 GET hợp lệ. Chưa phát sinh 429 hoặc 503 do giới hạn |
+| I, p95 điều chỉnh (ms) | 27,809 | 24,873 | 4 POST mỗi bản trên lịch sử 1.000 phiếu |
+| MIX, số lỗi / yêu cầu | 0/30 | 0/32 | Mỗi bản chỉ có một POST đơn hàng. Bộ đo lúc chạy kiểm kê theo tổng |
+
+[Phiên bản bộ đo đã chạy](https://github.com/Huy-hoc-it/store_ktpm_21/tree/9be372a610cb3513db07bf973142e17a79d51720/performance/phase2/integration) có mã băm trong manifest. [Báo cáo tính lại](../../performance/phase2/results/AC-pilot-20261215T163658Z-43ce08-report/comparison.csv) giữ các giá trị gốc và bổ sung chỉ số từ mẫu thô. Không dùng những số này để điền cột C chính thức.
 
 ## A, từng nhánh B và bản tích hợp C
 

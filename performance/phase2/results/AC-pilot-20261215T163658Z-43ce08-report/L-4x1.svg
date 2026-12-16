@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="438" viewBox="0 0 960 438" font-family="Arial,sans-serif" fill="#172f48">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="22" y="33" font-size="21" font-weight="bold">L-4x1 · PILOT · chỉ chạy thử</text>
+<text x="22" y="60" font-size="15">A · Pha 1      C · Tích hợp      Mỗi hàng có thang riêng, bắt đầu từ 0.</text>
+<text x="22" y="112" font-size="16">Đơn đã ghi mỗi giây</text>
+<text x="405" y="100">A</text><rect x="430" y="86" width="387.05" height="16" fill="#416391"/><text x="829.05" y="100">42,533</text>
+<text x="405" y="125">C</text><rect x="430" y="111" width="390.00" height="16" fill="#047664"/><text x="832.00" y="125">42,856</text>
+<text x="22" y="196" font-size="16">GET hợp lệ (%)</text>
+<text x="405" y="184">A</text><rect x="430" y="170" width="390.00" height="16" fill="#416391"/><text x="832.00" y="184">100</text>
+<text x="405" y="209">C</text><rect x="430" y="195" width="390.00" height="16" fill="#047664"/><text x="832.00" y="209">100</text>
+<text x="22" y="280" font-size="16">POST hết thời gian (%)</text>
+<text x="405" y="268">A</text><rect x="430" y="254" width="0.00" height="16" fill="#416391"/><text x="442.00" y="268">0</text>
+<text x="405" y="293">C</text><rect x="430" y="279" width="0.00" height="16" fill="#047664"/><text x="442.00" y="293">0</text>
+<text x="22" y="364" font-size="16">POST bị từ chối do giới hạn (%)</text>
+<text x="405" y="352">A</text><rect x="430" y="338" width="0.00" height="16" fill="#416391"/><text x="442.00" y="352">0</text>
+<text x="405" y="377">C</text><rect x="430" y="363" width="0.00" height="16" fill="#047664"/><text x="442.00" y="377">0</text>
+</svg>

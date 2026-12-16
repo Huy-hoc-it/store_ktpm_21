@@ -8,7 +8,7 @@ Từ thư mục gốc của dự án, dùng Python 3.10 trở lên. Chọn một
 
 ```powershell
 python -B -m unittest discover -s performance/phase2/integration
-python -B performance/phase2/integration/bundle.py ..\store_ktpm_21-evidence\Kaggle-C.ipynb
+python -B performance/phase2/integration/bundle.py ..\store_ktpm_21-evidence\Kaggle-C-v2.ipynb
 ```
 
 `Kaggle-C.ipynb` trong Git là mẫu. Hãy **import file đã đóng gói**. Lệnh trên đưa mã đo của nhóm vào một ô riêng trong bản xuất, không cần push script lên GitHub để chạy. Bundle chỉ lấy các tệp liệt kê trong `bundle.py`, bao gồm bộ đo Q tại đợt gốc, không kèm dữ liệu người dùng, log máy hoặc `.env`. Tên thư mục lịch sử Q được giữ cố định để dùng đúng bộ phát tải đã đo. Mã băm SHA-256 của công cụ nằm trong manifest cùng SHA ứng dụng và mã băm JAR.
@@ -44,3 +44,22 @@ Tổng 54 lượt, mỗi nhóm ba cặp A/C và đảo thứ tự ở vòng hai.
 - **MIX** tách `warm-*` và `mix-*`. So sánh p95 từng endpoint, lỗi và thông lượng. `mix-audit.json` kiểm tra số đơn, SALE và tồn của sản phẩm thử. Không lưu mật khẩu hay token của bộ khách.
 
 Thời lượng, độ trễ và số mẫu của các nhóm khác nhau. Không cộng chung p95 hoặc tính trung bình phần trăm giữa các kịch bản. Giữ ZIP gốc cho nhóm rà soát trước khi chọn dữ liệu để công bố.
+
+## 5. Tạo báo cáo sau khi tải ZIP
+
+Dùng Python 3.10 trở lên trên máy. Chọn thư mục đã giải nén có `manifest.json` và `progress.json` ở ngay cấp đầu. Đường dẫn thứ hai là thư mục mới nằm ngoài dữ liệu gốc. Ví dụ sau chạy với dữ liệu thử đã lưu trong repo.
+
+```powershell
+$raw = 'performance/phase2/results/AC-pilot-20261215T163658Z-43ce08'
+python -B performance/phase2/integration/publish.py $raw ../store_ktpm_21-evidence/report-pilot-review
+```
+
+Script chạy cục bộ, không gửi tệp lên mạng. Đối chiếu danh sách lượt, SHA ứng dụng và bộ đo, mã băm JAR, cấu hình, kiểm kê, dữ liệu trang đơn và số mẫu. Một lượt thiếu hoặc sai kiểm kê sẽ chặn xuất báo cáo. `complete` áp dụng cho nhóm đã chọn trong `kinds`. Chỉ xác nhận đủ đợt chính khi có cả 5 nhóm và 54 lượt. Không ghép thư mục của các máy khác nhau.
+
+- [Báo cáo pilot](../results/AC-pilot-20261215T163658Z-43ce08-report/README.md) minh họa sáu biểu đồ SVG. Bảng và biểu đồ cùng lấy từ `comparison.csv`. Mỗi cặp thanh có thang từ 0 riêng cho một chỉ số.
+- `runs.csv` lưu chỉ số từng lượt. `comparison.csv` ghi số lượt có giá trị, trung vị, min, max và C trừ A. Cột `p95_reduction_pct` và `throughput_gain_pct` lấy A làm mẫu số. Số dương chỉ mức cải thiện. Không tính phần trăm nếu mốc A bằng 0. Các chỉ số thiếu mẫu không có trung vị, xem số lượt và tệp gốc.
+- `endpoints.csv` nhóm theo kịch bản, bản, vòng, loại yêu cầu và API. Mỗi nhóm có n, p50, p95, p99 cho mọi yêu cầu và riêng các phản hồi 2xx hợp lệ. Dòng DB nội bộ của R và mẫu làm nóng được loại khỏi bảng API. Số liệu phục hồi L có nhóm riêng.
+- `MIX` dùng seed 2101, 2102, 2103 theo vòng cho cả A và C. Lượt làm nóng cộng thêm 1000. Lịch thực tế còn phụ thuộc thời gian phản hồi và điều phối luồng. Các sản phẩm riêng của mỗi pha khởi đầu với 100.000 món. Mỗi đơn một dòng, một món, giá 1.000. Bộ đo ghi ID đơn từ HTTP 201, đối chiếu từng đơn, SALE, biến động và tồn cuối sau mỗi pha.
+- Bản pilot ngày 15/12 dùng [bộ đo gốc](https://github.com/Huy-hoc-it/store_ktpm_21/tree/9be372a610cb3513db07bf973142e17a79d51720/performance/phase2/integration). Lúc đó MIX chỉ kiểm tổng và tồn cuối. Không thể suy ra đối soát ID hay seed từ các tệp cũ. Tạo bản đóng gói mới cho đợt tiếp theo. Chạy lại pilot với bộ đo mới trước khi chuyển sang đo chính thức.
+
+Xem [kiểm tra điều kiện nghiệm thu](../../../docs/phase2/08-integration-checklist.md) để tách các ca chức năng X và kiểm tra bổ sung khỏi 54 lượt chính.

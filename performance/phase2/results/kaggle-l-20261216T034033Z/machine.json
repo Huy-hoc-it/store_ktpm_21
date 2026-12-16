@@ -1,0 +1,31 @@
+{
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "threads": 4,
+  "ram": "MemTotal:       32869288 kB",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "client": "Python urllib, closed loop",
+  "java": "openjdk 21.0.13.1 2026-11-17",
+  "mysql": "/usr/sbin/mysqld  Ver 8.0.46-0ubuntu0.24.04.6 for Linux on x86_64 ((Ubuntu))",
+  "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+  "jvm": [
+    "-Xms256m",
+    "-Xmx1024m"
+  ],
+  "sha_A": "c5009257fb3488cf63ded9209795cb85cb839354",
+  "sha_B3": "6ddb7fc53f35e015deb919a3117fc4e428f9f778",
+  "sha_runner": "6ddb7fc53f35e015deb919a3117fc4e428f9f778",
+  "jars": {
+    "A": "d69a3b63706ce4b805de0518a0eb679b72641a93e6c02833b30f8d605af4cd3d",
+    "B3": "24d6f40bcde0f81df98416afd1302c51f3cc08cc77f47cc846bab514323f51a7"
+  },
+  "accelerator": "None",
+  "pool": 10,
+  "timeout_s": 6,
+  "probe_s": 0.2,
+  "warmup_s": 30,
+  "psutil": "5.9.5",
+  "cpu.max": "400000 100000",
+  "memory.max": "32212254720",
+  "pids.max": "38508"
+}

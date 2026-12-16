@@ -1,0 +1,20 @@
+{
+  "normal": 10,
+  "high": 15,
+  "rate": 47,
+  "burst": 10,
+  "slots": 6,
+  "seconds": 60,
+  "repeats": 3,
+  "skus": [
+    1,
+    100
+  ],
+  "modes": [
+    "A",
+    "L0",
+    "T",
+    "B",
+    "TB"
+  ]
+}

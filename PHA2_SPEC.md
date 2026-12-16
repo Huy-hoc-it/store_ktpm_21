@@ -4,6 +4,8 @@
 
 Đây là đặc tả triển khai và đánh giá cho bốn thành viên trong 10 ngày làm việc. Tuần thứ ba dành cho kiểm chứng lại. Mỗi thành viên có một nhánh chạy được từ Pha 1, một thí nghiệm đối chứng và một phần trình bày. Các con số nghiệm thu do nhóm đề xuất để kiểm chứng. Chỉ ghi kết quả đạt sau khi có dữ liệu.
 
+> **Phạm vi thực hiện, cập nhật ngày 16/12/2026.** [Báo cáo](docs/phase2/07-results.md) dùng bốn cặp đối chứng A/B1–B4 trên Kaggle CPU. Do giới hạn thời gian, nhóm dừng ở [kiểm thử chức năng và chạy thử C](docs/phase2/08-integration-checklist.md). Các mục A/C về hiệu năng, tải hỗn hợp và mốc đọc bổ sung cho C bên dưới là kế hoạch ban đầu chưa thực hiện đầy đủ. Kết quả từng nhánh chưa cho biết hiệu năng chung sau tích hợp.
+
 ## 1. Đọc phần nào, giao sản phẩm gì?
 
 | Người | Nhánh và phiên bản thử | Đặc tả chi tiết | Câu hỏi khi demo | Người kiểm tra chéo |

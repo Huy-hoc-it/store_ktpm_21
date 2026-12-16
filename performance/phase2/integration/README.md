@@ -2,6 +2,8 @@
 
 Bộ đo chạy hai phiên bản ứng dụng trên cùng phiên CPU. [Đặc tả đánh giá](../../../docs/phase2/05-evaluation.md) quy định điều kiện đo. Chỉ số của B1–B4 đã công bố dùng cho từng nhánh. Đợt A/C mới tách hoàn toàn khỏi các kết quả đó.
 
+**Phạm vi công bố** · Nhóm đã chạy 12 lượt thử với cấu hình cũ. Đợt 54 lượt mô tả bên dưới là kế hoạch mở rộng, chưa có số đo chính thức. Kết quả B3 dẫn đến lựa chọn L0, 10 và 15 khách. Xem [bảng đối chứng từng cải tiến](../../../docs/phase2/07-results.md).
+
 ## 1. Đóng gói trên máy
 
 Từ thư mục gốc của dự án, dùng Python 3.10 trở lên. Chọn một đường dẫn đích chưa tồn tại.

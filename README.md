@@ -1,15 +1,28 @@
-# Single Store Service
+# Single Store Service · Hệ thống bán hàng một cửa hàng
 
-Phần đặc tả chi tiết của project ở trong [Đặc tả](https://docs.google.com/document/d/1xJSMMyIZH-bQcznc303Pgg2bISfpnnQMS04c3AmLzeQ/edit?tab=t.0#heading=h.bu5gafmtg044)
+Backend REST cho khách mua hàng và nhân viên quản lý sản phẩm, đơn hàng, tồn kho. Ứng dụng Spring Boot trao đổi JSON, xác thực bằng JWT và lưu dữ liệu trên MySQL. Có thể chạy nhanh bằng H2 hoặc khởi động API cùng MySQL bằng Docker Compose.
 
-Backend một cửa hàng: công bố sản phẩm, đặt đơn và quản lý tồn kho.
+[Đặc tả nghiệp vụ](https://docs.google.com/document/d/1xJSMMyIZH-bQcznc303Pgg2bISfpnnQMS04c3AmLzeQ/edit?tab=t.0#heading=h.bu5gafmtg044) · [OpenAPI](docs/openapi.json) · [Cài đặt](#7-cài-đặt-và-chạy) · [Kiểm thử](#9-kiểm-thử-và-xử-lý-lỗi)
 
-**Pha 2** · [Đặc tả và phân công cho 4 thành viên](PHA2_SPEC.md) · [Quy trình kiểm thử trên Kaggle CPU](docs/phase2/05-evaluation.md) · [Kịch bản trình bày với giảng viên](docs/phase2/06-defense.md) · [Kết quả](docs/phase2/07-results.md) · [Kiểm tra nghiệm thu](docs/phase2/08-integration-checklist.md)
+## Pha 2 · Bốn quyết định kiến trúc
 
-[Số đo Kaggle hiện có](performance/REPORT.md) thuộc Pha 1.
+Pha 1 đã xử lý được quy trình mua hàng. Khi cửa hàng đông khách, dữ liệu tích lũy hoặc MySQL gặp sự cố, mỗi tác vụ gặp một vấn đề riêng. Nhóm chạy lại Pha 1 (A, `c500925`) để so sánh với từng thay đổi độc lập trên Kaggle CPU.
+
+| Phụ trách | Vấn đề và cách xử lý | Kết quả chính | Chi phí hoặc giới hạn |
+|---|---|---|---|
+| Thái · [B1](performance/phase2/order-query/HANDOFF.md) | Trang 100 đơn cần 102 truy vấn dữ liệu đơn. Tách luồng đọc theo CQRS, lấy cả trang trong 2 truy vấn | p95 trang quản trị trên 100.000 đơn giảm từ 2.135 xuống 972 ms (**54,48%**) | Trang 100 đơn của khách có hai lượt chậm và một yêu cầu hết thời gian |
+| Tú · [B2](docs/phase2/02-reliability-report.md) | Tách kiểm tra tiến trình và khả năng truy cập MySQL, ngắt mạch đọc danh mục khi mất kết nối | Số lượt gọi tầng dữ liệu khi sự cố giảm từ 315 xuống 15 (**95,24%**) | Sau khi MySQL sẵn sàng, xem hàng ổn định chậm hơn A 8,689 giây |
+| Mạnh · [B3](performance/phase2/results/kaggle-l-20261216T034033Z/README.md) | Hạn tốc và giới hạn số yêu cầu đặt hàng đồng thời để giảm cạnh tranh kết nối | 15 khách tranh một mã, p95 xem hàng từ 141,816 ms ở A xuống 28,935 ms khi bật cả hai | Đơn/giây giảm từ 51,14 xuống 41,14. Nhóm chọn tắt cả hai mặc định |
+| Huy · [B4](performance/phase2/inventory/RESULTS.md) | Tìm một phiếu theo mã tham chiếu thay cho tải toàn bộ lịch sử kho | Với 100.000 phiếu, p95 điều chỉnh giảm từ 634,32 xuống 36,87 ms (**94,19%**) | Ở 1.000 phiếu, p95 tăng 5,29%. Trang lịch sử sâu vẫn tốn chi phí |
+
+**Cách đọc** · p95 là mốc thời gian mà khoảng 95% yêu cầu trong nhóm đo hoàn tất. Mỗi dòng tóm tắt ba lượt cho mỗi điều kiện. Môi trường có CPU Intel Xeon 2,20 GHz, 4 luồng và giới hạn RAM 30 GiB. Chỉ so sánh các phiên bản trong cùng kịch bản.
+
+**Phạm vi** · Nhóm công bố bốn đối chứng A/B. Bản tích hợp C tại `bef5759` có [kiểm thử chức năng](performance/phase2/results/local-c-bef5759/README.md) và [12 lượt chạy thử](performance/phase2/results/AC-pilot-20261215T163658Z-43ce08-report/README.md) với cấu hình cũ. Nhóm chưa đo chính thức hiệu năng toàn hệ thống sau khi ghép. Các tỷ lệ trong bảng không cộng được thành mức cải thiện chung.
+
+[Phân công và đặc tả](PHA2_SPEC.md) · [Quy trình đo](docs/phase2/05-evaluation.md) · [Bảng đối chứng và dữ liệu](docs/phase2/07-results.md) · [Kiểm tra nghiệm thu](docs/phase2/08-integration-checklist.md) · [Bài đo ban đầu của Pha 1](performance/REPORT.md)
 
 ## 1. Bài toán và phạm vi
-- Cung cấp dịch vụ RESTful backend phục vụ web bán hàng tư nhân, bao gồm các phân hệ: Xác thực và người dùng, quản lý sản phẩm, giỏ hàng, đặt hàng và vòng đời đơn hàng. 
+- Dịch vụ REST phục vụ website bán hàng, từ đăng ký tài khoản và chọn sản phẩm đến theo dõi đơn hàng.
 - Cửa hàng cần công bố sản phẩm, tiếp nhận đơn của khách, kiểm soát tồn kho và theo dõi trạng thái đơn.
 - Phạm vi chỉ một cửa hàng và một nguồn tồn kho cho mỗi sản phẩm. Đơn lưu thông tin người nhận tại thời điểm mua.
 
@@ -20,7 +33,7 @@ Backend một cửa hàng: công bố sản phẩm, đặt đơn và quản lý 
 | ADMIN | Đổi mật khẩu, quản lý sản phẩm/kho, xem đơn toàn hệ thống và đổi trạng thái |
 
 ## 2. Nghiệp vụ
-### 2.1.  Nghiệp vụ quản lý định danh và tài khoản
+### 2.1. Nghiệp vụ quản lý định danh và tài khoản
 - Khách hàng: Đăng ký tài khoản mới, đăng nhập nhận JWT Token, tra cứu thông tin cá nhân (`/api/users/me`), đổi mật khẩu với các ràng buộc về độ an toàn.
 - Phân quyền:
   * `PUBLIC`:  Xem thông tin sản phẩm, đăng ký, đăng nhập, kiểm tra hệ thống chạy thành công.
@@ -42,29 +55,53 @@ Backend một cửa hàng: công bố sản phẩm, đặt đơn và quản lý 
   * Hỗ trợ tạo đơn trực tiếp hoặc tạo đơn từ giỏ hàng.
   * Kiểm tra tính khả dụng của sản phẩm và lượng tồn kho thực tế trước khi xác nhận đơn.
 - Theo dõi và tìm kiếm đơn hàng:
-  * Khách hàng: Xem chi tiết đơn hàng, danh sách các đơn hàng đã đặt, tìm kiếm theo mã đơn hoặc trạng thái đơn hàng (PENDING, CONFIRMED, SHIPPING, DELIVERED, CANCELLED).
+  * Khách hàng: Xem chi tiết đơn hàng, danh sách các đơn hàng đã đặt, tìm kiếm theo mã đơn hoặc trạng thái đơn hàng (PENDING, CONFIRMED, SHIPPING, COMPLETED, CANCELLED).
   * Khách hàng được quyền tự hủy đơn nếu đơn vẫn ở trạng thái `PENDING`.
 - Quản lý đơn hàng phía Admin: Quản trị viên duyệt và cập nhật tuần tự các trạng thái của đơn hàng từ lúc tiếp nhận đến khi giao hàng thành công hoặc hủy đơn.
 
-## 3. Công nghệ ử dụng
+## 3. Công nghệ sử dụng
 | Thành phần | Lựa chọn |
 | :--- | :--- |
-| Ngôn ngữ | Java 17+ |
-| Framework | Spring boot 3.5, Spring security |
+| Ngôn ngữ | Java 21 |
+| Framework | Spring Boot 3.5, Spring Security |
 | Truy cập dữ liệu | Spring Data JPA/Hibernate kết hợp Spring JDBC |
-| Cơ sở dữ liệu | MySql 8.4 khi chạy Docker, H2 trong bộ nhớ khi chạy mặc định. |
+| Cơ sở dữ liệu | MySQL 8.4 khi chạy Docker, H2 trong bộ nhớ khi chạy mặc định. |
 | Build | Maven Wrapper |
 | Đóng gói | Docker, Docker Compose |
+
 ## 4. Kiến trúc
-`HTTP + JWT filter → Controller → Service → Repository/port → Adapter JPA/JDBC → database`
 
-- Đơn, trừ/hoàn kho và audit dùng cùng transaction, checkout thành công mới xóa giỏ. 
-- Giá lấy từ database và lưu snapshot tên/giá trong đơn.
-- Xóa mềm sản phẩm `INACTIVE`.
-- Đơn đi theo `PENDING → CONFIRMED → SHIPPING → COMPLETED`; hủy `CANCELLED`.
+Ứng dụng có ba tầng. API nhận yêu cầu, xác thực và kiểm tra quyền. Tầng nghiệp vụ áp dụng quy tắc bán hàng và gọi các giao diện lưu trữ. Tầng truy cập dữ liệu hiện thực các giao diện bằng JPA hoặc JDBC. [Kiểm thử ArchUnit](src/test/java/vn/edu/sales/ArchitectureTest.java) kiểm tra các ràng buộc phụ thuộc.
 
-## 5. Sơ dồ ER
-![Sơ đồ kiến trúc](images/ER.png)
+```mermaid
+flowchart TB
+    API["REST API và Spring Security"] --> Q["B1 · Đọc trang đơn theo quyền"]
+    API --> P["B2 · Tra cứu danh mục"]
+    API --> F{"B3 · Nhận yêu cầu đặt hàng?"}
+    API --> I["B4 · Điều chỉnh kho"]
+    F -->|Có| O["Tạo đơn, trừ kho, ghi phiếu"]
+    F -->|Hết hạn mức hoặc suất| E["429 hoặc 503 kèm Retry-After"]
+    Q --> QR["OrderPageReader · Chọn trang rồi ghép dòng hàng"]
+    P --> CB{"Mạch cho phép đọc?"}
+    CB -->|Có| PR["Kho dữ liệu sản phẩm"]
+    CB -->|Tạm ngừng| U["503 kèm Retry-After"]
+    O --> W["Giao dịch bán hàng"]
+    I --> IR["InventoryStore · Tìm phiếu theo mã"]
+    QR --> DB[("MySQL dùng chung")]
+    PR --> DB
+    W --> DB
+    IR --> DB
+    H["Kiểm tra sẵn sàng"] -->|SELECT 1| DB
+```
+
+Trong một giao dịch bán hàng, hệ thống tạo đơn, trừ tồn và ghi phiếu bán. Khi thanh toán giỏ hàng, hệ thống còn xóa giỏ trong giao dịch đó. Lỗi ghi phiếu khiến giao dịch hoàn tác. Tên và giá sản phẩm tại thời điểm mua được lưu trong đơn. Khi hủy đơn hợp lệ, hệ thống hoàn tồn và lưu biến động kho.
+
+- Đơn đi theo `PENDING → CONFIRMED → SHIPPING → COMPLETED`. Đơn hủy có trạng thái `CANCELLED`.
+- Sản phẩm bị xóa chuyển sang trạng thái `INACTIVE`.
+- B1 và B4 giảm lượng dữ liệu cần đọc. B2 và B3 có thể trả lỗi sớm, vì vậy đánh giá cả thời gian chờ và số thao tác thành công.
+
+## 5. Sơ đồ ER
+![Sơ đồ quan hệ dữ liệu](images/ER.png)
 
 ## 6. API
 
@@ -89,13 +126,13 @@ Truyền các biến sau cho JAR hoặc Compose. Đây là mặc định của n
 
 [Báo cáo B2 và biểu đồ phục hồi](docs/phase2/02-reliability-report.md) · [Cách chạy thử MySQL riêng](performance/phase2/reliability/README.md)
 
-### 6.1. Tài khoản và sản phầm
+### 6.1. Tài khoản và sản phẩm
 | Method | Đường dẫn | Quyền | Mục đích |
 | :--- | :--- | :--- | :--- |
 | POST | `/api/auth/register` | Public | Đăng ký tài khoản người dùng mới |
 | POST | `/api/auth/login` | Public | Đăng nhập hệ thống bằng email và mật khẩu, trả về JWT Access Token |
-| GET | `/api/user/me` | authenticated | Lấy thông tin cá nhân của tài khoản đang đăng nhập (id, email, họ tên, danh sách roles) |
-| POST | `/api/user/me/password` | authenticated | Đổi mật khẩu cá nhân |
+| GET | `/api/users/me` | authenticated | Lấy thông tin cá nhân của tài khoản đang đăng nhập (id, email, họ tên, danh sách roles) |
+| POST | `/api/users/me/password` | authenticated | Đổi mật khẩu cá nhân |
 | GET | `/api/products` | public | Lấy danh sách sản phẩm có phân trang |
 | GET | `/api/products/search` | public | Tìm kiếm sản phẩm theo từ khoá kết hợp phân trang |
 | GET | `/api/products/{id}` | public | Lấy chi tiết thông tin của 1 sản phẩm theo ID |
@@ -120,7 +157,7 @@ Truyền các biến sau cho JAR hoặc Compose. Đây là mặc định của n
 | GET | `/api/admin/orders` | ADMIN | Lấy toàn bộ đơn hàng của tất cả khách hàng trong hệ thống (hỗ trợ lọc theo trạng thái và phân trang) |
 | GET | `/api/admin/orders/search` | ADMIN | tìm kiếm đơn hàng toàn hệ thống theo mã đơn hoặc trạng thái |
 | GET | `/api/admin/orders/{id}` | ADMIN | Xem chi tiết thông tin bất kì đơn hàng nào theo ID |
-| PATCH | `/api/admin/orders/{id}/status` | ADMIN | Cập nhật tiến trình trạng thái đơn hàng (CONFIRMED, SHIPPING, DELIVERED, CANCELED) |
+| PATCH | `/api/admin/orders/{id}/status` | ADMIN | Cập nhật tiến trình trạng thái đơn hàng (CONFIRMED, SHIPPING, COMPLETED, CANCELLED) |
 | GET | `/api/admin/products/{productId}/inventory` | ADMIN | Xem lịch sử biến động / xuất nhập tồn kho của 1 sản phẩm cụ thể |
 | GET | `/api/admin/products/{productId}/inventory/page?page=0&size=20` | ADMIN | Xem lịch sử kho theo trang, tối đa 100 phiếu mỗi trang |
 | POST | `/api/admin/products/{productId}/inventory/adjustments` | ADMIN | Tạo phiếu điều chỉnh số lượng tồn kho ( tăng / giảm số lượng và ghi chú lý do ) |
@@ -142,8 +179,8 @@ Cần Git; JDK 21 nếu chạy Maven; Docker Desktop Linux Engine nếu chạy M
 Python khi cần chạy các kiểm thử ngoài.
 
 ```powershell
-git clone https://github.com/khoizz247/store_ktpm.git
-cd store_ktpm
+git clone https://github.com/Huy-hoc-it/store_ktpm_21.git
+Set-Location store_ktpm_21
 ```
 
 ### Cách 1 H2 local
@@ -237,7 +274,8 @@ bằng IntelliJ HTTP Client; dùng môi trường `h2` hoặc khai báo môi tr�
 .\mvnw.cmd clean verify
 python -m unittest discover -s scripts -p "test_*.py"
 python -m unittest performance.test_report
-  python -m unittest discover -s performance/phase2/reliability
+python -m unittest discover -s performance/phase2/reliability
+python -m unittest discover -s performance/phase2/integration
 python scripts/verify_mysql.py --base-url http://localhost:18081
 ```
 
@@ -245,6 +283,15 @@ JUnit mặc định dùng H2; báo cáo ở `target/surefire-reports` và `targe
 Script Python cuối kiểm tra Docker MySQL đang chạy; không thay JUnit.
 Có thể thêm `--exercise-orders`, `--exercise-cart` hoặc `--exercise-cart-concurrently`
 để thử luồng thật: **tạo dữ liệu, trừ kho và giữ đơn/audit**, chỉ dùng DB demo.
-Kaggle CPU: import `performance/kaggle_load_test.ipynb`, bật Internet, nhập SHA đã push,
-chạy đủ cell và tải ZIP kết quả; [hướng dẫn chạy](performance/README.md).
+### Tái lập thực nghiệm
 
+Dùng cơ sở dữ liệu thử riêng cho các phép đo tạo đơn, thay đổi tồn và dừng MySQL. Xem [quy trình chung](docs/phase2/05-evaluation.md) trước khi chạy. Mỗi nhóm so sánh A với một phiên bản có thay đổi trong cùng điều kiện.
+
+| Kịch bản | Cách chạy và kiểm tra |
+|---|---|
+| Tải hỗn hợp Pha 1 | [Notebook và hướng dẫn](performance/README.md) |
+| B1 · Truy vấn đơn | [Cấu hình, dữ liệu và cách tái lập](performance/phase2/order-query/HANDOFF.md) |
+| B2 · Khả năng phục hồi | [Thử trên MySQL riêng](performance/phase2/reliability/README.md) |
+| B3 · Điều tiết đặt hàng | [Bộ phát tải và biến môi trường](performance/phase2/README.md). Đợt Kaggle dùng 47 quyền/giây, tích lũy 10 và 6 suất khi bật. Mặc định ứng dụng tắt cả hai giới hạn (L0) |
+| B4 · Kho | [Test MySQL và notebook kho](performance/phase2/inventory/README.md) |
+| C · Tích hợp | [Các ca chức năng](performance/phase2/results/local-c-bef5759/README.md) và [hướng dẫn đo mở rộng](performance/phase2/integration/README.md) |

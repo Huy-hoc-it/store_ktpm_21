@@ -1,0 +1,11 @@
+{
+  "normal": 10,
+  "high": 15,
+  "stable": 39,
+  "complete_levels": [
+    10,
+    12,
+    15
+  ],
+  "rule": "Lowest and highest complete pilot with GET >=99% and zero missed probes"
+}

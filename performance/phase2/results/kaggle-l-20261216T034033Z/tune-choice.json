@@ -1,0 +1,6 @@
+{
+  "rate": 47,
+  "burst": 10,
+  "slots": 6,
+  "rule": "GET >=99%, timeout <=1%, recovery <=5s, zero missed probes; rank by commit/s then rejection and GET p95"
+}

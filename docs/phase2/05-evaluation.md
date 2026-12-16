@@ -2,6 +2,8 @@
 
 [Đặc tả chung](../../PHA2_SPEC.md) · [Người 1](01-order-query.md) · [Người 2](02-reliability.md) · [Người 3](03-load-management.md) · [Người 4](04-inventory.md) · [Trình bày](06-defense.md)
 
+> **Phạm vi thực hiện, cập nhật ngày 16/12/2026.** [Báo cáo](07-results.md) dùng bốn cặp đối chứng A/B1–B4 trên Kaggle CPU. Do giới hạn thời gian, nhóm dừng ở [kiểm thử chức năng và chạy thử C](08-integration-checklist.md). Các mục A/C về hiệu năng, tải hỗn hợp và mốc đọc bổ sung cho C bên dưới là kế hoạch ban đầu chưa thực hiện đầy đủ. Kết quả từng nhánh chưa cho biết hiệu năng chung sau tích hợp.
+
 ## 1. Mục đích và các bản so sánh
 
 | Cặp thử | Yếu tố thay đổi | Kết quả chính | Bằng chứng đối chiếu |
